@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bbyxhtcs0txmb" path="res://scene/alert.tscn" id="2_y1wus"]
 
 [node name="Global" type="CanvasLayer" unique_id=1046745986]
-layer = 10
 script = ExtResource("1_t7wwv")
 
 [node name="Control" type="Control" parent="." unique_id=1978190386]

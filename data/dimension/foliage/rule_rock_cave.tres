@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FoliageRule" format=3 uid="uid://bruyx72yl5fcl"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_nlikd"]
+
+[resource]
+script = ExtResource("1_nlikd")
+spawn_id = "rock"
+min_height = 0.0
+max_height = 22.0
+jitter_min = 24.0
+jitter_max = 48.0
+chance = 0.6

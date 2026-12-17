@@ -17,6 +17,8 @@ var _is_in_lava : bool = false
 
 var _status_on_fire : bool = false
 
+var life_time : float = 0.0
+
 func disable_hitbox() -> void:
 	if not hitbox:
 		return
@@ -41,3 +43,6 @@ func is_submerged() -> bool:
 
 func is_on_fire() -> bool:
 	return _status_on_fire
+
+func update_entity(delta : float) -> void:
+	life_time += delta

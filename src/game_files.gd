@@ -2,9 +2,9 @@ extends Node
 class_name GameFiles
 
 enum ConfigEntry {
-	RENDER_DISTANCE_LOW = 150,
-	RENDER_DISTANCE_NORMAL = 300,
-	RENDER_DISTANCE_FAR = 600,
+	RENDER_DISTANCE_LOW = 200,
+	RENDER_DISTANCE_NORMAL = 400,
+	RENDER_DISTANCE_FAR = 800,
 }	
 
 var _config : Dictionary[StringName, Variant] = {
@@ -15,10 +15,12 @@ var _config : Dictionary[StringName, Variant] = {
 	"shadows" = true,
 	"render_distance" = ConfigEntry.RENDER_DISTANCE_NORMAL,
 	"hide_ui_when_screenshot" = true,
+	"enable_tux" = false,
 }
 
-var CONFIG_PATH : String = "user://config.json" 
-var SCREENSHOT_PATH : String = "user://screenshots/"
+const CONFIG_PATH : String = "user://settings.ini" 
+const CONFIG_SECTION : String = "settings"
+const SCREENSHOT_PATH : String = "user://screenshots/"
 
 const INVENTORY_DIR : String = WORLD_DIR + "inventories/"
 const PLAYER_INVENTORY_ID : int = 0
@@ -117,6 +119,7 @@ func load_objects(dir : String) -> Dictionary:
 
 func setup() -> void:
 	_load_screenshots()
+	load_config()
 
 func get_config_entry(entry : StringName) -> Variant:
 	var e = _config[entry] if _config.has(entry) else null
@@ -134,13 +137,35 @@ func update_config_entries() -> void:
 		config_entry_changed.emit(i, _config[i])
 
 func save_config() -> void:
-	var c : FileAccess = FileAccess.open(CONFIG_PATH, FileAccess.WRITE)
-	
-	if c == null:
-		return
-	
-	c.store_line(JSON.stringify(_config))
-	c.close()
+	var cfg : ConfigFile = ConfigFile.new()
+	for key : StringName in _config:
+		cfg.set_value(CONFIG_SECTION, key, _config[key])
+
+	var err : Error = cfg.save(CONFIG_PATH)
+	if err != OK:
+		push_error("Could not save config (error %d)" % err)
+
+func load_config() -> void:
+	var cfg : ConfigFile = ConfigFile.new()
+	var err : Error = cfg.load(CONFIG_PATH)
+	if err != OK:
+		return # first launch or unreadable file: keep the defaults
+
+	for key : StringName in _config:
+		if not cfg.has_section_key(CONFIG_SECTION, key):
+			continue # new option added since the file was saved: keep its default
+
+		var value : Variant = cfg.get_value(CONFIG_SECTION, key)
+		var fallback : Variant = _config[key]
+
+		# Ignore values of the wrong type (hand-edited or corrupt file)
+		if typeof(value) != typeof(fallback):
+			if fallback is float and value is int:
+				value = float(value)
+			else:
+				continue
+
+		_config[key] = value
 	
 func _load_screenshots() -> void:
 	
@@ -189,20 +214,38 @@ func screenshot() -> void:
 	is_screenshoting = false
 
 func get_inventory_path(id : int) -> String:
-	return INVENTORY_DIR + str(id) + ".res"
+	return INVENTORY_DIR + str(id) + ".tres"
 
 func has_inventory(id : int) -> bool:
 	return FileAccess.file_exists(get_inventory_path(id))
 
-func save_inventory(inventory : Inventory, id : int) -> void:
+func _save_inventory(inventory : Inventory, id : int) -> void:
 	if inventory == null:
 		return
+	print("Inventory ", id, " saved as ", inventory)
 	DirAccess.make_dir_recursive_absolute(INVENTORY_DIR)
 	var err : Error = ResourceSaver.save(inventory, get_inventory_path(id))
 	if err != OK:
 		push_error("Could not save inventory %d (error %d)" % [id, err])
 
-func load_inventory(id : int) -> Inventory:
+func save_inventories(data : Dictionary[int, Inventory]) -> void:
+	if data == null or data.is_empty():
+		return
+	
+	for i : int in data:
+		_save_inventory(data[i], i)
+
+func load_inventories(amount : int = 1) -> Dictionary[int, Inventory]:
+	
+	var f : Dictionary[int, Inventory] = {}
+	
+	if amount > 0:
+		for i : int in range(0, amount):
+			f[i] = _load_inventory(i)
+			print("Inventory ID ", i, "loaded")
+	return f
+
+func _load_inventory(id : int) -> Inventory:
 	if not has_inventory(id):
 		return null
 	# CACHE_MODE_IGNORE: never hand back an older copy of this file kept in memory
@@ -217,3 +260,7 @@ func load_inventory(id : int) -> Inventory:
 func delete_inventory(id : int) -> void:
 	if has_inventory(id):
 		DirAccess.remove_absolute(get_inventory_path(id))
+
+func get_item_resource(item_name : String = "wood") -> Item:
+	var i : Item = load("res://data/item/" + item_name + ".tres")
+	return i

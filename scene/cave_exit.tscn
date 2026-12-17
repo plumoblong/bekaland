@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://du8cpr8tmcpla"]
+
+[ext_resource type="Script" uid="uid://dp4beb2lbr6lj" path="res://src/entrance.gd" id="1_dwlgo"]
+[ext_resource type="Script" uid="uid://dj7qc3c8inn6v" path="res://src/interactable.gd" id="1_jplyp"]
+[ext_resource type="Texture2D" uid="uid://can81lqwfylyq" path="res://texture/grass_1.png" id="3_no4ew"]
+[ext_resource type="ArrayMesh" uid="uid://qlltvle3u8mq" path="res://model/stair.obj" id="4_p1ra8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_le1w0"]
+size = Vector3(3.5, 2, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ficf5"]
+albedo_texture = ExtResource("3_no4ew")
+metallic_specular = 0.0
+uv1_offset = Vector3(0, -1.015, -0.49)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dwlgo"]
+points = PackedVector3Array(2.34, 1.7, 2.445, 2.34, 1.7, -2.5, -2.35, -0.3, 2.445, -2.35, -0.3, -2.5, 2.34, -1, 2.445, 2.34, -1, -2.5, -2.35, -1, 2.445, -2.35, -1, -2.5)
+
+[sub_resource type="Gradient" id="Gradient_dwlgo"]
+offsets = PackedFloat32Array(0, 0.5153959, 1)
+colors = PackedColorArray(0.98753667, 0.98753667, 0.98753667, 1, 0.9986751, 0.9986751, 0.9986751, 0.106305, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_57qmd"]
+gradient = SubResource("Gradient_dwlgo")
+width = 16
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
+transparency = 1
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(1, 1, 1, 0.07450981)
+albedo_texture = SubResource("GradientTexture2D_57qmd")
+texture_filter = 0
+texture_repeat = false
+billboard_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
+size = Vector2(3, 32)
+orientation = 2
+
+[node name="CaveExit" type="StaticBody3D" unique_id=958463563 node_paths=PackedStringArray("interactable")]
+collision_layer = 25
+collision_mask = 25
+script = ExtResource("1_dwlgo")
+interactable = NodePath("Interactable")
+random_rotation_step = 20.0
+
+[node name="Interactable" type="Area3D" parent="." unique_id=128300145]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+script = ExtResource("1_jplyp")
+interact_id = "leave_cave"
+interact_string = "Leave the mines"
+metadata/_custom_type_script = "uid://dj7qc3c8inn6v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=698176333]
+shape = SubResource("BoxShape3D_le1w0")
+
+[node name="Stair" type="MeshInstance3D" parent="." unique_id=157815552]
+transform = Transform3D(5, 0, 0, 0, 4, 0, 0, 0, 5, 0, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_ficf5")
+visibility_range_end = 700.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = ExtResource("4_p1ra8")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1995774107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1532445, 0)
+light_specular = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 200.0
+omni_range = 50.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1711480161]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5, -0.2)
+shape = SubResource("ConvexPolygonShape3D_dwlgo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1874515834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.408703, 0)
+material_override = SubResource("StandardMaterial3D_yf5fn")
+visibility_range_begin = 75.0
+visibility_range_begin_margin = 25.0
+visibility_range_fade_mode = 1
+mesh = SubResource("PlaneMesh_g4v7s")

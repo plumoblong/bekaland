@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c1qvb7yf67u1n" path="res://texture/shrub.png" id="11_sx211"]
 
 [node name="LoadingScreen" type="CanvasLayer" unique_id=1374857047]
-layer = 10
+layer = 2
 script = ExtResource("1_qnetn")
 textures = Array[Texture2D]([ExtResource("2_jxqpx"), ExtResource("3_aed6u"), ExtResource("1_126je"), ExtResource("5_gcu4u"), ExtResource("4_csl6c"), ExtResource("7_bdt8y"), ExtResource("2_85jvq"), ExtResource("9_j02so"), ExtResource("10_mmw8x"), ExtResource("11_sx211")])
 
@@ -33,7 +33,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
 [node name="Background" type="TextureRect" parent="Control" unique_id=1158833241]
 modulate = Color(0.43204266, 0.43204266, 0.43204266, 1)

@@ -62,6 +62,7 @@ func _on_inv_scroll_toggled(toggled_on: bool) -> void:
 	_F.set_config_entry("input_inv_scroll", toggled_on)
 
 func _on_back_pressed() -> void:
+	_F.save_config()
 	back_pressed.emit()
 
 func _on_shadows_toggled(toggled_on: bool) -> void:

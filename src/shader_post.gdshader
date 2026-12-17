@@ -16,8 +16,8 @@ uniform float bit_depth : hint_range(1.0, 32.0, 0.25);
 
 vec3 gamma_correct (vec3 val) {
 	vec3 color;
-    color.rgb = pow(val.rgb, vec3(1.0 / gamma));
-    return color;
+	color.rgb = pow(val.rgb, vec3(1.0 / gamma));
+	return color;
 }
 
 

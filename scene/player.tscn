@@ -64,11 +64,11 @@ hitbox = NodePath("CollisionShape3D")
 submerge_offset = 0.7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1582901647]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="Head" type="Node3D" parent="." unique_id=1879347344]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.70640874, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7064087, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=1353969760]
 physics_interpolation_mode = 2
@@ -102,6 +102,7 @@ hotbar_ui = NodePath("../HotbarUI")
 crafting_ui = NodePath("../CraftingUI")
 crafting_manager = NodePath("../CraftingManager")
 ui = NodePath("../UI")
+debug_inventory = true
 metadata/_custom_type_script = "uid://f7tnadjjdegp"
 
 [node name="CraftingManager" type="Node" parent="." unique_id=159508170 node_paths=PackedStringArray("crafting_ui")]
@@ -118,7 +119,7 @@ natural_heal = true
 alive = false
 
 [node name="Body" type="Node3D" parent="." unique_id=896251517]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.066875845)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.066875845)
 
 [node name="HeldItem" type="Sprite3D" parent="Body" unique_id=1229443477]
 transform = Transform3D(1, -1.0582551e-15, 0, 1.0582551e-15, 1, 0, 0, 0, 1, 0.34069842, 0.08333039, -0.052675188)
@@ -136,6 +137,7 @@ light_color = Color(1, 0.74684954, 0.5548043, 1)
 light_specular = 0.0
 distance_fade_begin = 200.0
 omni_range = 30.0
+omni_attenuation = 0.25
 
 [node name="Sprite" type="Sprite3D" parent="Body" unique_id=2088482029]
 transform = Transform3D(0.4, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26023924, 0)
@@ -200,6 +202,7 @@ hotbar = true
 [node name="CraftingUI" parent="." unique_id=1422458481 instance=ExtResource("17_4reak")]
 
 [node name="PickupQuery" type="Area3D" parent="." unique_id=1639568746]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_layer = 16
 collision_mask = 16
 
@@ -208,6 +211,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 shape = SubResource("SphereShape3D_j3pel")
 
 [node name="StationQuery" type="Area3D" parent="." unique_id=2101505833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 collision_layer = 256
 collision_mask = 256
 
@@ -225,11 +229,12 @@ visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="PickupSpawner" type="Node3D" parent="." unique_id=602097519]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3274641, 0.09266001, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3274641, 1.09266, 0)
 script = ExtResource("11_ihjo1")
 metadata/_custom_type_script = "uid://cc1y3i7f28y0"
 
 [node name="EntitySFX" parent="." unique_id=6241287 node_paths=PackedStringArray("health") instance=ExtResource("12_u7b46")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 stream = null
 health = NodePath("../Health")
 hurt_sounds = Array[AudioStream]([ExtResource("13_j4wxg")])
@@ -238,6 +243,7 @@ hurt_pitch_range = Vector2(0.7, 0.9)
 die_pitch_range = Vector2(0.85, 1)
 
 [node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("15_j4wxg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 movement = NodePath("../Movement")
 
 [connection signal="area_entered" from="Head/Camera3D/InteractQuery" to="." method="_on_interact_query_area_entered"]

@@ -20,12 +20,12 @@ func set_hotbar_slot(is_hotbar : bool = false) -> void:
 		slot_nodes[i].hotbar_slot = is_hotbar
 		
 func set_inventory(new_inventory: Inventory) -> void:
-	if inventory and inventory.inventory_changed.is_connected(_refresh):
-		inventory.inventory_changed.disconnect(_refresh)
-	inventory = new_inventory
-	inventory.inventory_changed.connect(_refresh)
-	_build_slots()
-	_refresh()
+		if inventory and inventory.inventory_changed.is_connected(_refresh):
+			inventory.inventory_changed.disconnect(_refresh)
+		inventory = new_inventory
+		inventory.inventory_changed.connect(_refresh)
+		_build_slots()
+		_refresh()
 
 func _build_slots() -> void:
 	for child in grid.get_children():
@@ -44,4 +44,3 @@ func _refresh() -> void:
 		var data_slot: InventorySlot = inventory.slots[slot_nodes[i].slot_id] if slot_nodes[i].slot_id < inventory.slots.size() else null
 		slot_nodes[i].set_slot(data_slot)
 		slot_nodes[i].inventory_id = i
-		print(slot_nodes[i].slot_id, " set to ", i)

@@ -13,6 +13,8 @@ class_name StructureRule
 ## Minimum distance between two instances of this structure (world units)
 @export var min_spacing : float = 0.0
 
-
 func roll_count(rng : RandomNumberGenerator) -> int:
 	return rng.randi_range(min_instances, maxi(min_instances, max_instances))
+	
+func get_placement_key() -> String:
+	return "%d|%.3f|%.3f|%d|%d" % [step, jitter_min, jitter_max, min_instances, max_instances]

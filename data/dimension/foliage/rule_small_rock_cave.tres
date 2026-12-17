@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FoliageRule" format=3 uid="uid://d08pd2a2q02m6"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_05nij"]
+
+[resource]
+script = ExtResource("1_05nij")
+spawn_id = "small_rock"
+min_height = 4.0
+max_height = 16.0
+step = 48
+jitter_min = 24.0
+jitter_max = 48.0
+chance = 0.1

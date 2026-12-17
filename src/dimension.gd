@@ -15,9 +15,11 @@ class_name Dimension
 @export var terrain_gradient : Gradient
 @export var terrain_max_height : float = 150.0
 @export var spawn_foliage : bool = true
+@export var play_ambience : bool = false
+@export var fog_min : float = 0.25
+@export var fog_max : float = 1.0
 ## Placement rules used when spawn_foliage is on
 @export var foliage : Foliage
-@export var spawn_rocks : bool = false
 
 @export_group("Look")
 @export var sea_level : float = 3.5

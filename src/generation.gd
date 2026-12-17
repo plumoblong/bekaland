@@ -3,7 +3,6 @@ class_name Generation
 
 const TERRAIN_TEXTURE : Terrain3DTextureAsset = preload("res://data/texture/grass.tres")
 const TERRAIN_SCALE : float = 16.0
-
 const TERRAIN_SIZE : float = 512.0
 
 var _grass_mesh : PackedScene = load("res://scene/long_grass.tscn")
@@ -11,7 +10,10 @@ var _shrub_mesh : PackedScene = load("res://scene/shrub.tscn")
 var _tree_mesh : PackedScene = load("res://scene/tree.tscn")
 var _flower_mesh : PackedScene = load("res://scene/flower.tscn")
 var _pebble_mesh : PackedScene = load("res://scene/small_rock.tscn")
+var _rock_mesh : PackedScene = load("res://scene/rock.tscn")
+
 var _struct_cave_entrance : PackedScene = load("res://scene/cave_entrance.tscn")
+var _struct_cave_exit : PackedScene = load("res://scene/cave_exit.tscn")
 
 ## Save-file name -> scene. Add new foliage types here.
 var FOLIAGE_SCENES : Dictionary = {
@@ -21,13 +23,9 @@ var FOLIAGE_SCENES : Dictionary = {
 	"flower": _flower_mesh,
 	"small_rock": _pebble_mesh,
 	"cave_entrance" : _struct_cave_entrance,
+	"cave_exit": _struct_cave_exit,
+	"rock": _rock_mesh,
 }
-
-const GRASS_THRES : float = 18.0
-const CACTUS_THRES_MAX : float = 11.5
-const CACTUS_THRES_MIN : float = 6.5
-const SHRUB_THRES : float = 7.8
-const TREE_THRES : float = 40.0
 
 var terrain : Terrain3D
 var foliage_root : Node3D # all trees/grass/shrubs live here, NOT under the terrain
@@ -38,7 +36,6 @@ var _game : Game
 
 ## Index must match Game.WorldType (ISLAND, CAVE, DREAM)
 @export var dimensions : Array[Dimension]
-
 @export var bumpiness : float = 0.4
 
 var dimension : Dimension
@@ -207,58 +204,67 @@ func _create_structures() -> void:
 	var half_z : int = TERRAIN_SIZE * scale
 
 	for rule : StructureRule in dimension.foliage.structures:
-		# preferred = passed height AND the chance roll; fallback = passed height only
-		var preferred : Array[Vector3] = []
-		var fallback : Array[Vector3] = []
+		var rng : RandomNumberGenerator = RandomNumberGenerator.new()
+		rng.seed = ("%d|%s" % [_seed, rule.get_placement_key()]).hash()
 
+		var target : int = rule.roll_count(rng)
+
+		# Every cell consumes the same random numbers whether or not its height is valid,
+		# so the stream never desyncs between dimensions with different terrain.
+		# candidate = [passed_chance_roll : bool, priority : float, pos : Vector3]
+		var candidates : Array = []
 		for x : int in range(-half_x, half_x, rule.step):
 			for z : int in range(-half_z, half_z, rule.step):
 				var pos : Vector3 = Vector3(
-					x + _rng.randf_range(rule.jitter_min, rule.jitter_max), 0.0,
-					z + _rng.randf_range(rule.jitter_min, rule.jitter_max)
+					x + rng.randf_range(rule.jitter_min, rule.jitter_max), 0.0,
+					z + rng.randf_range(rule.jitter_min, rule.jitter_max)
 				)
+				var roll : float = rng.randf()
+				var priority : float = rng.randf()
 				var height : float = terrain.data.get_height(pos)
 				if not rule.accepts_height(height):
 					continue
-				var p : Vector3 = Vector3(pos.x, height, pos.z)
-				if _rng.randf() < rule.chance:
-					preferred.append(p)
-				else:
-					fallback.append(p)
+				candidates.append([
+					roll < rule.chance,
+					priority,
+					Vector3(pos.x, height, pos.z)
+				])
 
 		# Last resort: the grid found nothing, so probe random points across the map
-		if preferred.is_empty() and fallback.is_empty():
+		if candidates.is_empty():
 			for i : int in 5000:
 				var pos : Vector3 = Vector3(
-					_rng.randf_range(-half_x, half_x), 0.0, _rng.randf_range(-half_z, half_z)
+					rng.randf_range(-half_x, half_x), 0.0, rng.randf_range(-half_z, half_z)
 				)
 				var height : float = terrain.data.get_height(pos)
 				if rule.accepts_height(height):
-					fallback.append(Vector3(pos.x, height, pos.z))
+					candidates.append([false, 0.0, Vector3(pos.x, height, pos.z)])
 					break
 
-		_shuffle_seeded(preferred)
-		_shuffle_seeded(fallback)
-		var pool : Array[Vector3] = preferred + fallback
+		# Cells that passed the chance roll first, then by their fixed per-cell priority
+		candidates.sort_custom(func(a : Array, b : Array) -> bool:
+			if a[0] != b[0]:
+				return a[0]
+			return a[1] < b[1]
+		)
 
-		var target : int = rule.roll_count(_rng)
 		var placed : Array[Vector3] = []
 
 		# Pass 1: respect min_spacing
-		for p : Vector3 in pool:
+		for c : Array in candidates:
 			if placed.size() >= target:
 				break
-			if _too_close(p, placed, rule.min_spacing):
+			if _too_close(c[2], placed, rule.min_spacing):
 				continue
-			placed.append(p)
+			placed.append(c[2])
 
 		# Pass 2: spacing blocked the guaranteed minimum, so relax it
 		if placed.size() < rule.min_instances:
-			for p : Vector3 in pool:
+			for c : Array in candidates:
 				if placed.size() >= rule.min_instances:
 					break
-				if not placed.has(p):
-					placed.append(p)
+				if not placed.has(c[2]):
+					placed.append(c[2])
 
 		if placed.is_empty():
 			push_warning("No valid spot for structure '%s' (check its height range)" % rule.spawn_id)
@@ -285,22 +291,24 @@ func _shuffle_seeded(arr : Array) -> void:
 		arr[j] = tmp
 
 func get_random_point_in_range(start_pos : Vector2, range_min : float = 4.0, range_max : float = 6.0) -> Vector3:
-	var scale : int = int(TERRAIN_SCALE) / 2
-	var half_x : int = TERRAIN_SIZE * scale
-	var half_z : int = TERRAIN_SIZE * scale
+	var half_size : float = TERRAIN_SIZE * TERRAIN_SCALE / 2.0
+	var half_x : int = int(half_size)
+	var half_z : int = int(half_size)
 	var step : int = 64
 	
-	# Snap start_pos to the grid so it lines up with the step size
 	var start_x : int = int(round(start_pos.x / step)) * step
 	var start_z : int = int(round(start_pos.y / step)) * step
 	
-	var max_radius : int = int(max(half_x, half_z) / step) + 1
+	var max_radius : int = int(max(half_x, half_z) / step) * 2 + 1
+	
+	# Fallback: closest-height point found so far
+	var best_point : Vector3 = Vector3.ZERO
+	var best_diff : float = INF
+	var found_any : bool = false
 	
 	for radius : int in range(max_radius + 1):
 		for x_offset : int in range(-radius, radius + 1):
 			for z_offset : int in range(-radius, radius + 1):
-				# Only check the outer ring of this radius — 
-				# smaller radii were already fully checked in previous iterations
 				if max(abs(x_offset), abs(z_offset)) != radius:
 					continue
 				
@@ -310,12 +318,30 @@ func get_random_point_in_range(start_pos : Vector2, range_min : float = 4.0, ran
 				if x < -half_x or x > half_x or z < -half_z or z > half_z:
 					continue
 				
-				var pos : Vector3 = Vector3(x, 0.0, z)
-				var height : float = terrain.data.get_height(pos)
-				if height in range(range_min, range_max):
-					return Vector3(x, height, z)
+				var height : float = terrain.data.get_height(Vector3(x, 0.0, z))
+				if is_nan(height):
+					continue  # hole or outside terrain data
+				
+				var point := Vector3(x, height, z)
+				
+				# Correct float range check
+				if height >= range_min and height <= range_max:
+					return point
+				
+				# Track the closest miss
+				var diff : float = min(abs(height - range_min), abs(height - range_max))
+				if diff < best_diff:
+					best_diff = diff
+					best_point = point
+					found_any = true
 	
-	return Vector3.ZERO
+	if found_any:
+		push_warning("No point in height range; returning closest match: %s" % best_point)
+		return best_point
+	
+	# Absolute last resort: the start position at its actual height
+	var h : float = terrain.data.get_height(Vector3(start_pos.x, 0.0, start_pos.y))
+	return Vector3(start_pos.x, 0.0 if is_nan(h) else h, start_pos.y)
 	
 func _spawn(type: String, pos: Vector3, height: float) -> void:
 	var n : Node3D = FOLIAGE_SCENES[type].instantiate()

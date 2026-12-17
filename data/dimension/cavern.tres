@@ -20,7 +20,8 @@ offsets = PackedFloat32Array(0, 0.5, 1)
 colors = PackedColorArray(0, 0, 0.011764706, 1, 0.011764706, 0, 0, 1, 0, 0, 0.011764706, 1)
 
 [sub_resource type="Gradient" id="Gradient_1a11q"]
-colors = PackedColorArray(0.5372669, 0.5372669, 0.5372669, 1, 0.4408114, 0.4408114, 0.4408114, 1)
+offsets = PackedFloat32Array(0, 0.33355978, 1)
+colors = PackedColorArray(0.34435582, 0.32188052, 0.29975381, 1, 0.5026985, 0.5015839, 0.46313697, 1, 0.5109608, 0.5109608, 0.47166234, 1)
 
 [resource]
 script = ExtResource("1_1hehl")
@@ -31,9 +32,9 @@ selector_noise = SubResource("FastNoiseLite_ym5sv")
 control = ExtResource("1_bgejb")
 terrain_gradient = SubResource("Gradient_1a11q")
 terrain_max_height = 30.0
-spawn_foliage = false
+fog_min = 0.75
+fog_max = 0.75
 foliage = ExtResource("2_nh5o6")
-spawn_rocks = true
 sea_level = 2.0
 water_is_lava = true
 use_skybox = false

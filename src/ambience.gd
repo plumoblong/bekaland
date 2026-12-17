@@ -15,4 +15,3 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not game: return
 	night_stream.volume_linear = night_volume_curve.sample(game.world_time) * overall_volume
-	

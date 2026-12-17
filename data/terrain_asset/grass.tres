@@ -24,3 +24,4 @@ generated_size = Vector2(4, 2)
 last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
+resource_name = "Grass"

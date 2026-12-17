@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_uv06d"]
 [ext_resource type="Script" uid="uid://c4lrna3njeq1y" path="res://src/foliage.gd" id="2_347ti"]
-[ext_resource type="Resource" uid="uid://c1shjge8qtxf1" path="res://data/dimension/foliage/rule_small_rock.tres" id="2_2865w"]
+[ext_resource type="Resource" uid="uid://d08pd2a2q02m6" path="res://data/dimension/foliage/rule_small_rock_cave.tres" id="3_kvh61"]
+[ext_resource type="Resource" uid="uid://bruyx72yl5fcl" path="res://data/dimension/foliage/rule_rock_cave.tres" id="3_r7yhy"]
+[ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="4_hr071"]
+[ext_resource type="Resource" uid="uid://dt8er2gdiecmp" path="res://data/dimension/structure/rule_cave_exit.tres" id="5_r7yhy"]
 
 [resource]
 script = ExtResource("2_347ti")
-rules = Array[ExtResource("1_uv06d")]([ExtResource("2_2865w")])
+rules = Array[ExtResource("1_uv06d")]([ExtResource("3_kvh61"), ExtResource("3_r7yhy")])
+structures = Array[ExtResource("4_hr071")]([ExtResource("5_r7yhy")])
 metadata/_custom_type_script = "uid://c4lrna3njeq1y"

@@ -35,6 +35,9 @@ const CAMERA_FOV_ZOOM : float = 30.0
 var _camera_movement_mult : float = 0.0
 var _camera_can_move_mult : float = 0.0
 
+var last_entrance_position : Vector3
+var last_cave_entrance_position : Vector3
+
 const RESPAWN_TIME : float = 10.0
 
 var oxygen : float = 1.0
@@ -52,14 +55,15 @@ var held_item : InventorySlot
 var _ray_point : Vector3 = Vector3.ZERO
 var _ray_norm : Vector3 = Vector3.ZERO
 
-var _spawn_position : Vector2 = Vector2.ZERO
-const _SPAWN_RADIUS : float = 4.0
+var _spawn_position : Vector3 = Vector3.ZERO
+var _checkpoint_set : bool = false
+const _SPAWN_RADIUS : float = 200.0
 
 var can_interact : bool = false
 var _current_interact_id : String = ""
 
 func _ready() -> void:
-	ui.set_mouse(true)
+	_C.set_captured(true)
 	ui.pulse(Color(0.0, 0.0, 0.0, 1.0), 1.0)
 	inv_manager.select_slot(selected_hotbar)
 	
@@ -80,13 +84,14 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 	match entry:
 		"render_distance":
 			camera.far = value as float
+			
 
 func _physics_process(delta: float) -> void:
 	head_sprite.rotation_degrees.x = head.rotation_degrees.x
 	movement.move_speed = 8.0 + health.get_ratio() * 12.0
 	movement.update(delta)
 	
-	if can_control and health.alive:
+	if can_control and health.alive and not _T.is_open():
 		movement.wish_dir = Input.get_vector("left", "right", "forward", "back")
 		if Input.is_action_pressed("jump"):
 			movement.jump()
@@ -111,11 +116,14 @@ func _physics_process(delta: float) -> void:
 		movement.wish_dir = Vector2.ZERO
 		placeable_ghost.hide()
 	
-	
+	update_entity(delta)
 	_update_boundaries()
 
 func _process(delta: float) -> void:
-	if health.alive:
+	
+	can_control = _C.is_captured
+	
+	if health.alive and not _T.is_open():
 		_update_camera(delta)
 		_handle_inventory()
 		_update_effects(delta)
@@ -139,8 +147,10 @@ func _update_boundaries() -> void:
 
 func _can_place_item() -> bool:
 	var c : Node3D = ray.get_collider()
-	return c.is_in_group(_G.GROUP_CAN_PLACE)
-
+	if c:
+		return c.is_in_group(_G.GROUP_CAN_PLACE)
+	return false
+	
 func _update_ghost() -> void:
 	if not _can_place_item():
 		placeable_ghost.hide()
@@ -202,7 +212,7 @@ func _update_camera(delta : float) -> void:
 	
 	var form : float = abs(sin(_G.time * b))
 	
-	head.position.y = 0.681 + (form * _camera_movement_mult)
+	head.position.y = 1.706 + (form * _camera_movement_mult)
 
 func _handle_drop() -> void:
 	if held_item.is_empty():
@@ -298,13 +308,13 @@ func _on_health_died() -> void:
 	_reset_status()
 	ui.pulse(Color.RED, 2.0)
 	inv_manager.close_inventory_ui()
-	ui.set_mouse(false)
+	_C.set_captured(false)
 
 func _on_health_respawned() -> void:
 	body_sprite.show()
 	global_position = get_spawn_position()
 	inv_manager.hotbar_ui.show()
-	ui.set_mouse(true)
+	_C.set_captured(true)
 
 func _on_respawn_timer_timeout() -> void:
 	health.respawn()
@@ -328,8 +338,14 @@ func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 	else:
 		held_item_sprite.hide()
 
-func get_spawn_position() -> Vector3:
-	return _G.game.ray.sample_position(_spawn_position + Vector2(randf() - 0.5, randf() - 0.5).normalized() * _SPAWN_RADIUS) + Vector3.UP
+func get_spawn_position(override : Vector3 = Vector3.INF) -> Vector3:
+	var f : Vector3
+	if _checkpoint_set:
+		f = _spawn_position
+	else:
+		var o : Vector3 = Vector3(randf_range(-_SPAWN_RADIUS, _SPAWN_RADIUS), 0.0,  randf_range(-_SPAWN_RADIUS, _SPAWN_RADIUS))
+		f = _G.game.get_terrain_height(o) if override == Vector3.INF else override
+	return f
 
 func _on_station_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_STATION):
@@ -356,10 +372,15 @@ func _on_interact_query_area_exited(_area: Area3D) -> void:
 func _handle_interacting() -> void:
 	if not can_interact or not can_control:
 		return
+	
+	var p1 : Vector3 = global_position + Vector3.UP
+	
 	match _current_interact_id:
 		"enter_cave":
-			_G.loading_screen.activate("Entering the Mines...", false)
-			_G.game.change_dimension(Game.WorldType.CAVE)
+			last_entrance_position = global_position
+			_G.loading_screen.activate("Entering the Mines...")
+			_G.game.change_dimension(Game.WorldType.CAVE, p1)
 		_:
-			_G.loading_screen.activate("Entering the Island", false)
-			_G.game.change_dimension(Game.WorldType.ISLAND)
+			last_cave_entrance_position = global_position
+			_G.loading_screen.activate("Entering the Island")
+			_G.game.change_dimension(Game.WorldType.ISLAND, p1)

@@ -46,21 +46,32 @@ func _process(delta: float) -> void:
 		color = Color.from_hsv(0.0, 0.0, _color2.v, 0.5)
 		
 	debug_label.visible = _G.debug_mode
+	
+	if not _G.debug_mode: 
+		return
+		
 	if slot:
 		if slot.item != null:
 			debug_label.text = str(slot_id) + "\n" + str(slot.item.name)
 		else:
-			debug_label.text = str(slot_id)
+			debug_label.text = str(slot_id) + "\nni"
+	else:
+		debug_label.text = str(slot_id) + "\nns"
 
 func _refresh() -> void:
-	if slot == null or slot.is_empty():
+	if not slot:
+		visible = false
+		return
+	if slot.is_empty():
 		
 		item_icon.texture = null
 		item_icon.visible = false
+		visible = true
 		count_label.visible = false
 		return
 	
 	item_icon.visible = true
+	visible = true
 	item_icon.texture = slot.item.icon
 	count_label.visible = slot.quantity > 1
 	count_label.text = str(slot.quantity)

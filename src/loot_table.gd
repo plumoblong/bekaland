@@ -17,7 +17,7 @@ class_name LootTable
 		#
 	#return final
 
-func get_loot() -> InventorySlot:
+func get_loot() -> Array[InventorySlot]:
 	
 	var f : Array[InventorySlot] = []
 	
@@ -26,7 +26,4 @@ func get_loot() -> InventorySlot:
 			var s : InventorySlot = i.get_slot()
 			f.append(s)
 	
-	if f.is_empty():
-		return null
-	
-	return f.pick_random()
+	return f

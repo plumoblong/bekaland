@@ -15,7 +15,7 @@ metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
 radius = 0.3
-height = 0.5
+height = 0.6
 radial_segments = 5
 rings = 3
 
@@ -40,6 +40,9 @@ metadata/_custom_type_script = "uid://13a34exta3wo"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=945663233]
 material_override = ExtResource("2_ylpqp")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("SphereMesh_yf5fn")
 
 [node name="Health" type="Node" parent="." unique_id=1959353955]

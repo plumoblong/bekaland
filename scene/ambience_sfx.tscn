@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://jl14wqy63fok"]
 
-[ext_resource type="Script" uid="uid://cr53rrph661a4" path="res://scene/ambience.gd" id="1_nrw3f"]
+[ext_resource type="Script" uid="uid://cr53rrph661a4" path="res://src/ambience.gd" id="1_nrw3f"]
 [ext_resource type="AudioStream" uid="uid://ca3kgjhkr58bj" path="res://sound/ambience/day.ogg" id="2_s47f2"]
 [ext_resource type="AudioStream" uid="uid://canu272k2omcf" path="res://sound/ambience/night.ogg" id="3_ejluh"]
 

@@ -5,6 +5,7 @@ class_name Skybox
 
 @onready var stars : GPUParticles3D = get_node("Stars")
 @onready var moon : MeshInstance3D = get_node("Moon")
+@onready var sun : MeshInstance3D = get_node("Sun")
 
 var moon_phase : int = 0
 
@@ -25,3 +26,9 @@ func _update_moon() -> void:
 	if moon_phase > 4:
 		moon_phase -= 5
 	moon.material_override.uv1_offset.x = float(moon_phase) * 0.2
+
+func set_distance(distance : float = 100.0) -> void:
+	var d : float = distance * 0.9
+	moon.global_position.z = d
+	sun.global_position.z = -d
+	stars.process_material.emission_sphere_radius = d

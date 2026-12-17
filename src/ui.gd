@@ -41,10 +41,6 @@ func _ready() -> void:
 	_health_tooltip_rect.mouse_entered.connect(_enable_health_tooltip)
 	_health_tooltip_rect.mouse_exited.connect(_disable_health_tooltip)
 
-func set_mouse(captured : bool = false) -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if captured else _C.uncaptured_mouse_mode
-	_p.can_control = captured
-
 func _process(delta : float) -> void:
 	if not _p or not _G.game: return
 	
@@ -61,7 +57,7 @@ func _process(delta : float) -> void:
 	_update_debug()
 	
 	if Input.is_action_just_pressed("escape"):
-		set_mouse(false)
+		_C.set_captured(false)
 		_G.game.save_world()
 		get_tree().change_scene_to_file("res://scene/menu.tscn")
 		_G.clear_alerts()
@@ -123,7 +119,7 @@ func _update_debug() -> void:
 	if not OS.has_feature("debug"): return
 	debug_label.visible = _G.debug_mode
 	if _G.debug_mode:
-		debug_label.text = "pos " + str(_p.global_position) + "\nray " + str(_G.game.ray.global_position) + "\n\noxygen " + str(_p.oxygen) + "\nsuffocation " + str(_p.timer_suffocation.time_left) + "\nanimals " + str(_G.game.spawner.animals_node.get_child_count()) + "\n\ntime " + str(_G.game.world_time) + "\nmoon phase " + str(_G.game.skybox.moon_phase) + "\n\nhealth " + str(_p.health.value) + "\ncan heal " + str(_p.health.can_natural_heal) + "\nfloor normal " + str(_p.movement.get_surface_normal()) + "\nvelocity " + str(_p.velocity) +  "\n\nfoliage count " + str(_G.game.generation.foliage_count)
+		debug_label.text = "pos " + str(_p.global_position) + "\nray " + str(_G.game.ray.global_position) + "\n\noxygen " + str(_p.oxygen) + "\nsuffocation " + str(_p.timer_suffocation.time_left) + "\nanimals " + str(_G.game.spawner.animals_node.get_child_count()) + "\n\ntime " + str(_G.game.world_time) + "\nmoon phase " + str(_G.game.skybox.moon_phase) + "\n\nhealth " + str(_p.health.value) + "\ncan heal " + str(_p.health.can_natural_heal) + "\nfloor normal " + str(_p.movement.get_surface_normal()) + "\nvelocity " + str(_p.velocity) +  "\n\nfoliage count " + str(_G.game.generation.foliage_count) + "\n\n" + _get_inventory_string()
 
 func _update_clock() -> void:
 	var t : float = fposmod(_G.game.world_time + 0.25, 1.0)
@@ -155,3 +151,14 @@ func _disable_health_tooltip() -> void:
 func _enable_health_tooltip() -> void:
 	print("yes")
 	_health_tooltip = true
+
+func _get_inventory_string() -> String:
+	var inv : Inventory = _p.inv_manager.inventory
+	var s : String = "inv x" + str(inv.capacity) + "\n"
+	
+	for i : int in range(inv.slots.size()):
+		var slot : InventorySlot = inv.slots[i]
+		var d : String = "<empty>" if slot.is_empty() else "< " + slot.item.name + " x" + str(slot.quantity) + " >"
+		s += d + "\n" if i % 5 == 0 else d
+	
+	return s

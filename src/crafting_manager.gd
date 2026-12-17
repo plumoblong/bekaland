@@ -16,8 +16,12 @@ func get_aviable_recipes() -> Array[CraftingRecipe]:
 			
 	return a
 
+func set_inventory(inv : Inventory) -> void:
+	inventory = inv
+
 func add_station(station : CraftingRecipe.Station) -> void:
-	if not (station in _current_stations): _current_stations.append(station)
+	if not (station in _current_stations): 
+		_current_stations.append(station)
 
 func remove_station(station : CraftingRecipe.Station) -> void:
 	_current_stations = _current_stations.filter(func(s): return s != station)

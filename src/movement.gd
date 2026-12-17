@@ -30,7 +30,9 @@ func jump(strength: float = -1.0) -> void:
 	_parent.velocity += get_surface_normal() * spd * water_mult
 	
 func get_surface_normal() -> Vector3:
-	return _G.game.generation.terrain.data.get_normal(_parent.global_position)
+	if _G.game.generation.terrain:
+		return _G.game.generation.terrain.data.get_normal(_parent.global_position)
+	return Vector3.UP
 
 func update(delta : float) -> void:
 	if not _G.game: return

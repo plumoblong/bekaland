@@ -32,7 +32,7 @@ light_specular = 0.0
 shadow_enabled = true
 shadow_reverse_cull_face = true
 shadow_blur = 3.0
-directional_shadow_max_distance = 600.0
+directional_shadow_max_distance = 720.0
 
 [node name="Skybox" parent="." unique_id=1926797977 node_paths=PackedStringArray("game") instance=ExtResource("7_qpk70")]
 game = NodePath("..")

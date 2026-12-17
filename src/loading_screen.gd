@@ -17,16 +17,11 @@ func _set_background() -> void:
 		return
 	background_texture.texture = t
 
-func activate(text : String = "Loading...", bg : bool = true) -> void:
+func activate(text : String = "Loading...") -> void:
 	loading_texture.texture = textures.pick_random()
-	#get_window().always_on_top = true
 	header_text.text = text
-	if bg:
-		_set_background()
-	else:
-		background_texture.hide()
+	_set_background()
 	show()
 
 func dectivate() -> void:
-	#get_window().always_on_top = false
 	hide()

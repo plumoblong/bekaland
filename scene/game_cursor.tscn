@@ -21,7 +21,7 @@ border_color = Color(0, 0, 0, 0.6666667)
 anti_aliasing = false
 
 [node name="GameCursor" type="CanvasLayer" unique_id=794880997]
-layer = 9
+layer = 10
 script = ExtResource("2_tkxmo")
 slot = SubResource("Resource_roaxr")
 

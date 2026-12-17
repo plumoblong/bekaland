@@ -31,8 +31,8 @@ metadata/_custom_type_script = "uid://dh0eisfiobd56"
 
 [sub_resource type="Resource" id="Resource_g4v7s"]
 script = ExtResource("7_hvqpc")
-table = Dictionary[ExtResource("8_sewpc"), int]({
-SubResource("Resource_1fjgv"): 1
+table = Dictionary[ExtResource("8_sewpc"), float]({
+SubResource("Resource_1fjgv"): 1.0
 })
 metadata/_custom_type_script = "uid://brptackfci4hp"
 
@@ -49,6 +49,7 @@ loot_spawner = NodePath("LootSpawner")
 hitbox = NodePath("Hitbox")
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=499415341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 offset = Vector2(0, 2)
 pixel_size = 0.07
 billboard = 1
@@ -62,6 +63,7 @@ script = ExtResource("3_ha0f7")
 death_anim_final_color = Color(0.34509805, 0, 0, 0)
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1356052040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("SphereShape3D_g4v7s")
 
 [node name="Movement" type="Node" parent="." unique_id=1528634254]
@@ -77,18 +79,20 @@ script = ExtResource("5_qcf1v")
 metadata/_custom_type_script = "uid://c3m674ammcf1a"
 
 [node name="LootSpawner" type="Node3D" parent="." unique_id=1909726745]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7718632, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5718632, 0)
 script = ExtResource("6_1fjgv")
 loot = SubResource("Resource_g4v7s")
 random_position_radius = 0.25
 metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
 
 [node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("10_xiwou")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 max_db = -15.0
 movement = NodePath("../Movement")
 step_speed = 1.5
 
 [node name="EntitySFX" parent="." unique_id=6241287 node_paths=PackedStringArray("health", "idle_sound_timer") instance=ExtResource("10_sewpc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 health = NodePath("../Health")
 idle_sound_timer = NodePath("../IdleSFXTimer")
 idle_sounds = Array[AudioStream]([ExtResource("12_sviro"), ExtResource("13_pmjga"), ExtResource("14_333oy"), ExtResource("15_hwcc8")])
@@ -102,6 +106,6 @@ die_pitch_range = Vector2(1, 1.2)
 one_shot = true
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=2041645598]
-transform = Transform3D(-7.0730033e-07, 0, 1.0000004, 0, 0.45794874, 0, -16.181145, 0, -4.3711402e-08, 0, 0, -2.5800889)
+transform = Transform3D(-7.0730033e-07, 0, 1.0000004, 0, 0.45794874, 0, -16.181145, 0, -4.3711402e-08, 0, 0.8, -2.5800889)
 visible = false
 texture = ExtResource("11_u5p5p")

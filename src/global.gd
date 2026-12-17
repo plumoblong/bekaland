@@ -36,7 +36,7 @@ const VIEWPORT_SCALE : Vector2 = Vector2(640.0, 512.0)
 const UI_BG_NORMAL_COLOR : Color = Color(0.0, 0.0, 0.0, 0.502)
 const UI_BG_HOVER_COLOR : Color = Color(1.0, 1.0, 1.0, 0.502)
 const UI_BG_SELECTED_COLOR : Color = Color(1.0, 1.0, 0.0, 0.502)
-const UI_BG_TRANSITION_SPEED : float = 16.0
+const UI_BG_TRANSITION_SPEED : float = 24.0
 const UI_BG_COLOR_SPLIT : float = 0.33
 
 const DUMMY_SLOT : InventorySlot = preload("res://data/item/dummy_slot.tres")
@@ -67,14 +67,10 @@ func _process(delta: float) -> void:
 
 func _update_debug() -> void:
 	if not _is_debug_build: return
-	_switch_render_mode()
 	
 	debug_label.text = (
 		str(int(Engine.get_frames_per_second())) + " FPS\n"
 	)
-	
-	if Input.is_action_just_pressed("debug_show"):
-		debug_mode = not debug_mode
 	
 	if Input.is_action_just_pressed("show_fps"):
 		show_fps = not show_fps
@@ -88,13 +84,6 @@ func handle_fullscreen() -> void:
 	else:
 		get_window().mode = Window.MODE_WINDOWED
 		_F.set_config_entry("fullscreen", false)
-
-func _switch_render_mode() -> void:
-	if Input.is_action_just_pressed("debug_render_mode"):
-		if current_debug_draw < 4:
-			current_debug_draw += 1
-		else:
-			current_debug_draw = 0
 	
 	get_viewport().debug_draw = current_debug_draw
 

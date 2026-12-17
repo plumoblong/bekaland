@@ -17,6 +17,7 @@ count_label = NodePath("CountLabel")
 debug_label = NodePath("Debug")
 
 [node name="Icon" type="TextureRect" parent="." unique_id=1729440163]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -31,6 +32,7 @@ texture = ExtResource("1_1v3sa")
 expand_mode = 1
 
 [node name="CountLabel" type="Label" parent="." unique_id=1990838281]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -51,6 +53,7 @@ horizontal_alignment = 2
 vertical_alignment = 2
 
 [node name="Debug" type="Label" parent="." unique_id=169045328]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

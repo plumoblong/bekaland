@@ -22,11 +22,11 @@ func set_hotbar_slot(is_hotbar : bool = false) -> void:
 	set_selected(-1)
 	for i : int in slot_nodes.size():
 		slot_nodes[i].hotbar_slot = is_hotbar
-		print(i, is_hotbar)
 
 func set_inventory(new_inventory: Inventory) -> void:
 	inventory = new_inventory
 	_build_slots()
+	inventory.inventory_change.connect(_refresh)
 
 func _build_slots() -> void:
 	for child in grid.get_children():
@@ -44,8 +44,10 @@ func _build_slots() -> void:
 		slot_nodes.append(slot_ui)
 
 func _refresh() -> void:
-	for i in slot_nodes:
-		i._refresh()
+	for s : InventorySlotUI in slot_nodes:
+		if s.slot_id < inventory.slots.size():
+			s.set_slot(inventory.slots[s.slot_id])
+		s._refresh()
 	
 func _process(_delta: float) -> void:
 	grid.visible = not (_F.is_screenshoting and _F.get_config_entry("hide_ui_when_screenshot"))

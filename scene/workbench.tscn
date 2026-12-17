@@ -40,26 +40,41 @@ metadata/_custom_type_script = "uid://qwupevcwmad0"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=195148247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.886435e-08, 0.88608396, -0.08000004)
 material_override = ExtResource("2_008yh")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=697198250]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000017, 0.39999998, -0.48)
 material_override = ExtResource("2_008yh")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Body" unique_id=865770342]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000005, 0.39999998, 0.42000008)
 material_override = ExtResource("2_008yh")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Body" unique_id=1509987527]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6999999, 0.39999998, -0.4800001)
 material_override = ExtResource("2_008yh")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="Body" unique_id=354580016]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, 0.39999998, 0.41999996)
 material_override = ExtResource("2_008yh")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20710016]

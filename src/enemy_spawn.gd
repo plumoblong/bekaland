@@ -28,15 +28,15 @@ const ENEMY_LIMIT : int = 10
 
 var _game : Game
 
-const VEC_ARRAY : PackedVector2Array = [
-	Vector2(-0.447, 0.894),
-	Vector2(0.894, -0.447),
-	Vector2(-0.707,  -0.707),
-	Vector2(0.243, -0.970),
-	Vector2(-0.997,  0.078),
-	Vector2(0.554, 0.832),
-	Vector2(-0.164, -0.986),
-	Vector2(0.933, 0.359),
+const VEC_ARRAY : PackedVector3Array = [
+	Vector3(-0.447, 0.0, 0.894),
+	Vector3(0.894, 0.0, -0.447),
+	Vector3(-0.707, 0.0,  -0.707),
+	Vector3(0.243, 0.0, -0.970),
+	Vector3(-0.997, 0.0,  0.078),
+	Vector3(0.554, 0.0, 0.832),
+	Vector3(-0.164, 0.0, -0.986),
+	Vector3(0.933, 0.0, 0.359),
 ]
 
 var _current_vec : int = 0
@@ -54,7 +54,7 @@ func _update_animal_spawns() -> void:
 	if animal_spawn_timer.is_stopped():
 		animal_spawn_timer.start()
 
-func _get_vector() -> Vector2:
+func _get_vector() -> Vector3:
 	if _current_vec > 6:
 		_current_vec = 0
 	else:
@@ -63,10 +63,10 @@ func _get_vector() -> Vector2:
 	return VEC_ARRAY[_current_vec] 
 
 func _get_spawn_pos(offset : Vector3, mult : float = 1.0) -> Vector3:
-	var pos : Vector2 = _get_vector()
+	var pos : Vector3 = _get_vector()
 	var r : float = randf_range(mult * 0.75, mult)
-	var o : Vector2 = Vector2(offset.x, offset.z)
-	var final : Vector3 = _game.ray.sample_position(pos * r + o)
+	var o : Vector3 = Vector3(offset.x, 0.0, offset.z)
+	var final : Vector3 = _game.get_terrain_height(pos * r + o)
 	print(final, " pig position")
 	return final
 

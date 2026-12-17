@@ -5,9 +5,8 @@
 [resource]
 script = ExtResource("1_kcvyf")
 spawn_id = "small_rock"
-min_height = -15.0
-max_height = 32.0
-step = 64
+min_height = 9.5
+max_height = 33.0
 jitter_min = 24.0
 jitter_max = 48.0
-chance = 0.8
+chance = 0.2

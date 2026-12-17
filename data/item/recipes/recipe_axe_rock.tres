@@ -9,7 +9,7 @@
 [sub_resource type="Resource" id="Resource_sf5a2"]
 script = ExtResource("1_ognc8")
 item = ExtResource("2_fij3j")
-quantity = 25
+quantity = 20
 metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [sub_resource type="Resource" id="Resource_fij3j"]
