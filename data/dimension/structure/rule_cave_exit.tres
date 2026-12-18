@@ -12,4 +12,5 @@ min_height = 8.0
 max_height = 22.0
 step = 128
 jitter_min = 32.0
+chance = 2.0
 metadata/_custom_type_script = "uid://daghgoswxh03q"

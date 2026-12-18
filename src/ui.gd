@@ -117,7 +117,7 @@ func set_interact_text(text : String) -> void:
 
 func _update_debug() -> void:
 	if not OS.has_feature("debug"): return
-	debug_label.visible = _G.debug_mode
+	debug_label.visible = bool(_T.get_debug_value("info"))
 	if _G.debug_mode:
 		debug_label.text = "pos " + str(_p.global_position) + "\nray " + str(_G.game.ray.global_position) + "\n\noxygen " + str(_p.oxygen) + "\nsuffocation " + str(_p.timer_suffocation.time_left) + "\nanimals " + str(_G.game.spawner.animals_node.get_child_count()) + "\n\ntime " + str(_G.game.world_time) + "\nmoon phase " + str(_G.game.skybox.moon_phase) + "\n\nhealth " + str(_p.health.value) + "\ncan heal " + str(_p.health.can_natural_heal) + "\nfloor normal " + str(_p.movement.get_surface_normal()) + "\nvelocity " + str(_p.velocity) +  "\n\nfoliage count " + str(_G.game.generation.foliage_count) + "\n\n" + _get_inventory_string()
 

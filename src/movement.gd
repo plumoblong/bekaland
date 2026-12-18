@@ -10,6 +10,7 @@ var _parent : CharacterEntity
 @export var accel : float = 0.8       # how fast you slow down when no input
 @export var air_control_mult : float = 50.0 # optional: less control in air
 @export var slope_snap : float = 0.25
+@export var noclip_mode : bool = false
 
 const GRAVITY : float = 25.0
 const FALLING_MULT : float = 1.7
@@ -24,19 +25,36 @@ func _ready() -> void:
 	_parent.floor_constant_speed = false
 
 func jump(strength: float = -1.0) -> void:
+	if noclip_mode:
+		return
+	_handle_standard_jump(strength)
+
+func _handle_standard_jump(strength : float = -1.0) -> void:
 	if not _parent.is_on_floor(): return
 	var water_mult : float = 1.3 if _parent.is_in_liquid() else 1.0
 	var spd: float = jump_speed if strength == -1.0 else strength
 	_parent.velocity += get_surface_normal() * spd * water_mult
+
+func _handle_noclip_jump(strength : float = -1.0) -> void:
+	var spd: float = jump_speed if strength == -1.0 else strength
+	_parent.velocity.y = spd
 	
 func get_surface_normal() -> Vector3:
-	if _G.game.generation.terrain:
-		return _G.game.generation.terrain.data.get_normal(_parent.global_position)
+	#if _G.game.generation.terrain:
+	#	return _G.game.generation.terrain.data.get_normal(_parent.global_position)
 	return Vector3.UP
 
 func update(delta : float) -> void:
 	if not _G.game: return
 	
+	if noclip_mode:
+		_update_noclip_movement(delta)
+	else:
+		_update_standard_movement(delta)
+
+	_parent.move_and_slide()
+
+func _update_standard_movement(delta : float) -> void:
 	if not _parent.is_on_floor():
 		var mult : float = FALLING_MULT if _parent.velocity.y < 0.0 else 1.0
 		_parent.velocity.y -= (GRAVITY * mult * delta) * movement_mult
@@ -59,9 +77,13 @@ func update(delta : float) -> void:
 	
 	_parent.velocity.x = horizontal_vel.x
 	_parent.velocity.z = horizontal_vel.z
-
-	_parent.move_and_slide()
 	
+func _update_noclip_movement(_delta : float) -> void:
+	var direction : Vector3 = (_parent.transform.basis * Vector3(wish_dir.x, 0.0, wish_dir.y)).normalized()
+	_parent.velocity.x = direction.x * 200.0
+	_parent.velocity.z = direction.z * 200.0
+	_parent.velocity.y = (float(Input.is_action_pressed("jump")) - float(Input.is_key_pressed(KEY_SHIFT))) * 80.0
+
 func is_moving() -> bool:
 	return wish_dir != Vector2.ZERO
 

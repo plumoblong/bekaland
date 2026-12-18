@@ -7,10 +7,10 @@ class_name FoliageRule
 @export var spawn_id : String = "tree"
 
 @export_group("Height")
-## Spawn only where terrain height is strictly above this
-@export var min_height : float = -64.0
-## Spawn only where terrain height is strictly below this
-@export var max_height : float = 256.0
+## Spawn only where terrain height is strictly above this noise value
+@export_range(0.0, 1.0) var min_height : float = -1.0
+## Spawn only where terrain height is strictly below this noise value
+@export_range(0.0, 1.0) var max_height : float = 1.0
 
 @export_group("Placement")
 ## Grid spacing in world units

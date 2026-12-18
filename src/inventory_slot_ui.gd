@@ -45,7 +45,7 @@ func _process(delta: float) -> void:
 		_color2 = lerp(_color2, _color, delta * _G.UI_BG_TRANSITION_SPEED)
 		color = Color.from_hsv(0.0, 0.0, _color2.v, 0.5)
 		
-	debug_label.visible = _G.debug_mode
+	debug_label.set_visible.call_deferred(_G.debug_mode)
 	
 	if not _G.debug_mode: 
 		return

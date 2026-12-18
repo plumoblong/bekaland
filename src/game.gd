@@ -69,16 +69,17 @@ func _ready() -> void:
 	
 	_default_sky_gradient = sky_gradient
 	
-	if not _G.is_starting_new_game:
+	#if not _G.is_starting_new_game:
 	
-		var data : Dictionary = _F.load_world()
-		
-		
-		if not data.is_empty():
-			await _apply_save_data(data)
+		#var data : Dictionary = _F.load_world()
+		#
+		#
+		#if not data.is_empty():
+		#	await _apply_save_data(data)
 	
-	await _start_dimension()
-	
+	#await _start_dimension()
+	_G.loading_screen.dectivate()
+	_G.override_max_fps(false)
 	_F.update_config_entries()
 
 func _on_config_entry_changed(entry : StringName, value) -> void:
@@ -95,31 +96,32 @@ func get_dimension_key() -> String:
 	return WorldType.keys()[current_dimension]
 
 func get_terrain_height(sample : Vector3 = Vector3.ZERO) -> Vector3:
-	if generation.terrain:
-		var r : float = generation.terrain.data.get_height(sample)
-		var y : float = 100.0 if is_nan(r) else r
-		return Vector3(sample.x, y, sample.z)
-	
+	#if generation.terrain:
+	#	var r : float = generation.terrain.data.get_height(sample)
+	#	var y : float = 100.0 if is_nan(r) else r
+	#	return Vector3(sample.x, y, sample.z)
+	#
 	return sample
 
 func _apply_save_data(data : Dictionary) -> void:
-	_inventory_count = data.get("inventories", 1)
-	world_time = float(data.get("world_time", world_time))
-	world_day = int(data.get("world_day", 0))
-	current_dimension = int(data.get("dimension", WorldType.ISLAND)) as WorldType
-	world_seed = int(data.get("seed", 0))
-	var p : Variant = data.get("player_pos")
-	var pr : Variant = data.get("player_rot")
-	if p is Array and p.size() == 3:
-		_pending_player_pos = Vector3(p[0], p[1], p[2])
-	if pr is Array and pr.size() == 3:
-		_pending_player_rot = Vector3(pr[0], pr[1], pr[2])
-	
-	_saved_inventories = _F.load_inventories(_inventory_count)
-	
-	await get_tree().process_frame
-	
-	save_data_applied.emit()
+	return
+	#_inventory_count = data.get("inventories", 1)
+	#world_time = float(data.get("world_time", world_time))
+	#world_day = int(data.get("world_day", 0))
+	#current_dimension = int(data.get("dimension", WorldType.ISLAND)) as WorldType
+	#world_seed = int(data.get("seed", 0))
+	#var p : Variant = data.get("player_pos")
+	#var pr : Variant = data.get("player_rot")
+	#if p is Array and p.size() == 3:
+	#	_pending_player_pos = Vector3(p[0], p[1], p[2])
+	#if pr is Array and pr.size() == 3:
+	#	_pending_player_rot = Vector3(pr[0], pr[1], pr[2])
+	#
+	#_saved_inventories = _F.load_inventories(_inventory_count)
+	#
+	#await get_tree().process_frame
+	#
+	#save_data_applied.emit()
 
 func _start_dimension() -> void:
 	var key : String = get_dimension_key()
@@ -189,14 +191,14 @@ func get_hour() -> int:
 	return total_minutes / 60
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("save_world"):
-		save_world()
+	#if Input.is_action_just_pressed("save_world"):
+	#	save_world()
 	
 	_update_time(delta)
 	_update_environment()
 	
 func _update_time(delta : float) -> void:
-	world_time += (delta / WORLD_TIME_SCALE)
+	world_time += (delta / WORLD_TIME_SCALE) * _T.get_debug_value("world_timescale")
 	if world_time > 1.0:
 		world_time = 0.0
 		world_day += 1
@@ -214,8 +216,8 @@ func _update_environment() -> void:
 	#skybox.light.shadow_opacity = (sky_color.v * sky_color.v)
 	skybox.stars.emitting = light.light_energy < 0.1
 	
-	var fog_level = clampf(sky_color.v, generation.dimension.fog_min, generation.dimension.fog_max) * in_water_mult
-	env.fog_depth_end = _current_fog_depth * fog_level
+	#var fog_level = clampf(sky_color.v, generation.dimension.fog_min, generation.dimension.fog_max) * in_water_mult
+	env.fog_depth_end = _current_fog_depth # * fog_level
 	env.fog_depth_begin = env.fog_depth_end * FOG_DEPTH_RATIO * in_water_mult
 	env.ambient_light_color = Color.from_hsv(sky_color.h, sky_color.s * 0.5, sky_color.v)
 
@@ -271,34 +273,35 @@ func get_inventory(id : int) -> Inventory:
 	return null
 
 func save_world(quiet : bool = false) -> void:
-	if generation.terrain == null:
-		return
-	
-	if not quiet: _G.set_alert("Saving World...")
-
-	var dir : String = _F.get_dimension_dir(get_dimension_key())
-	generation.save_terrain(dir)
-	_F.save_objects(dir, {
-		"foliage": generation.get_foliage_data(),
-		"placed": _get_placed_data(),
-	})
-	
-	_F.save_inventories(_saved_inventories)
-
-	var p : Vector3 = player.global_position
-	var pr : Vector3 = player.global_rotation
-	var li : Vector3 = player.last_entrance_position
-	var lc : Vector3 = player.last_cave_entrance_position
-	
-	_F.save_world({
-		"version": _G.VERSION,
-		"dimension": current_dimension,
-		"seed": world_seed,
-		"world_time": world_time,
-		"world_day": world_day,
-		"player_pos": [p.x, p.y, p.z],
-		"player_rot": [pr.x, pr.y, pr.z],
-		"player_last_island": [li.x, li.y, li.z],
-		"player_last_cave": [lc.x, lc.y, lc.z],
-		"inventories": _inventory_count
-	})
+	return
+	#if generation.terrain == null:
+	#	return
+	#
+	#if not quiet: _G.set_alert("Saving World...")
+#
+	#var dir : String = _F.get_dimension_dir(get_dimension_key())
+	#generation.save_terrain(dir)
+	#_F.save_objects(dir, {
+	#	"foliage": generation.get_foliage_data(),
+	#	"placed": _get_placed_data(),
+	#})
+	#
+	#_F.save_inventories(_saved_inventories)
+#
+	#var p : Vector3 = player.global_position
+	#var pr : Vector3 = player.global_rotation
+	#var li : Vector3 = player.last_entrance_position
+	#var lc : Vector3 = player.last_cave_entrance_position
+	#
+	#_F.save_world({
+	#	"version": _G.VERSION,
+	#	"dimension": current_dimension,
+	#	"seed": world_seed,
+	#	"world_time": world_time,
+	#	"world_day": world_day,
+	#	"player_pos": [p.x, p.y, p.z],
+	#	"player_rot": [pr.x, pr.y, pr.z],
+	#	"player_last_island": [li.x, li.y, li.z],
+	#	"player_last_cave": [lc.x, lc.y, lc.z],
+	#	"inventories": _inventory_count
+	#})

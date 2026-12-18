@@ -4,7 +4,7 @@
 [ext_resource type="Material" uid="uid://cs3lhnusjsgku" path="res://material/water.tres" id="2_i3t5n"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
-size = Vector2(8192, 8192)
+size = Vector2(16384, 16384)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_auiwa"]
 size = Vector3(8192, 128, 8192)

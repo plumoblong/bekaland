@@ -17,6 +17,7 @@ var _history_index : int = -1
 
 var _debug_values : Dictionary[String, Variant] = {
 	"world_timescale" : 1.0,
+	"info" : false
 }
 
 var _can_use : bool = true
@@ -137,6 +138,8 @@ func _execute_command(cmd: String, args: Array) -> void:
 			output.text = ""
 		"set_time":
 			_G.game.world_time = float(args[0])
+		"debug":
+			_debug_values["info"] = not _debug_values["info"]
 		_:
 			echo("invalid command", true)
 	

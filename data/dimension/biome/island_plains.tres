@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Biome" format=3 uid="uid://c6ejfwkcgb50n"]
+
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="1_fkqhd"]
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_g0ash"]
+[ext_resource type="Resource" uid="uid://dykcab85jbe4j" path="res://data/dimension/foliage/rule_tree.tres" id="2_qclkt"]
+[ext_resource type="Resource" uid="uid://xwe47dlybqsm" path="res://data/dimension/foliage/rule_grass.tres" id="3_sya66"]
+[ext_resource type="Gradient" uid="uid://dpfu4vwynvia2" path="res://data/terrain/rainbow.tres" id="5_qclkt"]
+
+[resource]
+script = ExtResource("1_fkqhd")
+biome_name = "Plains"
+surface_color_gradient = ExtResource("5_qclkt")
+foliage_rules = Array[ExtResource("1_g0ash")]([ExtResource("2_qclkt"), ExtResource("3_sya66")])
+metadata/_custom_type_script = "uid://b7lpygstw1rph"

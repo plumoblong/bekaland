@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://6rgqpjtnrnej"]
+
+[ext_resource type="PackedScene" uid="uid://pldhjxgw08rr" path="res://src/chunk.tscn" id="1_en61y"]
+
+[node name="GenerationTest" type="Node3D" unique_id=828506554]
+
+[node name="Chunk" parent="." unique_id=1416796818 instance=ExtResource("1_en61y")]
+
+[node name="Chunk2" parent="." unique_id=2062330097 instance=ExtResource("1_en61y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 128, 0, 0)

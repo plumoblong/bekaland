@@ -66,6 +66,7 @@ submerge_offset = 0.7
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1582901647]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("CapsuleShape3D_g4v7s")
+disabled = true
 
 [node name="Head" type="Node3D" parent="." unique_id=1879347344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7064087, 0)
@@ -86,13 +87,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
 shape = SubResource("BoxShape3D_asjm7")
 
 [node name="Ray" type="RayCast3D" parent="Head/Camera3D" unique_id=1886539879]
+enabled = false
 target_position = Vector3(0, 0, -6.5)
-collision_mask = 8
+collision_mask = 0
 collide_with_areas = true
 
 [node name="Movement" type="Node" parent="." unique_id=333707162]
 script = ExtResource("3_fvtld")
 water_margin = 0.75
+noclip_mode = true
 
 [node name="InventoryManager" type="Node" parent="." unique_id=1104471879 node_paths=PackedStringArray("inventory_ui", "hotbar_ui", "crafting_ui", "crafting_manager", "ui")]
 script = ExtResource("8_g2vtq")

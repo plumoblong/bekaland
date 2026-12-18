@@ -62,6 +62,8 @@ const _SPAWN_RADIUS : float = 200.0
 var can_interact : bool = false
 var _current_interact_id : String = ""
 
+var _camera_distance : float = 0.0
+
 func _ready() -> void:
 	_C.set_captured(true)
 	ui.pulse(Color(0.0, 0.0, 0.0, 1.0), 1.0)
@@ -83,7 +85,7 @@ func _input(event : InputEvent) -> void:
 func _on_config_entry_changed(entry : StringName, value) -> void:
 	match entry:
 		"render_distance":
-			camera.far = value as float
+			_camera_distance = value as float
 			
 
 func _physics_process(delta: float) -> void:
@@ -204,6 +206,7 @@ func _update_camera(delta : float) -> void:
 	var fov : float = CAMERA_FOV_ZOOM if Input.is_action_pressed("zoom") and can_control else CAMERA_FOV_NORMAL
 	
 	camera.fov = fov
+	camera.far = _camera_distance if not movement.noclip_mode else 10000.0
 	
 	var b : float = (CAMERA_BOB_SPEED * (movement.move_speed / 20.0)) * movement.movement_mult
 	

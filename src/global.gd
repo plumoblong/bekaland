@@ -9,6 +9,7 @@ const VERSION : String = "❀"
 @onready var _alert : AlertPopup = get_node("Alert")
 
 var game : Game
+var generation : Generation
 
 var time : float = 0.0
 
