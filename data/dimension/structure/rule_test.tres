@@ -4,10 +4,6 @@
 
 [resource]
 script = ExtResource("1_0yuuc")
-min_instances = 64
-max_instances = 100
-min_spacing = 64.0
-spawn_id = "s_test"
-min_height = 16.0
-step = 64
+spawn_id = "structure_test"
+chance = 0.05
 metadata/_custom_type_script = "uid://daghgoswxh03q"

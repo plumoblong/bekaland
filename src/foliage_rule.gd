@@ -13,8 +13,6 @@ class_name FoliageRule
 @export_range(0.0, 1.0) var max_height : float = 1.0
 
 @export_group("Placement")
-## Grid spacing in world units
-@export var step : int = 32
 ## Random offset added to each grid cell (x and z)
 @export var jitter_min : float = 4.0
 @export var jitter_max : float = 64.0

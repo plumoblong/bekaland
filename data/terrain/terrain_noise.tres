@@ -2,8 +2,9 @@
 
 [resource]
 noise_type = 3
-frequency = 0.1
-fractal_octaves = 4
-fractal_weighted_strength = 0.54
+frequency = 0.006
+fractal_type = 0
+fractal_octaves = 1
+fractal_gain = 0.0
 domain_warp_amplitude = 3.255
 metadata/_preview_in_3d_space_ = true

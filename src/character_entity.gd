@@ -3,6 +3,7 @@ class_name CharacterEntity
 
 @export var entity_type : Game.EntityType = Game.EntityType.CUSTOM
 @export var health : Health
+@export var attacking : Attacking
 @export var sprite : Sprite3D
 @export var movement : Movement
 @export var inv_manager : InventoryManager

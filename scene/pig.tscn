@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://3fxwjug7eeo3"]
 
 [ext_resource type="Script" uid="uid://d2t5xww6110df" path="res://src/pig.gd" id="1_e13wj"]
-[ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="2_qcf1v"]
+[ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="2_sviro"]
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="3_ha0f7"]
 [ext_resource type="Script" uid="uid://djvti03xkst6p" path="res://src/movement.gd" id="3_qcf1v"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_qcf1v"]
@@ -49,7 +49,7 @@ loot_spawner = NodePath("LootSpawner")
 hitbox = NodePath("Hitbox")
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=499415341]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6999999, 0)
 offset = Vector2(0, 2)
 pixel_size = 0.07
 billboard = 1
@@ -57,7 +57,7 @@ shaded = true
 double_sided = false
 texture_filter = 0
 render_priority = -1
-texture = ExtResource("2_qcf1v")
+texture = ExtResource("2_sviro")
 hframes = 3
 script = ExtResource("3_ha0f7")
 death_anim_final_color = Color(0.34509805, 0, 0, 0)

@@ -5,5 +5,6 @@
 [resource]
 script = ExtResource("1_7p00l")
 spawn_id = "shrub"
-max_height = 7.8
-chance = 0.3
+max_height = 0.046
+jitter_min = 16.0
+chance = 0.12

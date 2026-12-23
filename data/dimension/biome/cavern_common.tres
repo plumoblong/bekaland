@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="Biome" format=3 uid="uid://cb1bj7fs46rkp"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_4baq4"]
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="3_fk88s"]
+[ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="3_olnoy"]
+
+[sub_resource type="Resource" id="Resource_wdix2"]
+script = ExtResource("1_4baq4")
+spawn_id = "rock"
+min_height = 0.103
+jitter_min = 16.0
+chance = 0.1
+
+[sub_resource type="Resource" id="Resource_olnoy"]
+script = ExtResource("1_4baq4")
+spawn_id = "small_rock"
+min_height = 0.03
+jitter_min = 32.0
+chance = 0.015
+
+[sub_resource type="Gradient" id="Gradient_ihoj5"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.67, 0.66196, 0.5896, 1)
+
+[resource]
+script = ExtResource("3_fk88s")
+biome_name = "Common"
+surface_color_gradient = SubResource("Gradient_ihoj5")
+foliage_rules = Array[ExtResource("1_4baq4")]([SubResource("Resource_wdix2"), SubResource("Resource_olnoy")])
+metadata/_custom_type_script = "uid://b7lpygstw1rph"

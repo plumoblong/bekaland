@@ -6,10 +6,10 @@
 render_priority = 1
 transparency = 1
 cull_mode = 2
-albedo_color = Color(0, 0, 1, 0.6666667)
+albedo_color = Color(0, 0.3833332, 1, 0.6666667)
 albedo_texture = ExtResource("1_ajxiu")
 metallic_specular = 0.0
-uv1_scale = Vector3(512, 512, 512)
+uv1_scale = Vector3(16, 16, 16)
 uv1_triplanar_sharpness = 150.0
 texture_filter = 0
 disable_receive_shadows = true

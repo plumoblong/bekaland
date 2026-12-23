@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1_h6ukh")
 spawn_id = "grass"
-min_height = 18.0
+min_height = 0.11
 max_height = 60.0
-chance = 0.7
+jitter_min = 8.0
+jitter_max = 16.0
+chance = 0.35

@@ -1,8 +1,17 @@
 [gd_resource type="Resource" script_class="Dimension" format=3 uid="uid://blr6p5ijlrute"]
 
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="1_pwugs"]
 [ext_resource type="FastNoiseLite" uid="uid://6sskw3378c43" path="res://data/terrain/terrain_noise.tres" id="2_babxy"]
+[ext_resource type="Resource" uid="uid://c6ejfwkcgb50n" path="res://data/dimension/biome/island_plains.tres" id="2_jhniw"]
+[ext_resource type="Resource" uid="uid://d0xpthn3p1s05" path="res://data/dimension/biome/island_desert.tres" id="3_babxy"]
 [ext_resource type="Script" uid="uid://d25nqlla4trm1" path="res://src/dimension.gd" id="3_kcjui"]
 [ext_resource type="FastNoiseLite" uid="uid://cnh8k0c8fbnpe" path="res://data/terrain/terrain_selector_noise.tres" id="4_1m5l2"]
+[ext_resource type="Resource" uid="uid://due3n3vqydndc" path="res://data/dimension/biome/island_tundra.tres" id="5_1m5l2"]
+[ext_resource type="Resource" uid="uid://ci18fqf4mi0j6" path="res://data/dimension/biome/island_forest.tres" id="5_f3j10"]
+[ext_resource type="FastNoiseLite" uid="uid://cbce1rssdwg87" path="res://data/terrain/terrain_high_noise.tres" id="7_py2vq"]
+[ext_resource type="FastNoiseLite" uid="uid://dag5sk23p01ng" path="res://data/terrain/terrain_low_noise.tres" id="8_l71pl"]
+[ext_resource type="FastNoiseLite" uid="uid://ekaf80hvrfn1" path="res://data/terrain/terrain_moisture_noise.tres" id="9_oe46q"]
+[ext_resource type="FastNoiseLite" uid="uid://d1akhkh4y078d" path="res://data/terrain/terrain_temperature_noise.tres" id="12_s0irl"]
 
 [sub_resource type="Gradient" id="Gradient_p1ry8"]
 interpolation_color_space = 2
@@ -11,8 +20,14 @@ colors = PackedColorArray(0, 0, 0, 1, 0, 0.0174999, 0.35, 1, 0.538749, 0.6964239
 
 [resource]
 script = ExtResource("3_kcjui")
-noise = ExtResource("2_babxy")
-selector_noise = ExtResource("4_1m5l2")
-terrain_max_height = 64.0
+base_noise = ExtResource("2_babxy")
+high_noise = ExtResource("7_py2vq")
+low_noise = ExtResource("8_l71pl")
+select_noise = ExtResource("4_1m5l2")
+temperature_noise = ExtResource("12_s0irl")
+moisture_noise = ExtResource("9_oe46q")
+peaks_offset = -1.685
+biomes = Array[ExtResource("1_pwugs")]([ExtResource("2_jhniw"), ExtResource("5_f3j10"), ExtResource("3_babxy"), ExtResource("5_1m5l2")])
 sky_gradient = SubResource("Gradient_p1ry8")
+minimal_light = 0.005
 metadata/_custom_type_script = "uid://d25nqlla4trm1"

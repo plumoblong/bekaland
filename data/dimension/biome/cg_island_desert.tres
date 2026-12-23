@@ -1,0 +1,6 @@
+[gd_resource type="Gradient" format=3 uid="uid://ci7ggv6njel1p"]
+
+[resource]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.06806283, 0.5628272, 1)
+colors = PackedColorArray(0.49, 0.36517522, 0.23520005, 1, 0.7956148, 0.70265484, 0.52188885, 1, 0.84106785, 0.758317, 0.5685386, 1, 0.7542919, 0.66959363, 0.43667328, 1)

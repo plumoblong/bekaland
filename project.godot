@@ -374,6 +374,7 @@ _T="*uid://dk2sfidme3hr4"
 
 [debug]
 
+settings/physics_interpolation/enable_warnings=false
 gdscript/warnings/integer_division=0
 gdscript/warnings/narrowing_conversion=0
 gdscript/warnings/int_as_enum_without_cast=0
@@ -383,7 +384,7 @@ gdscript/warnings/int_as_enum_without_match=0
 
 window/size/viewport_width=640
 window/size/viewport_height=512
-window/size/sharp_corners=true
+window/size/borderless=true
 window/size/window_width_override=1280
 window/size/window_height_override=1024
 window/stretch/mode="viewport"
@@ -413,14 +414,17 @@ texture={
 "compress/channel_pack": 0,
 "compress/hdr_compression": 1,
 "compress/high_quality": false,
+"compress/high_quality_mode": 0,
 "compress/lossy_quality": 0.7,
 "compress/mode": 0,
 "compress/normal_map": 0,
 "compress/rdo_quality_loss": 0.0,
 "compress/uastc_level": 0,
-"detect_3d/compress_to": 1,
+"detect_3d/compress_to": 0,
+"mipmaps/alpha_test_threshold": 0.5,
 "mipmaps/generate": true,
 "mipmaps/limit": -1,
+"mipmaps/preserve_alpha_test_coverage": false,
 "process/channel_remap/alpha": 3,
 "process/channel_remap/blue": 2,
 "process/channel_remap/green": 1,
@@ -1081,12 +1085,18 @@ common/physics_interpolation=true
 
 [rendering]
 
+occlusion_culling/bvh_build_quality=0
+rendering_device/staging_buffer/block_size_kb=512
+rendering_device/staging_buffer/max_size_mb=256
 textures/canvas_textures/default_texture_filter=0
+driver/threads/thread_model=2
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 lights_and_shadows/directional_shadow/16_bits=false
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
 shading/overrides/force_lambert_over_burley=true
 textures/light_projectors/filter=0
+occlusion_culling/occlusion_rays_per_thread=256
+limits/global_shader_variables/buffer_size=524288
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=0

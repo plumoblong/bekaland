@@ -14,8 +14,8 @@ const ANIMALS : Array[PackedScene] = [
 
 @export var animal_spawn_timer : Timer
 
-@export var animal_spawn_time_max : float = 8.0
-@export var animal_spawn_time_min : float = 4.0
+@export var animal_spawn_time_max : float = 5.0
+@export var animal_spawn_time_min : float = 1.0
 
 @export var animal_spawn_hour_max : float = 16.0
 @export var animal_spawn_hour_min : float = 8.0
@@ -63,15 +63,23 @@ func _get_vector() -> Vector3:
 	return VEC_ARRAY[_current_vec] 
 
 func _get_spawn_pos(offset : Vector3, mult : float = 1.0) -> Vector3:
-	var pos : Vector3 = _get_vector()
-	var r : float = randf_range(mult * 0.75, mult)
+	var v : Vector3 = _get_vector()
+	var r : float = randf_range(mult * 0.5, mult)
 	var o : Vector3 = Vector3(offset.x, 0.0, offset.z)
-	var final : Vector3 = _game.get_terrain_height(pos * r + o)
+	
+	var pos : Vector3 = Vector3(v.x * r, 0.0, v.z * r) + o
+	
+	var final : Vector3 = _game.generation.find_position_in_height_range(pos, 0.3, 0.8)
+	
 	print(final, " pig position")
 	return final
 
 func _spawn_animal() -> void:
 	var pos : Vector3 = _get_spawn_pos(_game.player.global_position, ANIMAL_SPAWN_RANGE)
+	
+	if is_nan(pos.x) or is_nan(pos.y) or is_nan(pos.z):
+		print("pig position is NaN")
+		return
 	
 	if animals_node.get_child_count() < ANIMAL_LIMIT:
 		var animal_scene : PackedScene = ANIMALS.pick_random()

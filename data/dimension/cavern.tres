@@ -1,43 +1,53 @@
 [gd_resource type="Resource" script_class="Dimension" format=3 uid="uid://dcor6vlcwxi6u"]
 
 [ext_resource type="Script" uid="uid://d25nqlla4trm1" path="res://src/dimension.gd" id="1_1hehl"]
-[ext_resource type="Texture2D" uid="uid://cm368q87cwslv" path="res://data/terrain/noise_fallof_0.png" id="1_bgejb"]
-[ext_resource type="Resource" uid="uid://bf14ppa0blpgr" path="res://data/dimension/cavern_foilage.tres" id="2_nh5o6"]
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="1_bgejb"]
+[ext_resource type="Resource" uid="uid://cb1bj7fs46rkp" path="res://data/dimension/biome/cavern_common.tres" id="3_w1hok"]
+[ext_resource type="FastNoiseLite" uid="uid://ekaf80hvrfn1" path="res://data/terrain/terrain_moisture_noise.tres" id="5_ejjqb"]
+[ext_resource type="FastNoiseLite" uid="uid://d1akhkh4y078d" path="res://data/terrain/terrain_temperature_noise.tres" id="8_o62jc"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_sng2h"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wdix2"]
 noise_type = 3
-frequency = 0.0455
+frequency = 0.0259
 fractal_octaves = 2
-fractal_weighted_strength = 1.0
+domain_warp_amplitude = 3.255
 metadata/_preview_in_3d_space_ = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ym5sv"]
-noise_type = 0
-frequency = 0.0059
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_olnoy"]
+noise_type = 3
+frequency = 0.0161
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4baq4"]
+noise_type = 3
+frequency = 0.0189
+fractal_octaves = 3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dcvkq"]
+noise_type = 3
+seed = -1
+frequency = 0.0066
+fractal_octaves = 2
 
 [sub_resource type="Gradient" id="Gradient_sng2h"]
 offsets = PackedFloat32Array(0, 0.5, 1)
 colors = PackedColorArray(0, 0, 0.011764706, 1, 0.011764706, 0, 0, 1, 0, 0, 0.011764706, 1)
 
-[sub_resource type="Gradient" id="Gradient_1a11q"]
-offsets = PackedFloat32Array(0, 0.33355978, 1)
-colors = PackedColorArray(0.34435582, 0.32188052, 0.29975381, 1, 0.5026985, 0.5015839, 0.46313697, 1, 0.5109608, 0.5109608, 0.47166234, 1)
-
 [resource]
 script = ExtResource("1_1hehl")
 display_name = "Cave"
-dimension_type = 1
-noise = SubResource("FastNoiseLite_sng2h")
-selector_noise = SubResource("FastNoiseLite_ym5sv")
-control = ExtResource("1_bgejb")
-terrain_gradient = SubResource("Gradient_1a11q")
-terrain_max_height = 30.0
+base_noise = SubResource("FastNoiseLite_wdix2")
+high_noise = SubResource("FastNoiseLite_olnoy")
+low_noise = SubResource("FastNoiseLite_4baq4")
+select_noise = SubResource("FastNoiseLite_dcvkq")
+temperature_noise = ExtResource("8_o62jc")
+moisture_noise = ExtResource("5_ejjqb")
+terrain_max_height = 60.0
+biomes = Array[ExtResource("1_bgejb")]([ExtResource("3_w1hok")])
+generate_ceiling = true
 fog_min = 0.75
 fog_max = 0.75
-foliage = ExtResource("2_nh5o6")
 sea_level = 2.0
 water_is_lava = true
 use_skybox = false
 sky_gradient = SubResource("Gradient_sng2h")
-minimal_light = 0.01
 metadata/_custom_type_script = "uid://d25nqlla4trm1"

@@ -283,13 +283,14 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 frame_progress = 0.6690338
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Body" unique_id=476969451]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8341949, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6590357, 0)
 light_color = Color(1, 0.74684954, 0.5548043, 1)
+light_energy = 2.0
 light_specular = 0.0
 distance_fade_enabled = true
-distance_fade_begin = 200.0
+distance_fade_begin = 500.0
 omni_range = 30.0
-omni_attenuation = 0.25
+omni_attenuation = 0.75
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1448034670]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34163207, 0)

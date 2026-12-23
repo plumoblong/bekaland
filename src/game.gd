@@ -3,7 +3,6 @@ class_name Game
 
 @onready var generation : Generation = get_node("Generation")
 @onready var spawner : Spawner = get_node("Spawner")
-@onready var water : Water = get_node("Water")
 @onready var environment : WorldEnvironment = get_node("Environment")
 @onready var player : Player = get_node("Player")
 @onready var skybox : Skybox = get_node("Skybox")
@@ -65,6 +64,7 @@ signal dimension_started(dim : Dimension)
 
 func _ready() -> void:
 	_G.game = self
+	
 	_F.config_entry_changed.connect(_on_config_entry_changed)
 	
 	_default_sky_gradient = sky_gradient
@@ -78,8 +78,6 @@ func _ready() -> void:
 		#	await _apply_save_data(data)
 	
 	#await _start_dimension()
-	_G.loading_screen.dectivate()
-	_G.override_max_fps(false)
 	_F.update_config_entries()
 
 func _on_config_entry_changed(entry : StringName, value) -> void:
@@ -130,9 +128,6 @@ func _start_dimension() -> void:
 	if world_seed == 0:
 		world_seed = randi()
 	
-	water.global_position.y = dim.sea_level if dim.has_water else -256.0
-	water.visible = dim.has_water
-	water.set_lava(dim.water_is_lava)
 	sky_gradient = dim.sky_gradient if dim.sky_gradient else _default_sky_gradient
 	
 	generation.setup(dim, world_seed, _F.get_dimension_dir(key))
@@ -155,7 +150,7 @@ func _start_dimension() -> void:
 	dimension_started.emit(dim)
 
 func get_sea_level() -> float:
-	return water.global_position.y
+	return generation.get_dimension().sea_level
 
 func change_dimension(target : WorldType, target_pos : Vector3 = Vector3(0.0, 100.0, 0.0)) -> void:
 	if _switching or target == current_dimension:
@@ -204,22 +199,24 @@ func _update_time(delta : float) -> void:
 		world_day += 1
 		day_ended.emit()
 	
-	sky_color = sky_gradient.sample(snappedf(world_time, 0.001))
+	sky_color = generation.get_dimension().sky_gradient.sample(snappedf(world_time, 0.001))
 
 func _update_environment() -> void:
 	var env : Environment = environment.environment
-	var in_water_mult : float = clampf(float(not player.is_submerged()), 0.1, 1.0)
+	var in_water_mult : float = clampf(float(not player.is_submerged()), 0.25, 1.0)
 	
 	env.fog_light_color = sky_color
 	light.light_energy = maxf(0.025, sky_color.v)
 	
-	#skybox.light.shadow_opacity = (sky_color.v * sky_color.v)
+	#light.shadow_opacity = (sky_color.v * sky_color.v)
 	skybox.stars.emitting = light.light_energy < 0.1
 	
-	#var fog_level = clampf(sky_color.v, generation.dimension.fog_min, generation.dimension.fog_max) * in_water_mult
-	env.fog_depth_end = _current_fog_depth # * fog_level
+	var fog_level = clampf(sky_color.v, generation.get_dimension().fog_min, generation.get_dimension().fog_max) * in_water_mult
+	env.fog_depth_end = _current_fog_depth * fog_level
 	env.fog_depth_begin = env.fog_depth_end * FOG_DEPTH_RATIO * in_water_mult
 	env.ambient_light_color = Color.from_hsv(sky_color.h, sky_color.s * 0.5, sky_color.v)
+	
+	skybox.visible = generation.get_dimension().use_skybox
 
 func _get_placed_data() -> Array:
 	var out : Array = []

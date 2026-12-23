@@ -8,15 +8,15 @@
 [ext_resource type="Environment" uid="uid://bdy0j6uqhe1n0" path="res://data/dimension/default_environment.tres" id="4_81276"]
 [ext_resource type="PackedScene" uid="uid://b6u3hqgbgj046" path="res://scene/workbench.tscn" id="4_ve786"]
 [ext_resource type="Script" uid="uid://mr1vkpuqbn77" path="res://src/enemy_spawn.gd" id="4_xlg7c"]
-[ext_resource type="PackedScene" uid="uid://53mv8wotyrc0" path="res://scene/water.tscn" id="4_xwcet"]
 [ext_resource type="PackedScene" uid="uid://4iaasxyekkor" path="res://scene/chest.tscn" id="5_0lu6w"]
 [ext_resource type="Script" uid="uid://d25nqlla4trm1" path="res://src/dimension.gd" id="5_81276"]
 [ext_resource type="Script" uid="uid://clww0ee7xv23x" path="res://src/item_manager.gd" id="5_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://dcnr258lg7xl4" path="res://scene/player.tscn" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://cbk6taqw6rq1j" path="res://scene/debug_placeable.tscn" id="6_i6gbm"]
-[ext_resource type="Resource" uid="uid://blr6p5ijlrute" path="res://data/dimension/island.tres" id="6_ym5sv"]
 [ext_resource type="PackedScene" uid="uid://b3r4h71ndb7f2" path="res://scene/sun.tscn" id="7_qpk70"]
 [ext_resource type="PackedScene" uid="uid://drx66fiugetl6" path="res://scene/ray.tscn" id="9_ym5sv"]
+[ext_resource type="Resource" uid="uid://dcor6vlcwxi6u" path="res://data/dimension/cavern.tres" id="10_0lu6w"]
+[ext_resource type="Resource" uid="uid://blr6p5ijlrute" path="res://data/dimension/island.tres" id="10_i6gbm"]
 
 [node name="Game" type="Node" unique_id=202458787 node_paths=PackedStringArray("ray")]
 script = ExtResource("1_dbls1")
@@ -24,10 +24,12 @@ ray = NodePath("RayCast3D")
 sky_gradient = ExtResource("2_ve786")
 placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("6_i6gbm")])
 
-[node name="Generation" type="Node" parent="." unique_id=1695619961 node_paths=PackedStringArray("chunk_parent")]
+[node name="Generation" type="Node" parent="." unique_id=1695619961 node_paths=PackedStringArray("chunk_parent", "game")]
+physics_interpolation_mode = 2
 script = ExtResource("1_5kiuu")
-dimensions_lut = Array[ExtResource("5_81276")]([ExtResource("6_ym5sv")])
+dimensions_lut = Array[ExtResource("5_81276")]([ExtResource("10_i6gbm"), ExtResource("10_0lu6w")])
 chunk_parent = NodePath("../Chunks")
+game = NodePath("..")
 metadata/_custom_type_script = "uid://misyyaflqf27"
 
 [node name="Chunks" type="Node3D" parent="." unique_id=1909977996]
@@ -59,8 +61,6 @@ script = ExtResource("5_ll5lq")
 process_priority = 2
 process_physics_priority = 2
 physics_interpolation_mode = 2
-
-[node name="Water" parent="." unique_id=1868927651 instance=ExtResource("4_xwcet")]
 
 [node name="Animals" type="Node" parent="." unique_id=503057786]
 

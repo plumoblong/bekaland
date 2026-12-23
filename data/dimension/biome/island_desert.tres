@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="Biome" format=3 uid="uid://d0xpthn3p1s05"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_k4ifk"]
+[ext_resource type="Resource" uid="uid://bsjj7biig1ufp" path="res://data/dimension/foliage/rule_cactus.tres" id="2_egh83"]
+[ext_resource type="Gradient" uid="uid://ci7ggv6njel1p" path="res://data/dimension/biome/cg_island_desert.tres" id="3_rh25e"]
+[ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="4_ry3iw"]
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="6_xobjn"]
+
+[sub_resource type="Resource" id="Resource_rh25e"]
+script = ExtResource("1_k4ifk")
+spawn_id = "rock"
+min_height = 0.12
+jitter_min = 24.0
+jitter_max = 48.0
+chance = 0.03
+
+[sub_resource type="Resource" id="Resource_egh83"]
+script = ExtResource("1_k4ifk")
+spawn_id = "small_rock"
+min_height = 0.03
+max_height = 0.2
+jitter_min = 16.0
+jitter_max = 32.0
+chance = 0.1
+
+[sub_resource type="Resource" id="Resource_ry3iw"]
+script = ExtResource("1_k4ifk")
+spawn_id = "shrub"
+jitter_min = 16.0
+chance = 0.05
+
+[resource]
+script = ExtResource("6_xobjn")
+biome_name = "Desert"
+temperature = 0.8
+moisture = 0.2
+surface_color_gradient = ExtResource("3_rh25e")
+foliage_rules = Array[ExtResource("1_k4ifk")]([SubResource("Resource_rh25e"), SubResource("Resource_egh83"), SubResource("Resource_ry3iw"), ExtResource("2_egh83")])
+metadata/_custom_type_script = "uid://b7lpygstw1rph"

@@ -1,37 +1,52 @@
 extends Node3D
 class_name Water
 
-@onready var mesh : MeshInstance3D = get_node("MeshInstance3D")
-
-@export var is_lava : bool = false
+@export var mesh : MeshInstance3D
+@export var area : Area3D
+@export var shape : CollisionShape3D
 
 const WATER_MAT : StandardMaterial3D = preload("res://material/water.tres")
 const LAVA_MAT : StandardMaterial3D = preload("res://material/lava.tres")
+const ICE_MAT : StandardMaterial3D = preload("res://material/ice.tres")
 
-func _process(delta: float) -> void:
-	mesh.material_override.uv1_offset += Vector3(delta, delta, delta) * 0.04
+enum WaterType {
+	WATER, LAVA, ICE
+}
+
+@export var current_type : WaterType = WaterType.WATER
+
+func _ready() -> void:
+	area.body_entered.connect(_on_body_entered)
+	area.body_exited.connect(_on_body_exited)
 
 func _on_body_entered(body: Node3D) -> void:
 	#print(body)
 	if body is not CharacterEntity:
 		return
-	body._is_in_water = not is_lava
-	body._is_in_lava = is_lava
-	body.movement.movement_mult = 0.2 if is_lava else 0.5
+	body._is_in_water = current_type != WaterType.LAVA
+	body._is_in_lava = current_type == WaterType.LAVA
+	body.movement.movement_mult = 0.2 if current_type == WaterType.LAVA else 0.5
 	 
 func _on_body_exited(body: Node3D) -> void:
 	#print(body)
 	if body is not CharacterEntity:
 		return
+	
+	if body.global_position.y < _G.game.get_sea_level():
+		return
+		
 	body._is_in_water = false
 	body._is_in_lava = false
 	body.movement.movement_mult = 1.0
 
-func set_lava(a : bool) -> void:
-	if a == is_lava: 
-		return
-	is_lava = a
-	if is_lava:
-		mesh.material_override = LAVA_MAT
-	else:
-		mesh.material_override = WATER_MAT
+func set_type(type : WaterType = WaterType.WATER) -> void:
+	shape.disabled = type != WaterType.ICE
+	
+	match type:
+		WaterType.LAVA:
+			mesh.material_override = LAVA_MAT
+		WaterType.ICE:
+			mesh.material_override = ICE_MAT
+		_:
+			mesh.material_override = WATER_MAT
+	

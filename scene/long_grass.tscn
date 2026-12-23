@@ -2,21 +2,26 @@
 
 [ext_resource type="Script" uid="uid://bw8ivcky3mw2y" path="res://src/long_grass.gd" id="1_ehiel"]
 [ext_resource type="Texture2D" uid="uid://deeggl8ek01c6" path="res://texture/grass.png" id="1_j0gcf"]
+[ext_resource type="Shader" uid="uid://bordgtjr4vvbh" path="res://src/foliage.gdshader" id="2_cj643"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="3_y2rvj"]
 [ext_resource type="Script" uid="uid://c5m7qrah0eb4r" path="res://src/item_pickup_spawner.gd" id="4_slkl1"]
 [ext_resource type="Script" uid="uid://brptackfci4hp" path="res://src/loot_table.gd" id="5_jsioi"]
 [ext_resource type="Script" uid="uid://dh0eisfiobd56" path="res://src/loot.gd" id="6_cj643"]
 [ext_resource type="Resource" uid="uid://dklxca8uojg7e" path="res://data/item/wheat.tres" id="7_jsioi"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gngh"]
-transparency = 4
-cull_mode = 2
-albedo_color = Color(0.43359998, 0.6, 0.21600002, 1)
-albedo_texture = ExtResource("1_j0gcf")
-metallic_specular = 0.0
-texture_filter = 0
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jsioi"]
+render_priority = 0
+shader = ExtResource("2_cj643")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("1_j0gcf")
+shader_parameter/albedo_texture_size = Vector2i(32, 32)
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_d0u6y"]
+material = SubResource("ShaderMaterial_jsioi")
 orientation = 2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
@@ -37,19 +42,19 @@ SubResource("Resource_gg0gu"): 1.0
 loot_chance_percent = 0.5
 metadata/_custom_type_script = "uid://brptackfci4hp"
 
-[node name="LongGrass" type="StaticBody3D" unique_id=1215575340 node_paths=PackedStringArray("health", "hitbox", "body")]
+[node name="LongGrass" type="StaticBody3D" unique_id=1215575340 node_paths=PackedStringArray("health", "hitbox", "body", "colorful_mesh")]
 collision_layer = 8
 collision_mask = 8
 script = ExtResource("1_ehiel")
 health = NodePath("Health")
 hitbox = NodePath("CollisionShape3D")
 body = NodePath("Body")
+colorful_mesh = [NodePath("Body/Mesh"), NodePath("Body/Mesh2")]
 
 [node name="Body" type="Node3D" parent="." unique_id=1116890410]
 
 [node name="Mesh" type="MeshInstance3D" parent="Body" unique_id=191138142]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-material_override = SubResource("StandardMaterial3D_3gngh")
 visibility_range_end = 300.0
 visibility_range_end_margin = 5.0
 visibility_range_fade_mode = 1
@@ -57,7 +62,6 @@ mesh = SubResource("PlaneMesh_d0u6y")
 
 [node name="Mesh2" type="MeshInstance3D" parent="Body" unique_id=108359652]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.5, 0)
-material_override = SubResource("StandardMaterial3D_3gngh")
 visibility_range_end = 300.0
 visibility_range_end_margin = 5.0
 visibility_range_fade_mode = 1

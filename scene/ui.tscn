@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bh81yl5epquee" path="res://images/health_empty.png" id="4_ajaei"]
 [ext_resource type="FontFile" uid="uid://07o6bh33do7h" path="res://font/timesb.ttf" id="4_xh8xk"]
 [ext_resource type="Texture2D" uid="uid://cb2u4sk2okly1" path="res://images/health.png" id="5_0oc5v"]
+[ext_resource type="Texture2D" uid="uid://bm8xlnt8smhfu" path="res://images/placable_icon.png" id="5_vqisl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xcrjw"]
 atlas = ExtResource("3_xcrjw")
@@ -238,7 +239,7 @@ script = ExtResource("1_s2f8l")
 metadata/_edit_use_anchors_ = true
 
 [node name="WaterOverlay" type="TextureRect" parent="." unique_id=888591535]
-modulate = Color(1, 0.5411765, 0, 0.5019608)
+modulate = Color(0, 0.3833332, 1, 0.6666667)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -310,6 +311,19 @@ offset_right = 40.0
 offset_bottom = 19.0
 text = "10.0"
 
+[node name="PlaceableIcon" type="TextureRect" parent="Alive/Crosshair" unique_id=1470993856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 12)
+texture = ExtResource("5_vqisl")
+expand_mode = 1
+stretch_mode = 3
+
 [node name="Bars" type="Control" parent="Alive" unique_id=843029974]
 layout_mode = 1
 anchors_preset = 7
@@ -324,9 +338,9 @@ mouse_filter = 1
 [node name="Health" type="TextureRect" parent="Alive/Bars" unique_id=397417697]
 modulate = Color(1, 0.29000002, 0.29000002, 1)
 layout_mode = 1
-offset_left = -104.0
+offset_left = -106.0
 offset_top = -81.0
-offset_right = -34.0
+offset_right = -36.0
 offset_bottom = -67.0
 mouse_filter = 0
 texture = ExtResource("5_0oc5v")
@@ -360,6 +374,21 @@ offset_top = 1.0
 offset_right = 108.0
 offset_bottom = 14.0
 color = Color(1, 0, 0, 0)
+
+[node name="ItemLabel" type="Label" parent="Alive/Bars" unique_id=241132467]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.7246094
+anchor_right = 1.0
+anchor_bottom = 0.76171875
+offset_left = -320.0
+offset_top = -103.0
+offset_right = 320.0
+offset_bottom = -86.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "Rock x1"
+horizontal_alignment = 1
 
 [node name="InteractLabel" type="Label" parent="Alive" unique_id=147944267]
 layout_mode = 1

@@ -5,9 +5,7 @@
 [resource]
 script = ExtResource("1_am0me")
 spawn_id = "rock"
-min_height = 25.0
-max_height = 40.0
-step = 64
+min_height = 0.16
 jitter_min = 24.0
 jitter_max = 48.0
-chance = 0.5
+chance = 0.03

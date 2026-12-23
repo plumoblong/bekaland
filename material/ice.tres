@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dm4wg7x8cuv8a"]
+
+[ext_resource type="Texture2D" uid="uid://dmpaqju5tmncr" path="res://texture/ice.png" id="1_vpold"]
+
+[resource]
+render_priority = 1
+transparency = 4
+cull_mode = 2
+albedo_color = Color(0.61960787, 0.96862745, 1, 0.7764706)
+albedo_texture = ExtResource("1_vpold")
+metallic_specular = 0.0
+uv1_scale = Vector3(16, 16, 16)
+uv1_triplanar_sharpness = 150.0
+texture_filter = 0

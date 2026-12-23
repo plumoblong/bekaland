@@ -48,7 +48,7 @@ hitbox = NodePath("CollisionPolygon3D")
 body = NodePath("Body")
 loot_spawner = NodePath("LootSpawner")
 material = 2
-shake_duration = 0.5
+shake_duration = 0.1
 metadata/_custom_type_script = "uid://13a34exta3wo"
 
 [node name="Body" type="Node3D" parent="." unique_id=1452249623]

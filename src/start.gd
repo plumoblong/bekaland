@@ -4,6 +4,8 @@ class_name GameStart
 func _ready() -> void:
 	_F.setup()
 	_G.set_init_flags()
+	
+	
 
 	await get_tree().create_timer(2.0).timeout
 	

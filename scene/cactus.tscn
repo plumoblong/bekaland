@@ -11,11 +11,10 @@ albedo_texture = ExtResource("1_6ebpx")
 metallic_specular = 0.0
 texture_filter = 0
 
-[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
-height = 3.0
-radial_segments = 5
-rings = 7
-is_hemisphere = true
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0cd5y"]
+height = 3.5
+radial_segments = 6
+rings = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brag7"]
 transparency = 4
@@ -34,25 +33,26 @@ script = ExtResource("1_whoh6")
 health = NodePath("Health")
 hitbox = NodePath("CollisionShape3D")
 body = NodePath("Body")
+material = 1
 
 [node name="Body" type="Node3D" parent="." unique_id=1994931070]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1671705584]
-transform = Transform3D(1.4133735, 0, 0, 0, 1.1778071, 0, 0, 0, 1.4133735, 0, -0.37264213, 0)
+transform = Transform3D(1.4133735, 0, 0, 0, 1.1778071, 0, 0, 0, 1.4133735, 0, 1.3773576, 0)
 material_override = SubResource("StandardMaterial3D_y33is")
 visibility_range_end = 600.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-mesh = SubResource("SphereMesh_g4v7s")
+mesh = SubResource("CapsuleMesh_0cd5y")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=541381776]
-transform = Transform3D(1.5547109, 0, 0, 0, 1.2955879, 0, 0, 0, 1.5547109, 0, -0.5927402, 0)
+transform = Transform3D(1.5547109, 0, 0, 0, 1.2955878, 0, 0, 0, 1.5547109, 0, 1.2405931, 0)
 material_override = SubResource("StandardMaterial3D_brag7")
 visibility_range_end = 600.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
-mesh = SubResource("SphereMesh_g4v7s")
+mesh = SubResource("CapsuleMesh_0cd5y")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2011272778]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

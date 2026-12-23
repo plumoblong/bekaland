@@ -4,8 +4,5 @@
 
 [resource]
 script = ExtResource("1_t0i10")
-min_height = 35.0
-max_height = 80.0
-jitter_min = 10.0
-jitter_max = 48.0
-chance = 0.7
+min_height = 0.353
+chance = 0.278

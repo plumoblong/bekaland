@@ -10,6 +10,7 @@ class_name WorldDestroyable
 @export var item_spawner_slot : InventorySlot 
 @export var material : Mat = Mat.NONE
 
+@export var colorful_mesh : Array[MeshInstance3D]
 
 @export var shake_strength : float = 0.25
 @export var shake_duration : float = 0.25
@@ -22,14 +23,30 @@ enum Mat {
 
 const SHAKE_FRAMERATE : float = 25.0
 
+var _already_setup : bool = false
+
 func setup() -> void:
+	
+	if health:
+		health.value = health.max_health
+	
+	#print("hello", name)
+	
+	if _already_setup:
+		return
 	
 	if health:
 		health.damaged.connect(_on_damaged)
 		health.died.connect(_on_die)
-		physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		
 		add_to_group(_G.GROUP_DESTROYABLE)
+		
+	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	
+	_already_setup = true
+
+func set_color(color : Color) -> void:
+	for mi : MeshInstance3D in colorful_mesh:
+		mi.set_instance_shader_parameter(&"tint", color)
 
 func damage(value : float = 0.1) -> void:
 	health.hurt(value)
@@ -39,7 +56,7 @@ func damage_with_item(item : Item) -> void:
 	
 func _get_damage_from_item(item : Item) -> float:
 	if item == null:
-		return 0.1 # bare-hands fallback, same as damage()'s default
+		return 0.1 
 	match material:
 		Mat.ROCK:
 			return item.rock_damage

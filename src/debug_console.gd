@@ -17,7 +17,8 @@ var _history_index : int = -1
 
 var _debug_values : Dictionary[String, Variant] = {
 	"world_timescale" : 1.0,
-	"info" : false
+	"info" : false,
+	"noclip" : false
 }
 
 var _can_use : bool = true
@@ -140,6 +141,12 @@ func _execute_command(cmd: String, args: Array) -> void:
 			_G.game.world_time = float(args[0])
 		"debug":
 			_debug_values["info"] = not _debug_values["info"]
+		"noclip":
+			_debug_values["noclip"] = not _debug_values["noclip"]
+		"kill":
+			if _G.game:
+				_G.game.player.health.hurt(1000.0)
+				echo("player killed at " + str(_G.game.player.global_position))
 		_:
 			echo("invalid command", true)
 	

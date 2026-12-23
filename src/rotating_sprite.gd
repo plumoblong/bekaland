@@ -21,7 +21,6 @@ const FRAME_SIDE := 2
 
 func _ready() -> void:
 	_facing = get_parent()
-	billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 	visibility_range_end = 300.0
 	visibility_range_end_margin = 10.0

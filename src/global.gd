@@ -51,7 +51,9 @@ func set_init_flags() -> void:
 			_host_os = "mobile"
 		_:
 			_host_os = "pc"
-		
+	
+	seed(Time.get_unix_time_from_system())
+	
 	_is_debug_build = OS.has_feature("debug")
 	override_max_fps(false)
 	$Version.text = str(_G.VERSION) 

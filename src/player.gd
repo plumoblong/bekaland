@@ -11,14 +11,15 @@ class_name Player
 @onready var pickup_spawner : ItemPickupSpawner = get_node("PickupSpawner")
 
 @onready var body_sprite : Node3D = get_node("Body")
-@onready var head_sprite : Sprite3D = get_node("Body/Head")
-@onready var held_item_sprite : Sprite3D = get_node("Body/HeldItem")
-@onready var held_item_light : OmniLight3D = get_node("Body/HeldItem/OmniLight3D")
+@onready var held_item_sprite : Sprite3D = $HeldItem
+@onready var held_item_light : OmniLight3D = $HeldItem/OmniLight3D
 
 @onready var timer_suffocation : Timer = get_node("SuffocationTimer")
 @onready var timer_respawn : Timer = get_node("RespawnTimer")
 
 @onready var crafting_manager : CraftingManager = get_node("CraftingManager")
+
+const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.5, -0.5, -0.8)
 
 const MOUSE_SENSITIVITY : float = 0.0025
 
@@ -27,9 +28,9 @@ const SUFFOCATION_TIME : float = 1.0
 const SUFFOCATION_DAMAGE : float = 0.1
  
 const CAMERA_BOB_SPEED : float = 9.0
-const CAMERA_BOB_HEIGHT : float = 0.1
+const CAMERA_BOB_HEIGHT : float = 0.2
 
-const CAMERA_FOV_NORMAL : float = 80.0
+const CAMERA_FOV_NORMAL : float = 90.0
 const CAMERA_FOV_ZOOM : float = 30.0
 
 var _camera_movement_mult : float = 0.0
@@ -48,16 +49,16 @@ var selected_hotbar : int = 0
 
 var last_health : float = 0.0
 
-var _current_damage : float = 0.1
-
 var held_item : InventorySlot
 
 var _ray_point : Vector3 = Vector3.ZERO
 var _ray_norm : Vector3 = Vector3.ZERO
 
 var _spawn_position : Vector3 = Vector3.ZERO
+var _queued_spawn_position : Vector3
+
 var _checkpoint_set : bool = false
-const _SPAWN_RADIUS : float = 200.0
+const _SPAWN_RADIUS : float = 131072.0
 
 var can_interact : bool = false
 var _current_interact_id : String = ""
@@ -66,13 +67,21 @@ var _camera_distance : float = 0.0
 
 func _ready() -> void:
 	_C.set_captured(true)
+	set_multiplayer_authority(0)
 	ui.pulse(Color(0.0, 0.0, 0.0, 1.0), 1.0)
 	inv_manager.select_slot(selected_hotbar)
 	
 	_F.config_entry_changed.connect(_on_config_entry_changed)
 	
 	await get_tree().create_timer(0.1).timeout
+	
+	_get_spawn_position()
 	health.respawn()
+	
+	await get_tree().create_timer(0.1).timeout
+	
+	_G.loading_screen.dectivate()
+	_G.override_max_fps(false)
 	
 func _input(event : InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -89,13 +98,12 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 			
 
 func _physics_process(delta: float) -> void:
-	head_sprite.rotation_degrees.x = head.rotation_degrees.x
 	movement.move_speed = 8.0 + health.get_ratio() * 12.0
 	movement.update(delta)
 	
 	if can_control and health.alive and not _T.is_open():
 		movement.wish_dir = Input.get_vector("left", "right", "forward", "back")
-		if Input.is_action_pressed("jump"):
+		if Input.is_action_just_pressed("jump"):
 			movement.jump()
 		
 		_handle_drop()
@@ -105,7 +113,7 @@ func _physics_process(delta: float) -> void:
 			_ray_point = ray.get_collision_point()
 			_ray_norm = ray.get_collision_normal()
 			
-			_update_ghost()
+			#_update_ghost()
 			
 			if Input.is_action_just_pressed("place"):
 				_handle_placing()
@@ -128,6 +136,7 @@ func _process(delta: float) -> void:
 	if health.alive and not _T.is_open():
 		_update_camera(delta)
 		_handle_inventory()
+		
 		_update_effects(delta)
 		
 		if Input.is_action_just_pressed("interact"):
@@ -135,72 +144,51 @@ func _process(delta: float) -> void:
 			
 		if Input.is_action_just_pressed("screenshot"):
 			_F.screenshot()
-	inv_manager.active = health.alive
 	
+	inv_manager.active = health.alive
+	movement.noclip_mode = _T.get_debug_value("noclip")
 		
 func _handle_placing() -> void:
-	if not _can_place_item(): 
+	if not _can_place(): 
 		return
 	held_item.place_item(_ray_point, placeable_ghost.rotation)
+	if held_item.is_empty(): 
+		_reset_held_item_things()
 
 func _update_boundaries() -> void:
-	if global_position.y < -30.0:
+	if global_position.y < -200.0:
 		global_position.y = 200.0
 
-func _can_place_item() -> bool:
+func _can_place() -> bool:
 	var c : Node3D = ray.get_collider()
+	#print(c.name)
 	if c:
 		return c.is_in_group(_G.GROUP_CAN_PLACE)
 	return false
 	
-func _update_ghost() -> void:
-	if not _can_place_item():
-		placeable_ghost.hide()
-		return
+func can_place_item() -> bool:
+	if not _can_place():
+		return false
 		
 	if held_item.is_empty(): 
-		placeable_ghost.hide()
-		return
+		return false
 		
-	var i : Item = held_item.item
-	if i.placeable_id == Game.Placeables.NONE:
-		placeable_ghost.hide()
-		return
+	if held_item.item.placeable_id == Game.Placeables.NONE:
+		return false
 	
-	placeable_ghost.show()
-	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
-	placeable_ghost.rotation = _ray_norm if i.place_snap_to_normal else rotation
-	placeable_ghost.scale = i.place_ghost_size
+	return true
 
 func _handle_attack() -> void:
 	var obj : Node3D = ray.get_collider()
 	
-	#print(obj)
-	
 	if obj == null or obj == self: 
 		return
 	
-	#var pos : Vector3 = ray.get_collision_point()
-	#var norm : Vector3 = ray.get_collision_normal()
-	_check_damageable_object(obj)
-			
-func _check_damageable_object(obj : Node) -> void:
+	attacking.attack(obj, held_item.item)
 	
-	if obj.is_in_group(_G.GROUP_DESTROYABLE):
-		_set_ui_last_health(obj.health)
-		obj.damage_with_item(held_item.item)
-		
-	elif obj.is_in_group(_G.GROUP_ENTITY):
-		_set_ui_last_health(obj.health)
-		obj.health.hurt_with_item(held_item.item)
-		
-func _set_ui_last_health(h : Health) -> void:
-	if h == null:
-		ui.set_last_health(0.0)
-		return
-	if h.invincible: return
-	var r : float = max(0.0, (h.value - _current_damage) / h.max_health)
-	ui.set_last_health(r)
+func _on_attack_successful(object: Node3D) -> void:
+	
+	ui.set_last_health(object.health.get_ratio())
 	
 func _update_camera(delta : float) -> void:
 	var fov : float = CAMERA_FOV_ZOOM if Input.is_action_pressed("zoom") and can_control else CAMERA_FOV_NORMAL
@@ -215,7 +203,7 @@ func _update_camera(delta : float) -> void:
 	
 	var form : float = abs(sin(_G.time * b))
 	
-	head.position.y = 1.706 + (form * _camera_movement_mult)
+	head.position.y = 2.0 + (form * _camera_movement_mult)
 
 func _handle_drop() -> void:
 	if held_item.is_empty():
@@ -226,6 +214,7 @@ func _handle_drop() -> void:
 		var v : float = (1.0 + velocity.length())
 		pickup_spawner.create(held_item, (d * v).normalized() * 1.5)
 		held_item.set_empty()
+		_reset_held_item_things()
 
 func _handle_inventory() -> void:
 	if Input.is_action_just_pressed("inventory"):
@@ -306,6 +295,7 @@ func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	ui.pulse(Color.RED, time)
 
 func _on_health_died() -> void:
+	_get_spawn_position()
 	body_sprite.hide()
 	timer_respawn.start(RESPAWN_TIME)
 	_reset_status()
@@ -314,8 +304,10 @@ func _on_health_died() -> void:
 	_C.set_captured(false)
 
 func _on_health_respawned() -> void:
-	body_sprite.show()
-	global_position = get_spawn_position()
+	movement.movement_mult = 1.0
+	if not is_multiplayer_authority(): 
+		body_sprite.show()
+	global_position = _queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
 	_C.set_captured(true)
 
@@ -323,32 +315,33 @@ func _on_respawn_timer_timeout() -> void:
 	health.respawn()
 
 func _on_pickup_query_body_entered(body: Node3D) -> void:
-	print(body.get_groups())
 	if body.is_in_group(_G.GROUP_PICKUP):
 		body.pickup(inv_manager.inventory)
 		
-	_on_inventory_manager_hotbar_slot_selected(selected_hotbar)
-	
 func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 	held_item = inv_manager.inventory.get_hotbar_item(slot_id)
 	if not held_item.is_empty():
 		held_item_sprite.show()
 		held_item_sprite.texture = held_item.item.icon
-		held_item_sprite.pixel_size = 0.25 / held_item.item.icon.get_height()
+		held_item_sprite.pixel_size = 0.8 / held_item.item.icon.get_height()
 		held_item_sprite.shaded = not held_item.item.emits_light
 		held_item_light.visible = held_item.item.emits_light
 		held_item_light.light_color = held_item.item.light_emit_color
+		ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
 	else:
-		held_item_sprite.hide()
+		_reset_held_item_things()
+		
+func _reset_held_item_things() -> void:
+	#ui.set_item_label("")
+	held_item_sprite.hide()
 
-func get_spawn_position(override : Vector3 = Vector3.INF) -> Vector3:
-	var f : Vector3
+func _get_spawn_position() -> void:
 	if _checkpoint_set:
-		f = _spawn_position
-	else:
-		var o : Vector3 = Vector3(randf_range(-_SPAWN_RADIUS, _SPAWN_RADIUS), 0.0,  randf_range(-_SPAWN_RADIUS, _SPAWN_RADIUS))
-		f = _G.game.get_terrain_height(o) if override == Vector3.INF else override
-	return f
+		_queued_spawn_position = _spawn_position
+		return
+	
+	var o : Vector3 = Vector3(0.5 - randf(), 0.0, 0.5 - randf()).normalized() * _SPAWN_RADIUS * 2.0
+	_queued_spawn_position = _G.game.generation.find_position_in_height_range(o, 0.05, 0.1)
 
 func _on_station_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_STATION):

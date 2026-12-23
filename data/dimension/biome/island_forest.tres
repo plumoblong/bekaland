@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="Biome" format=3 uid="uid://ci18fqf4mi0j6"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_1nrpl"]
+[ext_resource type="Resource" uid="uid://xwe47dlybqsm" path="res://data/dimension/foliage/rule_grass.tres" id="2_dolht"]
+[ext_resource type="Resource" uid="uid://dhfajob7u202i" path="res://data/dimension/foliage/rule_rock.tres" id="3_hm2je"]
+[ext_resource type="Resource" uid="uid://c1shjge8qtxf1" path="res://data/dimension/foliage/rule_small_rock.tres" id="4_rnb55"]
+[ext_resource type="Resource" uid="uid://rrgnub1v0e81" path="res://data/dimension/foliage/rule_shrub.tres" id="5_w7wsi"]
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="6_q0hnw"]
+[ext_resource type="Gradient" uid="uid://cwktjnm6fhb68" path="res://data/dimension/biome/cg_island_forest.tres" id="7_1nrpl"]
+[ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="7_dolht"]
+
+[sub_resource type="Resource" id="Resource_1nrpl"]
+script = ExtResource("1_1nrpl")
+min_height = 0.2
+jitter_max = 16.0
+chance = 0.4
+
+[resource]
+script = ExtResource("6_q0hnw")
+biome_name = "Forest"
+temperature = 0.4
+moisture = 0.6
+surface_color_gradient = ExtResource("7_1nrpl")
+foliage_rules = Array[ExtResource("1_1nrpl")]([SubResource("Resource_1nrpl"), ExtResource("2_dolht"), ExtResource("3_hm2je"), ExtResource("4_rnb55"), ExtResource("5_w7wsi")])
+metadata/_custom_type_script = "uid://b7lpygstw1rph"
