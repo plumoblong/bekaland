@@ -6,6 +6,8 @@ class_name PopupScreen
 @onready var label : Label = get_node("HBoxContainer/Label")
 @onready var warning : Node2D = get_node("Warning")
 
+@onready var popup_sound : AudioStreamPlayer = get_node("AudioStreamPlayer")
+
 signal accepted
 signal closed
 
@@ -18,9 +20,11 @@ var _show_warning : bool = false
 func _ready() -> void:
 	confirm_button.pressed.connect(_confirm_button_pressed)
 	close_button.pressed.connect(_close_button_pressed)
+	warning.hide()
 
 func activate(id : int, show_warning : bool = false,  info : String = "Error", accept_text : String = "Accept", close_text : String = "Close") -> void:
 	shown = true
+	popup_sound.play()
 	label.text = info
 	_show_warning = show_warning
 	confirm_button.text = accept_text

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dx3u41o4gjwgj" path="res://src/popup_menu.gd" id="1_o5va8"]
 [ext_resource type="Texture2D" uid="uid://brhk61wa2e658" path="res://texture/warning.png" id="2_g5pwt"]
+[ext_resource type="AudioStream" uid="uid://cjujfkejpxdg2" path="res://sound/ui_0.wav" id="3_bpl8i"]
+[ext_resource type="AudioStream" uid="uid://44rw2pxpddye" path="res://sound/ui_1.wav" id="4_ic5g8"]
+[ext_resource type="AudioStream" uid="uid://itnw7fi67nm" path="res://sound/ui_5.wav" id="5_ic5g8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rdvac"]
 
@@ -44,6 +47,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.5019608)
 
 [node name="Warning" type="Node2D" parent="." unique_id=1833207585]
+visible = false
 
 [node name="Sprite" type="Sprite2D" parent="Warning" unique_id=2108138130]
 position = Vector2(48, 168)
@@ -84,6 +88,8 @@ metadata/_edit_use_anchors_ = true
 [node name="Confirm" type="Button" parent="HBoxContainer" unique_id=1873672123]
 custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("3_bpl8i")
+theme_override_sounds/pressed_sound = ExtResource("4_ic5g8")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -103,6 +109,8 @@ text = "Accept"
 [node name="Close" type="Button" parent="HBoxContainer" unique_id=1704091571]
 custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("3_bpl8i")
+theme_override_sounds/pressed_sound = ExtResource("4_ic5g8")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -118,3 +126,8 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_08m7n")
 theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_ueynx")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ep3bd")
 text = "Close"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1903072356]
+stream = ExtResource("5_ic5g8")
+volume_db = -2.8
+mix_target = 2

@@ -14,7 +14,6 @@ class_name Player
 @onready var held_item_sprite : Sprite3D = $HeldItem
 @onready var held_item_light : OmniLight3D = $HeldItem/OmniLight3D
 
-@onready var timer_suffocation : Timer = get_node("SuffocationTimer")
 @onready var timer_respawn : Timer = get_node("RespawnTimer")
 
 @onready var crafting_manager : CraftingManager = get_node("CraftingManager")
@@ -22,10 +21,6 @@ class_name Player
 const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.5, -0.5, -0.8)
 
 const MOUSE_SENSITIVITY : float = 0.0025
-
-const SUFFOCATION_THRES : float = 0.01
-const SUFFOCATION_TIME : float = 1.0
-const SUFFOCATION_DAMAGE : float = 0.1
  
 const CAMERA_BOB_SPEED : float = 8.0
 const CAMERA_BOB_HEIGHT : float = 0.2
@@ -40,8 +35,6 @@ var last_entrance_position : Vector3
 var last_cave_entrance_position : Vector3
 
 const RESPAWN_TIME : float = 3.0
-
-var oxygen : float = 1.0
 
 var can_control : bool = false 
 
@@ -107,13 +100,14 @@ func _physics_process(delta: float) -> void:
 			movement.jump()
 		
 		_handle_drop()
+		status_effects.update_effects(delta)
 		
 		if ray.is_colliding():
 			
 			_ray_point = ray.get_collision_point()
 			_ray_norm = ray.get_collision_normal()
 			
-			#_update_ghost()
+			_update_ghost()
 			
 			if Input.is_action_just_pressed("place"):
 				_handle_placing()
@@ -137,7 +131,7 @@ func _process(delta: float) -> void:
 		_update_camera(delta)
 		_handle_inventory()
 		
-		_update_effects(delta)
+		
 		
 		if Input.is_action_just_pressed("interact"):
 			_handle_interacting()
@@ -165,7 +159,28 @@ func _can_place() -> bool:
 	if c:
 		return c.is_in_group(_G.GROUP_CAN_PLACE)
 	return false
+
+func _update_ghost() -> void:
+
+	if held_item.is_empty(): 
+		placeable_ghost.hide()
+		return
 	
+	if not _can_place():
+		placeable_ghost.hide()
+		return
+	
+	var i : Item = held_item.item
+	if i.placeable_id == Game.Placeables.NONE or not i.place_ghost_visible:
+		placeable_ghost.hide()
+		return
+	
+	placeable_ghost.show()
+	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
+	placeable_ghost.rotation = _ray_norm if i.place_snap_to_normal else rotation
+	placeable_ghost.scale = i.place_ghost_size
+
+
 func can_place_item() -> bool:
 	if not _can_place():
 		return false
@@ -267,27 +282,27 @@ func _handle_inventory() -> void:
 		held_item_light.light_energy = float(not is_submerged() and held_item.item.emits_light)
 			
 
-func _update_effects(delta : float) -> void:
-	#oxygen mechanic
-	if is_submerged():
-		if oxygen > 0.0:
-			oxygen -= delta * 0.15
-	else:
-		if oxygen < 1.0:
-			oxygen += delta * (1.0 - oxygen)
-			
-	if oxygen < SUFFOCATION_THRES:
-		if timer_suffocation.is_stopped():
-			timer_suffocation.start(SUFFOCATION_TIME)
-
-func _suffocate() -> void:
-	if oxygen < SUFFOCATION_THRES:
-		health.hurt(SUFFOCATION_DAMAGE)
-		timer_suffocation.start(SUFFOCATION_TIME)
-
-func _reset_status() -> void:
-	oxygen = 1.0
-	timer_suffocation.stop()
+#func _update_effects(delta : float) -> void:
+#	#oxygen mechanic
+#	if is_submerged():
+#		if oxygen > 0.0:
+#			oxygen -= delta * 0.15
+#	else:
+#		if oxygen < 1.0:
+#			oxygen += delta * (1.0 - oxygen)
+#			
+#	if oxygen < SUFFOCATION_THRES:
+#		if timer_suffocation.is_stopped():
+#			timer_suffocation.start(SUFFOCATION_TIME)
+#
+#func _suffocate() -> void:
+#	if oxygen < SUFFOCATION_THRES:
+#		health.hurt(SUFFOCATION_DAMAGE)
+#		timer_suffocation.start(SUFFOCATION_TIME)
+#
+#func _reset_status() -> void:
+#	oxygen = 1.0
+#	timer_suffocation.stop()
 	
 func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	if not health.alive: return
@@ -299,15 +314,16 @@ func _on_health_died() -> void:
 	_get_spawn_position()
 	#body_sprite.hide()
 	timer_respawn.start(RESPAWN_TIME)
-	_reset_status()
+	status_effects.reset_effects()
 	ui.pulse(Color(1.0, 0.0, 0.0, 1.0), 2.0)
 	inv_manager.close_inventory_ui()
 	_C.set_captured(false)
 
 func _on_health_respawned() -> void:
 	movement.movement_mult = 1.0
+	entity_ready()
 	#if not is_multiplayer_authority(): 
-	#	body_sprite.show()
+	#	body_sprite.show()`
 	global_position = _queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
 	_C.set_captured(true)
@@ -318,11 +334,11 @@ func _on_respawn_timer_timeout() -> void:
 func _on_pickup_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_PICKUP):
 		body.pickup(inv_manager.inventory)
-		
-		if held_item.is_empty():
-			return
-		
-		ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
+		#
+		#if held_item.is_empty():
+		#	return
+		#
+		#ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
 		
 func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 	held_item = inv_manager.inventory.get_hotbar_item(slot_id)

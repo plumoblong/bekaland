@@ -8,12 +8,12 @@
 [ext_resource type="Environment" uid="uid://bdy0j6uqhe1n0" path="res://data/dimension/default_environment.tres" id="4_81276"]
 [ext_resource type="PackedScene" uid="uid://b6u3hqgbgj046" path="res://scene/workbench.tscn" id="4_ve786"]
 [ext_resource type="Script" uid="uid://mr1vkpuqbn77" path="res://src/enemy_spawn.gd" id="4_xlg7c"]
-[ext_resource type="PackedScene" uid="uid://4iaasxyekkor" path="res://scene/chest.tscn" id="5_0lu6w"]
 [ext_resource type="Script" uid="uid://d25nqlla4trm1" path="res://src/dimension.gd" id="5_81276"]
 [ext_resource type="Script" uid="uid://clww0ee7xv23x" path="res://src/item_manager.gd" id="5_ll5lq"]
 [ext_resource type="PackedScene" uid="uid://dcnr258lg7xl4" path="res://scene/player.tscn" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://cbk6taqw6rq1j" path="res://scene/debug_placeable.tscn" id="6_i6gbm"]
 [ext_resource type="PackedScene" uid="uid://b3r4h71ndb7f2" path="res://scene/sun.tscn" id="7_qpk70"]
+[ext_resource type="PackedScene" uid="uid://dtvu6yaidsrqk" path="res://scene/furnace.tscn" id="8_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://drx66fiugetl6" path="res://scene/ray.tscn" id="9_ym5sv"]
 [ext_resource type="Resource" uid="uid://dcor6vlcwxi6u" path="res://data/dimension/cavern.tres" id="10_0lu6w"]
 [ext_resource type="Resource" uid="uid://blr6p5ijlrute" path="res://data/dimension/island.tres" id="10_i6gbm"]
@@ -22,7 +22,7 @@
 script = ExtResource("1_dbls1")
 ray = NodePath("RayCast3D")
 sky_gradient = ExtResource("2_ve786")
-placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("6_i6gbm")])
+placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("6_i6gbm"), ExtResource("8_ux4dc")])
 
 [node name="Generation" type="Node" parent="." unique_id=1695619961 node_paths=PackedStringArray("chunk_parent", "game")]
 script = ExtResource("1_5kiuu")
@@ -47,11 +47,10 @@ directional_shadow_max_distance = 720.0
 [node name="Skybox" parent="." unique_id=1926797977 node_paths=PackedStringArray("game") instance=ExtResource("7_qpk70")]
 game = NodePath("..")
 
-[node name="Spawner" type="Node" parent="." unique_id=1250086166 node_paths=PackedStringArray("animals_node", "enemies_node", "animal_spawn_timer")]
+[node name="Spawner" type="Node" parent="." unique_id=1250086166 node_paths=PackedStringArray("entities_node", "entity_spawn_timer")]
 script = ExtResource("4_xlg7c")
-animals_node = NodePath("../Animals")
-enemies_node = NodePath("../Enemies")
-animal_spawn_timer = NodePath("../AnimalSpawnTimer")
+entities_node = NodePath("../Entities")
+entity_spawn_timer = NodePath("../EntitySpawnTimer")
 
 [node name="ItemManager" type="Node" parent="." unique_id=511905055]
 script = ExtResource("5_ll5lq")
@@ -61,15 +60,13 @@ process_priority = 2
 process_physics_priority = 2
 physics_interpolation_mode = 2
 
-[node name="Animals" type="Node" parent="." unique_id=503057786]
-
-[node name="Enemies" type="Node" parent="." unique_id=299707615]
+[node name="Entities" type="Node" parent="." unique_id=503057786]
 
 [node name="PlayerObjects" type="Node" parent="." unique_id=1827651190]
 
 [node name="Pickups" type="Node" parent="." unique_id=68858412]
 
-[node name="AnimalSpawnTimer" type="Timer" parent="." unique_id=1580274333]
+[node name="EntitySpawnTimer" type="Timer" parent="." unique_id=1580274333]
 one_shot = true
 autostart = true
 

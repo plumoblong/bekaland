@@ -23,6 +23,7 @@
 [ext_resource type="Resource" uid="uid://ce7yq7vpa2r1u" path="res://data/item/recipes/recipe_pickaxe_rock.tres" id="13_pk8el"]
 [ext_resource type="AudioStream" uid="uid://b6dbj07foy010" path="res://sound/player_die_0.wav" id="14_bup7g"]
 [ext_resource type="PackedScene" uid="uid://33fpc0av3goo" path="res://scene/footstep_sfx.tscn" id="15_j4wxg"]
+[ext_resource type="Script" uid="uid://yyldwfgrutq3" path="res://src/status_effects.gd" id="16_3vgh4"]
 [ext_resource type="PackedScene" uid="uid://jl14wqy63fok" path="res://scene/ambience_sfx.tscn" id="16_bup7g"]
 [ext_resource type="Texture2D" uid="uid://dfvso2p1c4ohl" path="res://images/human.png" id="16_xsw3c"]
 [ext_resource type="PackedScene" uid="uid://cvxvo05kv24j1" path="res://scene/crafting_ui.tscn" id="17_4reak"]
@@ -56,11 +57,12 @@ texture_filter = 0
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_gwuoj")
 
-[node name="Player" type="CharacterBody3D" unique_id=1868531950 node_paths=PackedStringArray("health", "attacking", "movement", "inv_manager", "hitbox") groups=["Entity"]]
+[node name="Player" type="CharacterBody3D" unique_id=1868531950 node_paths=PackedStringArray("health", "status_effects", "attacking", "movement", "inv_manager", "hitbox") groups=["Entity"]]
 collision_layer = 69
 collision_mask = 69
 script = ExtResource("1_xo3ru")
 health = NodePath("Health")
+status_effects = NodePath("StatusEffects")
 attacking = NodePath("Attacking")
 movement = NodePath("Movement")
 inv_manager = NodePath("InventoryManager")
@@ -97,14 +99,16 @@ cooldown_timer = NodePath("../AttackCooldownTimer")
 
 [node name="Ambience" parent="." unique_id=1224693037 instance=ExtResource("16_bup7g")]
 
+[node name="StatusEffects" type="Node" parent="." unique_id=458124105 node_paths=PackedStringArray("health", "entity")]
+script = ExtResource("16_3vgh4")
+health = NodePath("../Health")
+entity = NodePath("..")
+
 [node name="Health" type="Node" parent="." unique_id=370502166]
 script = ExtResource("6_oh5ij")
 max_health = 2.0
 natural_heal = true
 alive = false
-
-[node name="SuffocationTimer" type="Timer" parent="." unique_id=95105889]
-one_shot = true
 
 [node name="RespawnTimer" type="Timer" parent="." unique_id=1073027787]
 one_shot = true
@@ -206,7 +210,6 @@ shape = SubResource("SphereShape3D_4reak")
 [node name="Ghost" type="MeshInstance3D" parent="." unique_id=1943790572]
 physics_interpolation_mode = 2
 top_level = true
-visible = false
 visibility_range_end = 8.0
 visibility_range_end_margin = 8.0
 visibility_range_fade_mode = 1
@@ -262,7 +265,6 @@ metadata/_custom_type_script = "uid://cyefixq68ujo7"
 [connection signal="damaged" from="Health" to="." method="_on_health_damaged"]
 [connection signal="died" from="Health" to="." method="_on_health_died"]
 [connection signal="respawned" from="Health" to="." method="_on_health_respawned"]
-[connection signal="timeout" from="SuffocationTimer" to="." method="_suffocate"]
 [connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]
 [connection signal="area_entered" from="Head/Camera3D/InteractQuery" to="." method="_on_interact_query_area_entered"]
 [connection signal="area_exited" from="Head/Camera3D/InteractQuery" to="." method="_on_interact_query_area_exited"]

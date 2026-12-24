@@ -21,7 +21,7 @@ metadata/_custom_type_script = "uid://owxpkers3g4w"
 [sub_resource type="Resource" id="Resource_b3psa"]
 script = ExtResource("1_j13ks")
 item = ExtResource("4_70u3p")
-quantity = 1
+quantity = 3
 metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [resource]

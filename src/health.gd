@@ -22,7 +22,8 @@ signal respawned
 
 enum DamageType {
 	GENERIC,
-	OXYGEN
+	SUFFOCATING,
+	BURNING,
 }
 
 func _ready() -> void:
@@ -34,6 +35,7 @@ func hurt(damage : float = 0.0, type : DamageType = DamageType.GENERIC) -> void:
 	if invincible: return
 	value -= damage
 	damaged.emit(damage, type)
+	print(damage, " ", type, " ", get_parent())
 	if value < 0.01:
 		die()
 		return

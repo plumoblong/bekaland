@@ -26,6 +26,12 @@ func _on_body_entered(body: Node3D) -> void:
 	body._is_in_water = current_type != WaterType.LAVA
 	body._is_in_lava = current_type == WaterType.LAVA
 	body.movement.movement_mult = 0.2 if current_type == WaterType.LAVA else 0.5
+	
+	if current_type == WaterType.LAVA:
+		body.set_on_fire(1.0)
+		
+	elif current_type == WaterType.WATER:
+		body.extinguish()
 	 
 func _on_body_exited(body: Node3D) -> void:
 	#print(body)
@@ -41,7 +47,7 @@ func _on_body_exited(body: Node3D) -> void:
 
 func set_type(type : WaterType = WaterType.WATER) -> void:
 	shape.disabled = type != WaterType.ICE
-	
+	current_type = type
 	match type:
 		WaterType.LAVA:
 			mesh.material_override = LAVA_MAT

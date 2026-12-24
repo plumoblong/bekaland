@@ -5,13 +5,6 @@
 [ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="3_olnoy"]
 [ext_resource type="Resource" uid="uid://dt8er2gdiecmp" path="res://data/dimension/structure/rule_cave_exit.tres" id="4_4baq4"]
 
-[sub_resource type="Resource" id="Resource_wdix2"]
-script = ExtResource("1_4baq4")
-spawn_id = "rock"
-min_height = 0.103
-jitter_min = 16.0
-chance = 0.06
-
 [sub_resource type="Resource" id="Resource_olnoy"]
 script = ExtResource("1_4baq4")
 spawn_id = "small_rock"
@@ -19,13 +12,20 @@ min_height = 0.03
 jitter_min = 32.0
 chance = 0.015
 
+[sub_resource type="Resource" id="Resource_wdix2"]
+script = ExtResource("1_4baq4")
+spawn_id = "rock"
+min_height = 0.103
+jitter_min = 16.0
+chance = 0.08
+
 [sub_resource type="Resource" id="Resource_4baq4"]
 script = ExtResource("1_4baq4")
 spawn_id = "iron_ore"
-min_height = 0.2
+min_height = 0.17
 jitter_min = 32.0
 jitter_max = 96.0
-chance = 0.01
+chance = 0.04
 
 [sub_resource type="Gradient" id="Gradient_ihoj5"]
 interpolation_mode = 2
@@ -36,6 +36,6 @@ colors = PackedColorArray(0.67, 0.66196, 0.5896, 1)
 script = ExtResource("3_fk88s")
 biome_name = "Common"
 surface_color_gradient = SubResource("Gradient_ihoj5")
-foliage_rules = Array[ExtResource("1_4baq4")]([SubResource("Resource_wdix2"), SubResource("Resource_olnoy"), SubResource("Resource_4baq4")])
+foliage_rules = Array[ExtResource("1_4baq4")]([SubResource("Resource_olnoy"), SubResource("Resource_wdix2"), SubResource("Resource_4baq4")])
 structure_rules = Array[ExtResource("3_olnoy")]([ExtResource("4_4baq4")])
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

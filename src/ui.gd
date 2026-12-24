@@ -10,7 +10,7 @@ var _p : Player
 @onready var water_overlay : TextureRect = get_node("WaterOverlay")
 @onready var fire_overlay : AnimatedSprite2D = get_node("FireOverlay")
 @onready var time_label : Label = get_node("Alive/Time")
-@onready var interact_label: Label = get_node("Alive/InteractLabel")
+@onready var interact_label: Label = get_node("Alive/Bars/InteractLabel")
 
 @onready var crosshair : TextureRect = get_node("Alive/Crosshair")
 @onready var placeable_icon : TextureRect = get_node("Alive/Crosshair/PlaceableIcon")
@@ -87,13 +87,13 @@ func _update_dead() -> void:
 	respawn_label.text = "Respawning in " + str(ceili(_p.timer_respawn.time_left)) + " seconds."
 	
 func _update_status() -> void:
-	water_overlay.visible = _p.oxygen < 1.0 or _p.is_in_liquid()
-	var a : float = (float(_p.is_submerged()) * 0.2) + (1.0 - _p.oxygen) * 0.55
-	var c : Color = Color("ff8a00") if _p.is_on_fire() else Color("0062ff")
+	water_overlay.visible = _p.status_effects.oxygen < 1.0 or _p.is_in_liquid()
+	var a : float = (float(_p.is_submerged()) * 0.2) + (1.0 - _p.status_effects.oxygen) * 0.55
+	var c : Color = Color("ff8a00") if _p.in_lava() else Color("0062ff")
 	
 	water_overlay.modulate = Color(c.r, c.g, c.b, a)
 	
-	fire_overlay.visible = _p.is_on_fire()
+	fire_overlay.modulate.a = minf(_p.status_effects.burning, 1.0)
 	fire_overlay.scale = get_viewport_rect().size / 32.0
 	
 func _update_bars() -> void:
@@ -142,7 +142,9 @@ func _update_debug() -> void:
 		"low seed: " + str(_G.generation.get_dimension().low_noise.seed) + "\n" + \
 		"select seed: " + str(_G.generation.get_dimension().select_noise.seed) + "\n" + \
 		"temp seed: " + str(_G.generation.get_dimension().temperature_noise.seed) + "\n" + \
-		"moisture seed: " + str(_G.generation.get_dimension().moisture_noise.seed) + "\n"
+		"moisture seed: " + str(_G.generation.get_dimension().moisture_noise.seed) + "\n\n" + \
+		"health: " + str(_p.health.value) + "\n" + \
+		"oxygen: " + str(_p.status_effects.oxygen) + " burning: " + str(_p.status_effects.burning)
 
 func _update_clock() -> void:
 	var t : float = fposmod(_G.game.world_time + 0.25, 1.0)

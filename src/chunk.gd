@@ -28,7 +28,7 @@ var min_point_height : float = 0.0
 var max_point_height : float = 0.0
 
 var _dimension : Dimension
-var _biome : Biome
+var biome : Biome
 
 var _point_heights : PackedFloat32Array = PackedFloat32Array()
 
@@ -45,7 +45,7 @@ func generate_mesh() -> void:
 	
 	_dimension = _G.generation.get_dimension()
 	
-	_biome = _pick_biome()
+	biome = _pick_biome()
 	_cache_point_heights()
 	_plan_structure()
 	
@@ -64,7 +64,7 @@ func generate_mesh() -> void:
 	
 	water.position.y = _dimension.sea_level
 	
-	var wt : Water.WaterType = Water.WaterType.LAVA if _dimension.water_is_lava else (Water.WaterType.ICE if _biome.frozen_water else Water.WaterType.WATER)
+	var wt : Water.WaterType = Water.WaterType.LAVA if _dimension.water_is_lava else (Water.WaterType.ICE if biome.frozen_water else Water.WaterType.WATER)
 	
 	water.set_type(wt)
 
@@ -114,7 +114,7 @@ func _add_vertices(st: SurfaceTool, y_offset : float = 0.0, decorate : bool = tr
 			py = _point_heights[x * VERTICES_PER_SIDE + z]
 			uv = Vector2(float(x) / quads, float(z) / quads)
 			st.set_uv(uv)
-			st.set_color(_biome.surface_color_gradient.sample(py))
+			st.set_color(biome.surface_color_gradient.sample(py))
 			st.add_vertex(Vector3(px, py * _dimension.terrain_max_height + y_offset, pz))
 			
 			if decorate:
@@ -145,7 +145,7 @@ func _plan_structure() -> void:
 
 	# Shared structures first, so every dimension makes the same choice for this chunk
 	for shared_pass : bool in [true, false]:
-		for r : StructureRule in _biome.structure_rules:
+		for r : StructureRule in biome.structure_rules:
 			var group : String = gen.get_structure_group(r.spawn_id)
 			if gen.is_group_shared(group) != shared_pass:
 				continue
@@ -226,7 +226,7 @@ func _generate_decorations(x : float, z : float, ) -> void:
 	var cy : float
 	var cz : float
 
-	for r : FoliageRule in _biome.foliage_rules:
+	for r : FoliageRule in biome.foliage_rules:
 		if _chunk_rng.randf() < r.chance:
 			cx = x + _chunk_rng.randf_range(r.jitter_min, r.jitter_max)
 			cz = z + _chunk_rng.randf_range(r.jitter_min, r.jitter_max)
@@ -277,7 +277,7 @@ func _flush_pending_foliage() -> void:
 
 func _get_surface_color(local_y : float) -> Color:
 	var py : float = local_y/ _dimension.terrain_max_height
-	return _biome.surface_color_gradient.sample(py)
+	return biome.surface_color_gradient.sample(py)
 
 func _clear_foliages() -> void:
 	# Nodes that were spawned but never added to the tree yet

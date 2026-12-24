@@ -23,6 +23,9 @@ const _CONFIG_ENTRY_TEXT_LUT : Array[String] = [
 	"Low", "Normal", "Far"
 ]
 
+func _ready() -> void:
+	fullscreen.button_pressed = _F.get_config_entry("fullscreen") as bool
+
 func _process(_delta : float) -> void:
 	update()
 

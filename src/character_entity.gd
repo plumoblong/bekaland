@@ -3,6 +3,7 @@ class_name CharacterEntity
 
 @export var entity_type : Game.EntityType = Game.EntityType.CUSTOM
 @export var health : Health
+@export var status_effects : StatusEffects
 @export var attacking : Attacking
 @export var sprite : Sprite3D
 @export var movement : Movement
@@ -16,9 +17,18 @@ class_name CharacterEntity
 var _is_in_water : bool = false
 var _is_in_lava : bool = false
 
-var _status_on_fire : bool = false
-
 var life_time : float = 0.0
+
+func entity_ready() -> void:
+	if global_position.y > _G.generation.get_dimension().sea_level:
+		return
+		
+	_is_in_lava = _G.generation.get_dimension().water_is_lava
+	_is_in_water = not _G.generation.get_dimension().water_is_lava
+		
+	movement.movement_mult = 0.5 if _is_in_water else 0.2
+	if _is_in_lava:
+		set_on_fire(1.0)
 
 func disable_hitbox() -> void:
 	if not hitbox:
@@ -42,8 +52,19 @@ func is_in_liquid() -> bool:
 func is_submerged() -> bool:
 	return global_position.y + submerge_offset < _G.game.get_sea_level() and is_in_liquid()
 
-func is_on_fire() -> bool:
-	return _status_on_fire
+func reset_liquids() -> void:
+	_is_in_lava = false
+	_is_in_water = false
 
 func update_entity(delta : float) -> void:
 	life_time += delta
+
+func set_on_fire(amount : float) -> void:
+	if status_effects == null:
+		return
+	status_effects.set_on_fire(amount)
+
+func extinguish() -> void:
+	if status_effects == null:
+		return
+	status_effects.extinguish()

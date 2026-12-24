@@ -17,7 +17,7 @@ var world_time : float = 0.25
 var world_day : int = 0
 signal day_ended
 
-const WORLD_TIME_SCALE : float = 1440.0
+const WORLD_TIME_SCALE : float = 1000.0
 
 var _current_fog_depth : float = 300.0
 const FOG_DEPTH_RATIO : float = 0.5
@@ -40,6 +40,8 @@ enum Placeables {
 	TORCH = 1,
 	WOOD_WALL = 2,
 	WORKBENCH = 3,
+	DEBUG = 4,
+	FURNACE = 5
 }
 
 enum EntityType {
@@ -82,7 +84,7 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 			light.shadow_enabled = value as bool
 
 func _on_dimension_change(_dim : Dimension) -> void:
-	for n : Node3D in $Animals.get_children(): n.queue_free()
+	for n : Node3D in spawner.entities_node.get_children(): n.queue_free()
 
 #func get_terrain_height(sample : Vector3 = Vector3.ZERO) -> Vector3:
 	#if generation.terrain:

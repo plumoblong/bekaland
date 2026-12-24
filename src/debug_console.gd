@@ -111,7 +111,7 @@ func echo(text : String = "", error : bool = false) -> void:
 	var p : String = "[TUX ERROR] " if error else "[TUX] "
 	print(p, text)
 
-func _execute_command(cmd: String, args: Array) -> void:
+func execute_command(cmd: String, args: Array) -> void:
 	match cmd:
 		"quit":
 			get_tree().quit()
@@ -167,7 +167,7 @@ func _input_text_submitted(text: String) -> void:
 	echo(">> " + text)
 	
 	var parsed = _parse_command(text)
-	_execute_command(parsed.command, parsed.args)
+	execute_command(parsed.command, parsed.args)
 	
 	input.edit(true)
 

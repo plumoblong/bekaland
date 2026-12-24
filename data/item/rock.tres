@@ -12,4 +12,6 @@ script = ExtResource("2_ewi55")
 name = "Rock"
 icon = SubResource("AtlasTexture_hu6vu")
 attack_damage = 0.2
+wood_damage = 0.15
+rock_damage = 0.15
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

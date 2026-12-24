@@ -159,6 +159,16 @@ func _physics_process(_delta: float) -> void:
 func _get_chunk_positon_at(pos : Vector3) -> Vector2i:
 	return Vector2i(roundi(pos.x / float(Chunk.SIZE)), roundi(pos.z / float(Chunk.SIZE)))
 
+func get_biome_at(pos : Vector3) -> Biome:
+	var cp : Vector2i = _get_chunk_positon_at(pos)
+	
+	var chunk : Chunk = _position_to_chunk.get(cp)
+	
+	if chunk == null:
+		return null
+		
+	return chunk.biome
+
 func get_height_xz(x : float, z : float) -> float:
 	var chunk : Chunk = _position_to_chunk.get(Vector2i(roundi(x / Chunk.SIZE), roundi(z / Chunk.SIZE)))
 	if chunk == null:

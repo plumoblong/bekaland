@@ -48,8 +48,25 @@ one_shot = true
 modulate = Color(0.23, 0.23, 0.23, 1)
 texture_filter = 2
 layout_mode = 1
-offset_transform_enabled = true
-offset_transform_scale = Vector2(1.5, 1.5)
+
+[node name="Label" type="Label" parent="." unique_id=1197661082]
+modulate = Color(1, 1, 1, 0.6509804)
+layout_mode = 0
+anchor_left = 0.321875
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Controls:
+WASD - Move
+E - Inventory
+R - Crafting
+C - Zoom
+G - Drop Item
+Space - Jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Main" type="Control" parent="." unique_id=80769350]
 layout_mode = 1
@@ -165,25 +182,6 @@ alignment = 0
 [node name="Popup" parent="Main" unique_id=486217066 instance=ExtResource("3_15se8")]
 visible = false
 layout_mode = 1
-
-[node name="Label" type="Label" parent="Main" unique_id=1197661082]
-modulate = Color(1, 1, 1, 0.6509804)
-layout_mode = 0
-anchor_left = 0.321875
-anchor_right = 1.0
-anchor_bottom = 1.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 12
-text = "Controls:
-WASD - Move
-E - Inventory
-R - Crafting
-C - Zoom
-G - Drop Item
-Space - Jump"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="Options" parent="." unique_id=730165844 instance=ExtResource("4_15se8")]
 visible = false

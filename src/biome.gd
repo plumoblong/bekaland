@@ -11,3 +11,16 @@ class_name Biome
 @export var foliage_rules : Array[FoliageRule]
 ##Biome-only structures
 @export var structure_rules : Array[StructureRule]
+@export var animals : Dictionary[Spawner.NpcType, int] = {
+	
+}
+
+@export var enemies : Dictionary[Spawner.NpcType, int] = {
+	
+}
+
+func pick_animal() -> Spawner.NpcType:
+	return Global.choose_from_chance(animals)
+
+func pick_enemy() -> Spawner.NpcType:
+	return Global.choose_from_chance(enemies)

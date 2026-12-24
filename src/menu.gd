@@ -18,6 +18,8 @@ var _starting : bool = false
 func _ready() -> void:
 	_refresh_continue_button()
 	background.refresh_screenshot()
+	
+	popup.activate(2, false, "This is a test build of Bekaland \n For now all you can do is explore, \nexpect a bigger update in a couple days", "", "Alright.")
 
 func _process(_delta: float) -> void:
 	main_screen.visible = screen == 0

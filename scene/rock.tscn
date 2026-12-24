@@ -16,7 +16,7 @@ radial_segments = 6
 rings = 3
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x756o"]
-radius = 2.2
+radius = 2.5
 
 [sub_resource type="Resource" id="Resource_j3pel"]
 script = ExtResource("6_turv5")

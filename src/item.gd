@@ -21,6 +21,7 @@ class_name Item
 
 @export var placeable_id : Game.Placeables = Game.Placeables.NONE
 
+@export var place_ghost_visible : bool = true
 @export var place_ghost_size : Vector3 = Vector3.ONE
 @export var place_ghost_offset : Vector3 = Vector3.ZERO 
 @export var place_snap_to_normal : bool = false

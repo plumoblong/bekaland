@@ -40,6 +40,8 @@ func _ready() -> void:
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
 	
+	entity_ready()
+	
 	if not randomize_scale: 
 		return
 		
@@ -47,6 +49,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_distance_to_player = global_position.distance_to(_G.game.player.global_position)
+	
+	status_effects.update_effects(delta)
 	
 	if _distance_to_player > DESPAWN_RANGE:
 		_despawn()

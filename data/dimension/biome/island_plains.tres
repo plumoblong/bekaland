@@ -24,4 +24,7 @@ moisture = 0.4
 surface_color_gradient = ExtResource("5_qclkt")
 foliage_rules = Array[ExtResource("1_g0ash")]([SubResource("Resource_yw7ql"), ExtResource("3_sya66"), ExtResource("3_qclkt"), ExtResource("4_sya66"), ExtResource("5_bx1im"), ExtResource("6_egs2a")])
 structure_rules = Array[ExtResource("8_1js5m")]([ExtResource("9_a32j1")])
+animals = Dictionary[int, int]({
+0: 10
+})
 metadata/_custom_type_script = "uid://b7lpygstw1rph"
