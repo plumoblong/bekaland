@@ -8,29 +8,30 @@
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_wdix2"]
 noise_type = 3
-frequency = 0.0259
+frequency = 0.0262
+fractal_type = 0
 fractal_octaves = 2
 domain_warp_amplitude = 3.255
 metadata/_preview_in_3d_space_ = true
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_olnoy"]
 noise_type = 3
-frequency = 0.0161
+frequency = 0.0661
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_4baq4"]
 noise_type = 3
-frequency = 0.0189
+frequency = 0.0284
 fractal_octaves = 3
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_dcvkq"]
 noise_type = 3
 seed = -1
-frequency = 0.0066
+frequency = 0.0048
 fractal_octaves = 2
 
 [sub_resource type="Gradient" id="Gradient_sng2h"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0, 0, 0.011764706, 1, 0.011764706, 0, 0, 1, 0, 0, 0.011764706, 1)
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.02, 0.008333334, 0, 1)
 
 [resource]
 script = ExtResource("1_1hehl")
@@ -41,9 +42,13 @@ low_noise = SubResource("FastNoiseLite_4baq4")
 select_noise = SubResource("FastNoiseLite_dcvkq")
 temperature_noise = ExtResource("8_o62jc")
 moisture_noise = ExtResource("5_ejjqb")
+peaks_offset = -1.0
+land_offset = 0.25
+bumpiness = 0.5
 terrain_max_height = 60.0
 biomes = Array[ExtResource("1_bgejb")]([ExtResource("3_w1hok")])
 generate_ceiling = true
+ceiling_level = 64.0
 fog_min = 0.75
 fog_max = 0.75
 sea_level = 2.0

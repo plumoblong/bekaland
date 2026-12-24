@@ -3,5 +3,5 @@
 [resource]
 noise_type = 3
 seed = 2
-frequency = 0.007
+frequency = 0.0035
 fractal_octaves = 2

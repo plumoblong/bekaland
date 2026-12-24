@@ -113,8 +113,9 @@ func _update_standard_movement(delta : float) -> void:
 	
 func _update_noclip_movement(_delta : float) -> void:
 	var direction : Vector3 = (_parent.transform.basis * Vector3(wish_dir.x, 0.0, wish_dir.y)).normalized()
-	_parent.velocity.x = direction.x * 150.0
-	_parent.velocity.z = direction.z * 150.0
+	var _spd : float = _T.get_debug_value("noclip_speed") * _delta * 32.0
+	_parent.velocity.x = direction.x * _spd
+	_parent.velocity.z = direction.z * _spd
 	_parent.velocity.y = (float(Input.is_action_pressed("jump")) - float(Input.is_key_pressed(KEY_SHIFT))) * 80.0
 
 func is_moving() -> bool:
@@ -124,4 +125,4 @@ func can_footstep_sfx_play() -> bool:
 	return is_moving() and _parent.is_on_floor()
 
 func get_footstep_sfx_pitch() -> float:
-	return move_speed * movement_mult / 20.0
+	return move_speed * movement_mult / 24.0

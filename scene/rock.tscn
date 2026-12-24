@@ -10,13 +10,13 @@
 [ext_resource type="Resource" uid="uid://d1b5ufdrluxk" path="res://data/item/coal.tres" id="8_ow1ly"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_p4xor"]
-radius = 1.5
-height = 3.0
+radius = 2.0
+height = 4.0
 radial_segments = 6
-rings = 5
+rings = 3
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_x756o"]
-radius = 1.5
+radius = 2.2
 
 [sub_resource type="Resource" id="Resource_j3pel"]
 script = ExtResource("6_turv5")
@@ -65,7 +65,7 @@ shape = SubResource("SphereShape3D_x756o")
 
 [node name="Health" type="Node" parent="." unique_id=1792558544]
 script = ExtResource("3_qrwwc")
-max_health = 10.0
+max_health = 7.5
 metadata/_custom_type_script = "uid://c3m674ammcf1a"
 
 [node name="LootSpawner" type="Node3D" parent="." unique_id=869104111]

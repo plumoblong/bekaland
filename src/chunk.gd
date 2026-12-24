@@ -20,10 +20,7 @@ var _foliage_pending : Array[Node3D] = []
 
 #const _STEEPNESS : float = 0.8
 
-const _CLIMATE_CONTRAST : float = 1.6
-
 var _chunk_rng : RandomNumberGenerator = RandomNumberGenerator.new()
-var _structure_rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
 var chunk_position : Vector2i = Vector2i.ZERO
 
@@ -35,8 +32,11 @@ var _biome : Biome
 
 var _point_heights : PackedFloat32Array = PackedFloat32Array()
 
-const _STRUCTURE_MARGIN : float = 16.0   # keep structures this far from the chunk edge
-const _STRUCTURE_ATTEMPTS : int = 2      # random spots tried to find an acceptable height
+const _STRUCTURE_CLEAR_RADIUS : float = 12.0   # no foliage this close to a structure (keep <= Generation.STRUCTURE_MARGIN)
+
+var _structure_rule : StructureRule = null
+var _structure_pos : Vector3
+var _structure_yaw : float
 
 func _ready() -> void:
 	add_to_group(_G.GROUP_CAN_PLACE)
@@ -47,6 +47,7 @@ func generate_mesh() -> void:
 	
 	_biome = _pick_biome()
 	_cache_point_heights()
+	_plan_structure()
 	
 	var st : SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -54,7 +55,7 @@ func generate_mesh() -> void:
 	_add_vertices(st)
 	_add_indices(st)
 	
-	_generate_structure()
+	_spawn_structure()
 	
 	if _dimension.generate_ceiling:
 		# Ceiling vertices come right after the floor's, so its indices start at N*N
@@ -80,8 +81,6 @@ func get_point_heights() -> PackedFloat32Array:
 func set_chunk_position(pos : Vector2i = Vector2i.ZERO) -> void:
 	
 	_clear_foliages()
-	_structure_rng.seed = hash([chunk_position, _G.generation.rng.seed, "structure"])
-	
 	#decoration_parent.position = Vector3(-64.0, _height_offset, -64.0)
 	decoration_parent.position = Vector3.ZERO
 	
@@ -138,27 +137,31 @@ func _cache_point_heights() -> void:
 			max_point_height = maxf(max_point_height, h)
 
 func _pick_biome() -> Biome:
-	var quads : float = float(VERTICES_PER_SIDE - 1)
+	return _G.generation.pick_biome(_dimension, chunk_position)
 
-	# Chunk center in the same noise coordinates the height uses
-	var cx : float = chunk_position.x * quads + quads * 0.5
-	var cz : float = chunk_position.y * quads + quads * 0.5
+func _plan_structure() -> void:
+	_structure_rule = null
+	var gen : Generation = _G.generation
 
-	var temperature : float = clampf(_dimension.temperature_noise.get_noise_2d(cx, cz)  * _CLIMATE_CONTRAST * 0.5 + 0.5, 0.0, 1.0)
-	var moisture : float = clampf(_dimension.moisture_noise.get_noise_2d(cx, cz)  * _CLIMATE_CONTRAST * 0.5 + 0.5, 0.0, 1.0)
+	# Shared structures first, so every dimension makes the same choice for this chunk
+	for shared_pass : bool in [true, false]:
+		for r : StructureRule in _biome.structure_rules:
+			var group : String = gen.get_structure_group(r.spawn_id)
+			if gen.is_group_shared(group) != shared_pass:
+				continue
 
-	var best : Biome = null
-	var best_dist : float = INF
+			var site : Generation.StructureSite = gen.get_structure_site(chunk_position, group)
+			if site == null:
+				continue
 
-	for b : Biome in _dimension.biomes:
-		var dt : float = temperature - b.temperature
-		var dm : float = moisture - b.moisture
-		var d : float = dt * dt + dm * dm
-		if d < best_dist:
-			best_dist = d
-			best = b
+			_structure_rule = r
+			_structure_pos = Vector3(site.position.x, get_local_height(site.position.x, site.position.y), site.position.y)
+			_structure_yaw = site.yaw
+			return  # one structure per chunk
 
-	return best
+func _spawn_structure() -> void:
+	if _structure_rule != null:
+		_spawn(_structure_rule.spawn_id, _structure_pos, _structure_yaw)
 
 func _add_indices(st: SurfaceTool, offset : int = 0, flip : bool = false) -> void:
 	var quads_per_side : int = VERTICES_PER_SIDE - 1
@@ -199,25 +202,7 @@ func _vertex_height(x : int, z : int) -> float:
 	return _point_heights[x * VERTICES_PER_SIDE + z] * _dimension.terrain_max_height
 
 func _get_point_height(x : int, z : int, quads : float) -> float:
-	var cx : float = x + chunk_position.x * quads
-	var cz : float = z + chunk_position.y * quads
-
-	var c : float = _dimension.base_noise.get_noise_2d(cx, cz)    # continents (very low frequency)
-	var sn : float = _dimension.select_noise.get_noise_2d(cx, cz) # where mountains are
-	var ln : float = _dimension.low_noise.get_noise_2d(cx, cz)    # small bumps
-	var hn : float = _dimension.high_noise.get_noise_2d(cx, cz)   # mountain relief
-
-	# Continent profile: flat ocean floor -> steep coast -> gently rising land.
-	# The coast crosses 0 at c ≈ 0.1, so land covers roughly 35% of the world.
-	var shore : float = smoothstep(-0.15 - _dimension.land_offset, 0.25 - _dimension.land_offset, c)   # 0 = ocean, 1 = inland
-	var continent : float = lerpf(-0.35, 0.15, shore) + c * 0.1
-
-	# Mountains only inland, in the regions the selector picks (0 on plains, 1 deep in ranges)
-	var rugged : float = smoothstep(0.1 - _dimension.peaks_offset, 0.6, sn) * shore
-	var peaks : float = rugged * (hn * 0.5 + 0.5) * 0.8
-
-	# Slight bumps everywhere, big rough relief only on the high points
-	return continent + ln * _dimension.bumpiness + peaks
+	return _G.generation.get_point_height(x + chunk_position.x * int(quads), z + chunk_position.y * int(quads))
 
 func get_local_height(local_x : float, local_z : float) -> float:
 	var quads : float = float(VERTICES_PER_SIDE - 1)
@@ -235,25 +220,6 @@ func get_local_height(local_x : float, local_z : float) -> float:
 	var b : float = lerpf(_vertex_height(x0, z0 + 1), _vertex_height(x0 + 1, z0 + 1), tx)
 	return lerpf(a, b, tz)
 	
-func _generate_structure() -> void:
-	var half : float = SIZE * 0.5 - _STRUCTURE_MARGIN
-	var cx : float
-	var cz : float
-	var cy : float
-	
-	for r : StructureRule in _biome.structure_rules:
-		if _structure_rng.randf() * 4.0 >= r.chance:
-			continue
-
-		for i : int in range(_STRUCTURE_ATTEMPTS):
-			cx = _structure_rng.randf_range(-half, half)
-			cz = _structure_rng.randf_range(-half, half)
-			cy = get_local_height(cx, cz)
-
-			if r.accepts_height(cy / _dimension.terrain_max_height):
-				_spawn(r.spawn_id, Vector3(cx, cy, cz), _structure_rng.randf() * TAU)
-				return  # one structure per chunk
-				
 func _generate_decorations(x : float, z : float, ) -> void:
 	var half : float = SIZE * 0.5
 	var cx : float
@@ -268,6 +234,12 @@ func _generate_decorations(x : float, z : float, ) -> void:
 			if absf(cx) > half or absf(cz) > half:
 				continue
 				
+			if _structure_rule != null:
+				var dx : float = cx - _structure_pos.x
+				var dz : float = cz - _structure_pos.z
+				if dx * dx + dz * dz < _STRUCTURE_CLEAR_RADIUS * _STRUCTURE_CLEAR_RADIUS:
+					continue
+					
 			cy = get_local_height(cx, cz)
 			
 			if r.accepts_height(cy / _dimension.terrain_max_height):

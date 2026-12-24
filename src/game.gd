@@ -25,7 +25,6 @@ const FOG_DEPTH_WATER : float = 0.25
 
 var sky_color : Color
 
-var current_dimension : WorldType = WorldType.ISLAND
 var world_seed : int = 0
 var _default_sky_gradient : Gradient
 
@@ -51,16 +50,15 @@ enum EntityType {
 	PICKUP
 }
 
-enum WorldType {
-	ISLAND,
-	CAVE,
-	DREAM
-}
+#enum WorldType {
+#	ISLAND,
+#	CAVE,
+#	DREAM
+#}
 
 @export var placeable_scenes : Array[PackedScene]
 
 signal save_data_applied
-signal dimension_started(dim : Dimension)
 
 func _ready() -> void:
 	_G.game = self
@@ -69,15 +67,8 @@ func _ready() -> void:
 	
 	_default_sky_gradient = sky_gradient
 	
-	#if not _G.is_starting_new_game:
+	generation.dimension_changed.connect(_on_dimension_change)
 	
-		#var data : Dictionary = _F.load_world()
-		#
-		#
-		#if not data.is_empty():
-		#	await _apply_save_data(data)
-	
-	#await _start_dimension()
 	_F.update_config_entries()
 
 func _on_config_entry_changed(entry : StringName, value) -> void:
@@ -90,19 +81,19 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 		"shadows":
 			light.shadow_enabled = value as bool
 
-func get_dimension_key() -> String:
-	return WorldType.keys()[current_dimension]
+func _on_dimension_change(_dim : Dimension) -> void:
+	for n : Node3D in $Animals.get_children(): n.queue_free()
 
-func get_terrain_height(sample : Vector3 = Vector3.ZERO) -> Vector3:
+#func get_terrain_height(sample : Vector3 = Vector3.ZERO) -> Vector3:
 	#if generation.terrain:
 	#	var r : float = generation.terrain.data.get_height(sample)
 	#	var y : float = 100.0 if is_nan(r) else r
 	#	return Vector3(sample.x, y, sample.z)
 	#
-	return sample
+	#return sample
 
-func _apply_save_data(data : Dictionary) -> void:
-	return
+#func _apply_save_data(data : Dictionary) -> void:
+#	return
 	#_inventory_count = data.get("inventories", 1)
 	#world_time = float(data.get("world_time", world_time))
 	#world_day = int(data.get("world_day", 0))
@@ -121,56 +112,56 @@ func _apply_save_data(data : Dictionary) -> void:
 	#
 	#save_data_applied.emit()
 
-func _start_dimension() -> void:
-	var key : String = get_dimension_key()
-	var dim : Dimension = generation.dimensions[current_dimension]
-	
-	if world_seed == 0:
-		world_seed = randi()
-	
-	sky_gradient = dim.sky_gradient if dim.sky_gradient else _default_sky_gradient
-	
-	generation.setup(dim, world_seed, _F.get_dimension_dir(key))
-	
-	await get_tree().create_timer(1.0).timeout
-	
-	_load_placed(_F.load_objects(_F.get_dimension_dir(key)).get("placed", []))
-	
-	if _pending_player_pos != null:
-		player.global_position = _pending_player_pos
-		
-		if _pending_player_rot != null:
-			player.global_rotation = _pending_player_rot
-		
-		_pending_player_rot = null
-		_pending_player_pos = null
-	else:
-		player.global_position = player.get_spawn_position()
-	
-	dimension_started.emit(dim)
+#func _start_dimension() -> void:
+#	var key : String = get_dimension_key()
+#	var dim : Dimension = generation.dimensions[current_dimension]
+#	
+#	if world_seed == 0:
+#		world_seed = randi()
+#	
+#	sky_gradient = dim.sky_gradient if dim.sky_gradient else _default_sky_gradient
+#	
+#	generation.setup(dim, world_seed, _F.get_dimension_dir(key))
+#	
+#	await get_tree().create_timer(1.0).timeout
+#	
+#	_load_placed(_F.load_objects(_F.get_dimension_dir(key)).get("placed", []))
+#	
+#	if _pending_player_pos != null:
+#		player.global_position = _pending_player_pos
+#		
+#		if _pending_player_rot != null:
+#			player.global_rotation = _pending_player_rot
+#		
+#		_pending_player_rot = null
+#		_pending_player_pos = null
+#	else:
+#		player.global_position = player.get_spawn_position()
+#	
+#	dimension_started.emit(dim)
 
 func get_sea_level() -> float:
 	return generation.get_dimension().sea_level
 
-func change_dimension(target : WorldType, target_pos : Vector3 = Vector3(0.0, 100.0, 0.0)) -> void:
-	if _switching or target == current_dimension:
-		return
-	_switching = true
-	
-	save_world()
-	
-	current_dimension = target
-	_pending_player_pos = target_pos
-
-	for n : Node in $Animals.get_children(): n.queue_free()
-	for n : Node in $Enemies.get_children(): n.queue_free()
-	for n : Node in player_obj.get_children(): n.queue_free() # already saved above
-	
-	await generation.clear()
-	await _start_dimension()
-	
-	_switching = false
-	_G.loading_screen.dectivate()
+#func change_dimension(target : WorldType, target_pos : Vector3 = Vector3(0.0, 100.0, 0.0)) -> void:
+#	if _switching or target == current_dimension:
+#		return
+#	_switching = true
+#	
+#	save_world()
+#	
+#	current_dimension = target
+#	_pending_player_pos = target_pos
+#
+#	for n : Node in $Animals.get_children(): n.queue_free()
+#	for n : Node in $Enemies.get_children(): n.queue_free()
+#	for n : Node in player_obj.get_children(): n.queue_free() # already saved above
+#	
+#	await generation.clear()
+#	await _start_dimension()
+#	
+#	_switching = false
+#	_G.loading_screen.dectivate()
 
 func get_placeable(id : Placeables) -> Placeable:
 	if id == Placeables.NONE:

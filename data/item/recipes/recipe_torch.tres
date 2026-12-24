@@ -12,7 +12,7 @@ item = ExtResource("2_w45x4")
 quantity = 2
 metadata/_custom_type_script = "uid://owxpkers3g4w"
 
-[sub_resource type="Resource" id="Resource_nnd6d"]
+[sub_resource type="Resource" id="Resource_w45x4"]
 script = ExtResource("1_j13ks")
 item = ExtResource("3_w45x4")
 quantity = 1
@@ -26,6 +26,6 @@ metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [resource]
 script = ExtResource("4_b3psa")
-inputs = Array[ExtResource("1_j13ks")]([SubResource("Resource_g7cci"), SubResource("Resource_nnd6d")])
+inputs = Array[ExtResource("1_j13ks")]([SubResource("Resource_g7cci"), SubResource("Resource_w45x4")])
 output = SubResource("Resource_b3psa")
 metadata/_custom_type_script = "uid://djebqfw6l21lg"

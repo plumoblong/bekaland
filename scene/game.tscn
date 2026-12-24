@@ -25,7 +25,6 @@ sky_gradient = ExtResource("2_ve786")
 placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("5_0lu6w"), ExtResource("6_i6gbm")])
 
 [node name="Generation" type="Node" parent="." unique_id=1695619961 node_paths=PackedStringArray("chunk_parent", "game")]
-physics_interpolation_mode = 2
 script = ExtResource("1_5kiuu")
 dimensions_lut = Array[ExtResource("5_81276")]([ExtResource("10_i6gbm"), ExtResource("10_0lu6w")])
 chunk_parent = NodePath("../Chunks")

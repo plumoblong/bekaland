@@ -54,20 +54,20 @@ loot_spawner = NodePath("LootSpawner")
 material = 1
 colorful_mesh = [NodePath("Body/Leaf")]
 
-[node name="Body" type="Node3D" parent="." unique_id=1541400398]
+[node name="Body" type="Node3D" parent="." unique_id=298024572]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1945233005]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 7.405138, 0)
 material_override = SubResource("StandardMaterial3D_yf5fn")
-visibility_range_end = 700.0
-visibility_range_end_margin = 10.0
+visibility_range_end = 600.0
+visibility_range_end_margin = 50.0
 visibility_range_fade_mode = 1
 mesh = SubResource("CylinderMesh_g4v7s")
 
 [node name="Leaf" type="MeshInstance3D" parent="Body" unique_id=454349951]
 transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 3, 0, 19.2, 0)
-visibility_range_end = 700.0
-visibility_range_end_margin = 10.0
+visibility_range_end = 600.0
+visibility_range_end_margin = 50.0
 visibility_range_fade_mode = 1
 mesh = SubResource("SphereMesh_yf5fn")
 

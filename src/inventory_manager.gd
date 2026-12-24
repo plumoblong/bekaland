@@ -3,7 +3,7 @@ class_name InventoryManager
 
 @export var inventory : Inventory
 @export var inventory_ui : InventoryUI
-@export var hotbar_ui : InventoryUI
+@export var hotbar_ui : HotbarUI
 @export var crafting_ui : CraftingUI
 @export var crafting_manager : CraftingManager
 @export var ui : UI

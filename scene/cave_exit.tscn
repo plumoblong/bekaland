@@ -84,6 +84,7 @@ shape = SubResource("ConvexPolygonShape3D_dwlgo")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1874515834]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.408703, 0)
+visible = false
 material_override = SubResource("StandardMaterial3D_yf5fn")
 visibility_range_begin = 75.0
 visibility_range_begin_margin = 25.0

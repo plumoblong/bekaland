@@ -5,11 +5,11 @@ var value : float = 1.0
 @export var max_health : float = 1.0
 
 @export var natural_heal : bool = false
-@export var natural_heal_rate : int = 60 # every x frames add natural_heal_value to value
+@export var natural_heal_rate : int = 24 # every x frames add natural_heal_value to value
 @export var natural_heal_value : float = 1.0
 @export var invincibility_time : float = 0.5
 
-const NATURAL_HEAL_COOLDOWN : float = 30.0
+const NATURAL_HEAL_COOLDOWN : float = 20.0
 
 var can_natural_heal : bool = false
 var invincible : bool = false

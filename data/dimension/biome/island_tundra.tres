@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_75ca7"]
 [ext_resource type="Resource" uid="uid://dhfajob7u202i" path="res://data/dimension/foliage/rule_rock.tres" id="3_4rvpu"]
 [ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="4_sx2ym"]
-[ext_resource type="Resource" uid="uid://ipgrukylhsm5" path="res://data/dimension/structure/rule_test.tres" id="5_75ca7"]
 [ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="6_t8o4y"]
 [ext_resource type="Gradient" uid="uid://5c6mj6bv551e" path="res://data/dimension/biome/cg_island_tundra.tres" id="7_75ca7"]
 
@@ -27,9 +26,8 @@ chance = 0.1
 script = ExtResource("6_t8o4y")
 biome_name = "Tundra"
 temperature = 0.2
-moisture = 0.8
+moisture = 0.7
 surface_color_gradient = ExtResource("7_75ca7")
 frozen_water = true
 foliage_rules = Array[ExtResource("1_75ca7")]([ExtResource("3_4rvpu"), SubResource("Resource_luoqt"), SubResource("Resource_p52ej")])
-structure_rules = Array[ExtResource("4_sx2ym")]([ExtResource("5_75ca7")])
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

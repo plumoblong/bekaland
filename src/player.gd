@@ -27,7 +27,7 @@ const SUFFOCATION_THRES : float = 0.01
 const SUFFOCATION_TIME : float = 1.0
 const SUFFOCATION_DAMAGE : float = 0.1
  
-const CAMERA_BOB_SPEED : float = 9.0
+const CAMERA_BOB_SPEED : float = 8.0
 const CAMERA_BOB_HEIGHT : float = 0.2
 
 const CAMERA_FOV_NORMAL : float = 90.0
@@ -39,7 +39,7 @@ var _camera_can_move_mult : float = 0.0
 var last_entrance_position : Vector3
 var last_cave_entrance_position : Vector3
 
-const RESPAWN_TIME : float = 10.0
+const RESPAWN_TIME : float = 3.0
 
 var oxygen : float = 1.0
 
@@ -58,7 +58,7 @@ var _spawn_position : Vector3 = Vector3.ZERO
 var _queued_spawn_position : Vector3
 
 var _checkpoint_set : bool = false
-const _SPAWN_RADIUS : float = 131072.0
+const _SPAWN_RADIUS : float = 4096.0
 
 var can_interact : bool = false
 var _current_interact_id : String = ""
@@ -98,7 +98,7 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 			
 
 func _physics_process(delta: float) -> void:
-	movement.move_speed = 8.0 + health.get_ratio() * 12.0
+	movement.move_speed = 12.0 + health.get_ratio() * 12.0
 	movement.update(delta)
 	
 	if can_control and health.alive and not _T.is_open():
@@ -292,21 +292,22 @@ func _reset_status() -> void:
 func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	if not health.alive: return
 	var time : float = clampf(value * 3.0, 0.3, 0.75)
-	ui.pulse(Color.RED, time)
+	var alpha : float = min(value * 5.0, 1.0)
+	ui.pulse(Color(1.0, 0.0, 0.0, alpha), time)
 
 func _on_health_died() -> void:
 	_get_spawn_position()
-	body_sprite.hide()
+	#body_sprite.hide()
 	timer_respawn.start(RESPAWN_TIME)
 	_reset_status()
-	ui.pulse(Color.RED, 2.0)
+	ui.pulse(Color(1.0, 0.0, 0.0, 1.0), 2.0)
 	inv_manager.close_inventory_ui()
 	_C.set_captured(false)
 
 func _on_health_respawned() -> void:
 	movement.movement_mult = 1.0
-	if not is_multiplayer_authority(): 
-		body_sprite.show()
+	#if not is_multiplayer_authority(): 
+	#	body_sprite.show()
 	global_position = _queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
 	_C.set_captured(true)
@@ -317,6 +318,11 @@ func _on_respawn_timer_timeout() -> void:
 func _on_pickup_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_PICKUP):
 		body.pickup(inv_manager.inventory)
+		
+		if held_item.is_empty():
+			return
+		
+		ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
 		
 func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 	held_item = inv_manager.inventory.get_hotbar_item(slot_id)
@@ -332,7 +338,7 @@ func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 		_reset_held_item_things()
 		
 func _reset_held_item_things() -> void:
-	#ui.set_item_label("")
+	ui.set_item_label("")
 	held_item_sprite.hide()
 
 func _get_spawn_position() -> void:
@@ -340,9 +346,10 @@ func _get_spawn_position() -> void:
 		_queued_spawn_position = _spawn_position
 		return
 	
-	var o : Vector3 = Vector3(0.5 - randf(), 0.0, 0.5 - randf()).normalized() * _SPAWN_RADIUS * 2.0
-	_queued_spawn_position = _G.game.generation.find_position_in_height_range(o, 0.05, 0.1)
-
+	var o : Vector3 = (Vector3(0.5 - randf(), 0.0, 0.5 - randf()).normalized() * randf()) * _SPAWN_RADIUS
+	_queued_spawn_position = _G.game.generation.find_position_in_height_range(o, 0.05, 0.15, 1024.0)
+	print(_queued_spawn_position, " queued spawn position")
+	
 func _on_station_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_STATION):
 		crafting_manager.add_station(body.station_type)
@@ -369,14 +376,16 @@ func _handle_interacting() -> void:
 	if not can_interact or not can_control:
 		return
 	
-	var p1 : Vector3 = global_position + Vector3.UP
-	
 	match _current_interact_id:
 		"enter_cave":
-			last_entrance_position = global_position
 			_G.loading_screen.activate("Entering the Mines...")
-			_G.game.change_dimension(Game.WorldType.CAVE, p1)
+			_G.generation.set_dimension(Generation.WorldType.CAVE)
 		_:
-			last_cave_entrance_position = global_position
 			_G.loading_screen.activate("Entering the Island")
-			_G.game.change_dimension(Game.WorldType.ISLAND, p1)
+			_G.generation.set_dimension(Generation.WorldType.ISLAND)
+			
+			
+	await get_tree().create_timer(1.0).timeout
+	
+	global_position.y = _G.generation.get_height_xz(global_position.x, global_position.z) + 1.0
+	_G.loading_screen.dectivate()

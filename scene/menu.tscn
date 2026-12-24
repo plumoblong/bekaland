@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://v6yxyagn1aiy"]
 
 [ext_resource type="Script" uid="uid://dx2ug6mg3l0y7" path="res://src/menu.gd" id="1_e5g8k"]
+[ext_resource type="PackedScene" uid="uid://q6k6t44vsjpq" path="res://scene/screenshot_image.tscn" id="2_xs5te"]
 [ext_resource type="PackedScene" uid="uid://ckccohsrw6x6i" path="res://scene/popup_menu.tscn" id="3_15se8"]
 [ext_resource type="Texture2D" uid="uid://bxc5lkhy5mrf2" path="res://texture/morph_1.png" id="3_bo06a"]
 [ext_resource type="PackedScene" uid="uid://du0jxl2x53mbh" path="res://scene/options.tscn" id="4_15se8"]
+[ext_resource type="AudioStream" uid="uid://cjujfkejpxdg2" path="res://sound/ui_0.wav" id="4_vi6sp"]
+[ext_resource type="AudioStream" uid="uid://44rw2pxpddye" path="res://sound/ui_1.wav" id="5_1qlln"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
 
@@ -37,8 +40,18 @@ grow_vertical = 2
 script = ExtResource("1_e5g8k")
 continue_button = NodePath("Main/VBoxContainer/Continue")
 
+[node name="ScreenshotRefreshTimer" type="Timer" parent="." unique_id=386886732]
+wait_time = 10.0
+one_shot = true
+
+[node name="ScreenshotImage" parent="." unique_id=491658776 instance=ExtResource("2_xs5te")]
+modulate = Color(0.23, 0.23, 0.23, 1)
+texture_filter = 2
+layout_mode = 1
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.5, 1.5)
+
 [node name="Main" type="Control" parent="." unique_id=80769350]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -64,6 +77,8 @@ texture = ExtResource("3_bo06a")
 [node name="Start" type="Button" parent="Main/VBoxContainer" unique_id=319190545]
 custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("4_vi6sp")
+theme_override_sounds/pressed_sound = ExtResource("5_1qlln")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -84,6 +99,8 @@ alignment = 0
 [node name="Continue" type="Button" parent="Main/VBoxContainer" unique_id=656352942]
 custom_maximum_size = Vector2(-1, 16)
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("4_vi6sp")
+theme_override_sounds/pressed_sound = ExtResource("5_1qlln")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -104,6 +121,8 @@ alignment = 0
 
 [node name="Options" type="Button" parent="Main/VBoxContainer" unique_id=1132463023]
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("4_vi6sp")
+theme_override_sounds/pressed_sound = ExtResource("5_1qlln")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -123,6 +142,8 @@ alignment = 0
 
 [node name="Quit" type="Button" parent="Main/VBoxContainer" unique_id=500347362]
 layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("4_vi6sp")
+theme_override_sounds/pressed_sound = ExtResource("5_1qlln")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
@@ -145,10 +166,31 @@ alignment = 0
 visible = false
 layout_mode = 1
 
+[node name="Label" type="Label" parent="Main" unique_id=1197661082]
+modulate = Color(1, 1, 1, 0.6509804)
+layout_mode = 0
+anchor_left = 0.321875
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Controls:
+WASD - Move
+E - Inventory
+R - Crafting
+C - Zoom
+G - Drop Item
+Space - Jump"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [node name="Options" parent="." unique_id=730165844 instance=ExtResource("4_15se8")]
 visible = false
 layout_mode = 1
 
+[connection signal="timeout" from="ScreenshotRefreshTimer" to="." method="_on_screenshot_refresh_timer_timeout"]
+[connection signal="screenshot_refreshed" from="ScreenshotImage" to="." method="_on_screenshot_image_screenshot_refreshed"]
 [connection signal="pressed" from="Main/VBoxContainer/Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Main/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main/VBoxContainer/Options" to="." method="_on_options_pressed"]

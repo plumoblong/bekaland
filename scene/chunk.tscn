@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://pldhjxgw08rr"]
+
+[ext_resource type="Script" uid="uid://bfvi18chbmtbo" path="res://src/chunk.gd" id="1_wmtvo"]
+[ext_resource type="Material" uid="uid://dymyuadsq0phr" path="res://material/chunk_material.tres" id="2_vb763"]
+[ext_resource type="FontFile" uid="uid://07o6bh33do7h" path="res://font/timesb.ttf" id="3_sea5k"]
+[ext_resource type="PackedScene" uid="uid://53mv8wotyrc0" path="res://scene/water.tscn" id="4_bkohv"]
+[ext_resource type="Texture2D" uid="uid://d3jr6ngjonfh4" path="res://images/boundarytest.png" id="5_t3jab"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3t5n"]
+transparency = 4
+shading_mode = 0
+albedo_texture = ExtResource("5_t3jab")
+uv1_scale = Vector3(0.007, 0.007, 0.007)
+uv1_offset = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_wx3ud"]
+size = Vector3(128, 128, 128)
+
+[node name="Chunk" type="StaticBody3D" unique_id=1416796818 node_paths=PackedStringArray("mesh_instance", "water", "hitbox", "decoration_parent")]
+physics_interpolation_mode = 2
+collision_layer = 16777215
+collision_mask = 16777215
+script = ExtResource("1_wmtvo")
+mesh_instance = NodePath("MeshInstance3D")
+water = NodePath("Water")
+hitbox = NodePath("CollisionShape3D")
+decoration_parent = NodePath("Decorations")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1436466653]
+material_override = ExtResource("2_vb763")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1783167503]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=514490831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100, 0)
+visible = false
+billboard = 1
+fixed_size = true
+texture_filter = 0
+modulate = Color(1, 1, 0, 1)
+outline_modulate = Color(0, 0, 0, 0)
+text = "Chunk (0, 0)"
+font = ExtResource("3_sea5k")
+font_size = 16
+
+[node name="Water" parent="." unique_id=1392232237 instance=ExtResource("4_bkohv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Decorations" type="Node3D" parent="." unique_id=974975728]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=677107594]
+visible = false
+material_override = SubResource("StandardMaterial3D_i3t5n")
+mesh = SubResource("BoxMesh_wx3ud")

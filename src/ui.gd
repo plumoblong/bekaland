@@ -25,10 +25,11 @@ var _c_alpha : float
 var _c_alpha2 : float
 var _item_label_alpha : float = 0.0
 
-const _HEART_AMOUNT : float = 6.0
+const _HEART_AMOUNT : float = 5.0
+const _HEART_STEP : float = 0.25
 var ui_visible : bool = true
 
-@onready var health_bar : TextureRect = get_node("Alive/Bars/Health")
+@onready var health_bar : TextureRect =  get_node("Alive/Bars/Health")
 @onready var health_bar_bg : TextureRect = get_node("Alive/Bars/Health/Empty")
 
 @onready var pulse_rect : ColorRect = get_node("Pulse")
@@ -97,7 +98,7 @@ func _update_status() -> void:
 	
 func _update_bars() -> void:
 	health_bar.size.x = 14.0 * (_p.health.get_ratio() * _HEART_AMOUNT)
-	health_bar_bg.size.x = 14.0 * _HEART_AMOUNT * _p.health.max_health
+	health_bar_bg.size.x = 14.0 * _HEART_AMOUNT
 	
 func _update_last_health(delta : float) -> void:
 	if _last_health_alpha > 0.0:
@@ -135,7 +136,7 @@ func _update_debug() -> void:
 	debug_label.visible = bool(_T.get_debug_value("info"))
 	if debug_label.visible:
 		debug_label.text = "pos " + str(_p.global_position) + "\n" + \
-		"chunk pos" + str(_G.generation._player_chunk_pos) + "\n\n" + \
+		"chunk pos" + str(_G.generation._player_chunk_pos) + " y: " + str(_p.global_position.y / _G.generation.get_dimension().terrain_max_height) + "\n\n" + \
 		"base seed: " + str(_G.generation.get_dimension().base_noise.seed) + "\n" + \
 		"high seed: " + str(_G.generation.get_dimension().high_noise.seed) + "\n" + \
 		"low seed: " + str(_G.generation.get_dimension().low_noise.seed) + "\n" + \

@@ -1,6 +1,13 @@
 extends Resource
 class_name Item
 
+#enum ToolType {
+#	NONE,
+#	PICK,
+#	AXE,
+#	WEAPON,
+#}
+
 @export var name : String = "Dummy"
 @export var icon : Texture2D = preload("res://texture/morph_0.png")
 
@@ -27,6 +34,10 @@ class_name Item
 
 @export_category("tool info")
 
+#@export var tool : ToolType = ToolType.NONE
+
 @export var attack_damage : float = 0.1
+##multiplier
 @export var wood_damage : float = 0.1
+##multiplier
 @export var rock_damage : float = 0.1

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://q6k6t44vsjpq"]
+
+[ext_resource type="Texture2D" uid="uid://b8fplx5d71pga" path="res://images/test.png" id="1_jcm8h"]
+[ext_resource type="Script" uid="uid://c1fnig2aqyy1" path="res://src/screenshot_background.gd" id="2_n3o1d"]
+
+[node name="ScreenshotImage" type="TextureRect" unique_id=491658776]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jcm8h")
+expand_mode = 1
+stretch_mode = 6
+script = ExtResource("2_n3o1d")
+metadata/_edit_use_anchors_ = true

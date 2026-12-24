@@ -326,11 +326,10 @@ stretch_mode = 3
 
 [node name="Bars" type="Control" parent="Alive" unique_id=843029974]
 layout_mode = 1
-anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.95
 anchor_right = 0.5
-anchor_bottom = 1.0
+anchor_bottom = 0.95
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 1
@@ -339,9 +338,9 @@ mouse_filter = 1
 modulate = Color(1, 0.29000002, 0.29000002, 1)
 layout_mode = 1
 offset_left = -106.0
-offset_top = -81.0
+offset_top = -48.0
 offset_right = -36.0
-offset_bottom = -67.0
+offset_bottom = -34.0
 mouse_filter = 0
 texture = ExtResource("5_0oc5v")
 expand_mode = 1
@@ -393,9 +392,9 @@ horizontal_alignment = 1
 [node name="InteractLabel" type="Label" parent="Alive" unique_id=147944267]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.7246094
+anchor_top = 0.6464844
 anchor_right = 1.0
-anchor_bottom = 0.76171875
+anchor_bottom = 0.68359375
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 14
 text = "Press F to Use"

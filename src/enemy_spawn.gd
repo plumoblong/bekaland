@@ -63,6 +63,8 @@ func _get_vector() -> Vector3:
 	return VEC_ARRAY[_current_vec] 
 
 func _get_spawn_pos(offset : Vector3, mult : float = 1.0) -> Vector3:
+	
+		
 	var v : Vector3 = _get_vector()
 	var r : float = randf_range(mult * 0.5, mult)
 	var o : Vector3 = Vector3(offset.x, 0.0, offset.z)

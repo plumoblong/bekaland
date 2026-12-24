@@ -18,7 +18,8 @@ var _history_index : int = -1
 var _debug_values : Dictionary[String, Variant] = {
 	"world_timescale" : 1.0,
 	"info" : false,
-	"noclip" : false
+	"noclip" : false,
+	"noclip_speed" : 80.0
 }
 
 var _can_use : bool = true
@@ -143,6 +144,10 @@ func _execute_command(cmd: String, args: Array) -> void:
 			_debug_values["info"] = not _debug_values["info"]
 		"noclip":
 			_debug_values["noclip"] = not _debug_values["noclip"]
+		"noclip_speed":
+			_debug_values["noclip_speed"] = float(args[0])
+		"tp":
+			_G.game.player.global_position = Vector3(float(args[0]), float(args[1]), float(args[2]))
 		"kill":
 			if _G.game:
 				_G.game.player.health.hurt(1000.0)

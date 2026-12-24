@@ -10,10 +10,14 @@ var screen : int = 0
 var GAME_SCENE : PackedScene = preload("res://scene/game.tscn")
 
 @onready var popup : PopupScreen = get_node("Main/Popup")
+@onready var screenshot_timer : Timer = get_node("ScreenshotRefreshTimer")
+const _SCREENSHOT_REFRESH_TIME : float = 10.0
+@onready var background : ScreenshotImage = get_node("ScreenshotImage")
 var _starting : bool = false
 
 func _ready() -> void:
 	_refresh_continue_button()
+	background.refresh_screenshot()
 
 func _process(_delta: float) -> void:
 	main_screen.visible = screen == 0
@@ -55,7 +59,7 @@ func _start_game(new_game : bool) -> void:
 	_G.is_starting_new_game = new_game
 	if new_game:
 		_F.new_game() # wipes the old world, Game will generate a fresh one
-	_G.override_max_fps(true, 10)
+	#_G.override_max_fps(true, 10)
 	_G.loading_screen.activate("Generating..." if new_game else "Loading...")
 	await get_tree().create_timer(0.25).timeout
 	get_tree().change_scene_to_packed(GAME_SCENE)
@@ -74,3 +78,10 @@ func _on_options_pressed() -> void:
 
 func _on_options_back_pressed() -> void:
 	screen = 0
+
+func _on_screenshot_image_screenshot_refreshed() -> void:
+	screenshot_timer.start(_SCREENSHOT_REFRESH_TIME)
+
+
+func _on_screenshot_refresh_timer_timeout() -> void:
+	background.refresh_screenshot()

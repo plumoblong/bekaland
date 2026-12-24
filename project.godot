@@ -1072,6 +1072,7 @@ tux_next={
 
 [physics]
 
+2d/run_on_separate_thread=true
 3d/run_on_separate_thread=true
 common/physics_ticks_per_second=25
 3d/physics_engine="Jolt Physics"
@@ -1098,7 +1099,6 @@ textures/light_projectors/filter=0
 occlusion_culling/occlusion_rays_per_thread=256
 limits/global_shader_variables/buffer_size=524288
 environment/defaults/default_clear_color=Color(0, 0, 0, 1)
-occlusion_culling/use_occlusion_culling=true
 lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv=0
 lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv=0
 lights_and_shadows/positional_shadow/atlas_quadrant_2_subdiv=0

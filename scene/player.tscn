@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://dfvso2p1c4ohl" path="res://images/human.png" id="16_xsw3c"]
 [ext_resource type="PackedScene" uid="uid://cvxvo05kv24j1" path="res://scene/crafting_ui.tscn" id="17_4reak"]
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="17_l1uwf"]
+[ext_resource type="PackedScene" uid="uid://bhha50ya005ed" path="res://scene/hotbar_ui.tscn" id="22_pk8el"]
 [ext_resource type="Script" uid="uid://b1ivf61k7bc0" path="res://src/attacking.gd" id="28_l1uwf"]
 [ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="29_8ie14"]
 
@@ -68,6 +69,7 @@ submerge_offset = 1.65
 
 [node name="Movement" type="Node" parent="." unique_id=333707162]
 script = ExtResource("3_fvtld")
+move_speed = 25.0
 jump_speed = 8.0
 water_margin = 0.75
 noclip_mode = true
@@ -97,6 +99,7 @@ cooldown_timer = NodePath("../AttackCooldownTimer")
 
 [node name="Health" type="Node" parent="." unique_id=370502166]
 script = ExtResource("6_oh5ij")
+max_health = 2.0
 natural_heal = true
 alive = false
 
@@ -134,14 +137,15 @@ collision_mask = 8
 collide_with_areas = true
 
 [node name="Body" type="Sprite3D" parent="." unique_id=1390572212]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.1)
-visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 pixel_size = 0.05
 billboard = 2
 shaded = true
+double_sided = false
 texture_filter = 0
 texture = ExtResource("16_xsw3c")
 hframes = 3
+frame = 2
 script = ExtResource("17_l1uwf")
 metadata/_custom_type_script = "uid://cyefixq68ujo7"
 
@@ -151,7 +155,7 @@ shape = SubResource("CapsuleShape3D_g4v7s")
 
 [node name="HeldItem" type="Sprite3D" parent="." unique_id=1229443477]
 physics_interpolation_mode = 2
-transform = Transform3D(1, -1.0582551e-15, 0, 1.0582551e-15, 1, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(1, -1.0582551e-15, 0, 1.0582551e-15, 1, 0, 0, 0, 1, 0, 0, 0.1)
 offset = Vector2(-12, 28)
 pixel_size = 0.04
 billboard = 2
@@ -163,6 +167,7 @@ texture = SubResource("AtlasTexture_firq0")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="HeldItem" unique_id=1494508846]
 physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8313178e-15, 1.730507, 0)
 light_color = Color(1, 0.74684954, 0.5548043, 1)
 light_specular = 0.0
 distance_fade_begin = 200.0
@@ -174,15 +179,9 @@ omni_attenuation = 0.25
 [node name="InventoryUI" parent="." unique_id=1137781025 instance=ExtResource("7_hp4bs")]
 visible = false
 
-[node name="HotbarUI" parent="." unique_id=220085551 instance=ExtResource("7_hp4bs")]
-visible = false
-anchors_preset = -1
-anchor_top = 1.0
-offset_top = -96.0
-grow_vertical = 0
+[node name="HotbarUI" parent="." unique_id=409044168 instance=ExtResource("22_pk8el")]
 start_grid = 0
 end_grid = 6
-hotbar = true
 
 [node name="CraftingUI" parent="." unique_id=1422458481 instance=ExtResource("17_4reak")]
 

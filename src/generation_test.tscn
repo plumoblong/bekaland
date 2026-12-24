@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6rgqpjtnrnej"]
 
-[ext_resource type="PackedScene" uid="uid://pldhjxgw08rr" path="res://src/chunk.tscn" id="1_en61y"]
+[ext_resource type="PackedScene" uid="uid://pldhjxgw08rr" path="res://scene/chunk.tscn" id="1_en61y"]
 
 [node name="GenerationTest" type="Node3D" unique_id=828506554]
 
