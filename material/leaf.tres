@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cq0rlupoxi4ab"]
+
+[ext_resource type="Shader" uid="uid://bordgtjr4vvbh" path="res://src/foliage.gdshader" id="1_d6po8"]
+[ext_resource type="Texture2D" uid="uid://bfkv4ayd5o5xr" path="res://texture/foliage.png" id="2_468ye"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_d6po8")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_468ye")
+shader_parameter/albedo_texture_size = Vector2i(64, 64)
+shader_parameter/uv1_scale = Vector3(3, 3, 3)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)

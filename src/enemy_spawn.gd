@@ -15,8 +15,8 @@ enum NpcType {
 
 @export var entity_spawn_timer : Timer
 
-@export var entity_spawn_time_max : float = 5.0
-@export var entity_spawn_time_min : float = 1.0
+@export var entity_spawn_time_max : float = 15.0
+@export var entity_spawn_time_min : float = 5.0
 
 @export var animal_spawn_hour_max : float = 16.0
 @export var animal_spawn_hour_min : float = 8.0
@@ -105,8 +105,8 @@ func _spawn_animal() -> void:
 		return
 	
 	var entity : CharacterEntity = entity_lut[biome.pick_animal()].instantiate()
-	entity.global_position = pos
 	entities_node.add_child(entity)
+	entity.global_position = pos
 	
 	_T.echo(str(entity) + " spawned at " + str(pos))
 	

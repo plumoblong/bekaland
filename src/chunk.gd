@@ -6,6 +6,8 @@ class_name Chunk
 
 const VERTICES_PER_SIDE : int = 8
 const SIZE : float = 128.0
+const SAVE_UNMODIFIED_CHUNKS : bool = false
+const _STRUCTURE_CLEAR_RADIUS : float = 12.0
 
 @export var mesh_instance : MeshInstance3D
 @export var water : Water
@@ -32,11 +34,14 @@ var biome : Biome
 
 var _point_heights : PackedFloat32Array = PackedFloat32Array()
 
-const _STRUCTURE_CLEAR_RADIUS : float = 12.0   # no foliage this close to a structure (keep <= Generation.STRUCTURE_MARGIN)
-
 var _structure_rule : StructureRule = null
 var _structure_pos : Vector3
 var _structure_yaw : float
+
+var _dimension_key : String = ""
+var _has_content : bool = false
+var _on_disk : bool = false
+var _saved_signature : int = 0
 
 func _ready() -> void:
 	add_to_group(_G.GROUP_CAN_PLACE)
@@ -44,18 +49,28 @@ func _ready() -> void:
 func generate_mesh() -> void:
 	
 	_dimension = _G.generation.get_dimension()
+	_dimension_key = _G.generation.get_dimension_key()
 	
 	biome = _pick_biome()
 	_cache_point_heights()
-	_plan_structure()
+	
+	# A saved chunk brings its own objects, so nothing is generated for it
+	var saved : ChunkData = _F.load_chunk(_dimension_key, chunk_position)
+	_on_disk = saved != null
+	_structure_rule = null
+	if saved == null:
+		_plan_structure()
 	
 	var st : SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	
-	_add_vertices(st)
+	_add_vertices(st, 0.0, saved == null)
 	_add_indices(st)
 	
-	_spawn_structure()
+	if saved == null:
+		_spawn_structure()
+	else:
+		_restore_objects(saved)
 	
 	if _dimension.generate_ceiling:
 		# Ceiling vertices come right after the floor's, so its indices start at N*N
@@ -74,12 +89,16 @@ func generate_mesh() -> void:
 	
 	mesh_instance.mesh = mesh
 	hitbox.shape = mesh.create_trimesh_shape()
+	
+	_has_content = true
+	_saved_signature = _collect_objects().signature()
 
 func get_point_heights() -> PackedFloat32Array:
 	return _point_heights
 
 func set_chunk_position(pos : Vector2i = Vector2i.ZERO) -> void:
 	
+	save_objects()
 	_clear_foliages()
 	#decoration_parent.position = Vector3(-64.0, _height_offset, -64.0)
 	decoration_parent.position = Vector3.ZERO
@@ -245,6 +264,10 @@ func _generate_decorations(x : float, z : float, ) -> void:
 			if r.accepts_height(cy / _dimension.terrain_max_height):
 				_spawn(r.spawn_id, Vector3(cx, cy, cz))
 
+func _get_surface_color(local_y : float) -> Color:
+	var py : float = local_y/ _dimension.terrain_max_height
+	return biome.surface_color_gradient.sample(py)
+
 func _spawn(type : String, pos : Vector3, yaw : float = 0.0) -> void:
 	var n : Node3D
 	var pooled : Array = _foliage_unused_pool.get(type, [])
@@ -261,6 +284,9 @@ func _spawn(type : String, pos : Vector3, yaw : float = 0.0) -> void:
 
 	n.position = pos
 	n.rotation.y = yaw
+	_queue_node(n)
+
+func _queue_node(n : Node3D) -> void:
 	_foliage_pending.append(n)
 
 	# One deferred call per batch instead of one per node
@@ -270,24 +296,27 @@ func _spawn(type : String, pos : Vector3, yaw : float = 0.0) -> void:
 func _flush_pending_foliage() -> void:
 	for n : Node3D in _foliage_pending:
 		decoration_parent.add_child(n)  # _ready runs here, for new and recycled nodes alike
-		if n.has_method("set_color"):
+		if n.has_meta("foliage_type") and n.has_method("set_color"):
 			n.set_color(_get_surface_color(n.position.y))
-		#n.set_color(_color)
 	_foliage_pending.clear()
-
-func _get_surface_color(local_y : float) -> Color:
-	var py : float = local_y/ _dimension.terrain_max_height
-	return biome.surface_color_gradient.sample(py)
 
 func _clear_foliages() -> void:
 	# Nodes that were spawned but never added to the tree yet
 	for n : Node3D in _foliage_pending:
-		_recycle(n)
+		_dispose(n)
 	_foliage_pending.clear()
 
 	for n : Node3D in decoration_parent.get_children():
 		decoration_parent.remove_child(n)
+		_dispose(n)
+
+func _dispose(n : Node3D) -> void:
+	if n.is_queued_for_deletion():
+		return  # already being freed (chopped this frame), don't pool it
+	if n.has_meta("foliage_type"):
 		_recycle(n)
+	else:
+		n.queue_free()   # placeables: their state is in the chunk save
 
 func _recycle(n : Node3D) -> void:
 	var type : String = n.get_meta("foliage_type")
@@ -301,3 +330,61 @@ func _notification(what : int) -> void:
 			for n : Node in arr:
 				if is_instance_valid(n):
 					n.free()
+
+func save_objects() -> void:
+	if not _has_content:
+		return
+
+	var data : ChunkData = _collect_objects()
+	var signature : int = data.signature()
+	if signature == _saved_signature and (_on_disk or not SAVE_UNMODIFIED_CHUNKS):
+		return
+
+	_F.save_chunk(_dimension_key, chunk_position, data)
+	_saved_signature = signature
+	_on_disk = true
+
+func _collect_objects() -> ChunkData:
+	var data : ChunkData = ChunkData.new()
+	for n : Node in decoration_parent.get_children():
+		_collect_node(data, n)
+	for n : Node3D in _foliage_pending:
+		_collect_node(data, n)
+	return data
+
+func _collect_node(data : ChunkData, n : Node) -> void:
+	var n3 : Node3D = n as Node3D
+	if n3 == null or n3.is_queued_for_deletion():
+		return
+
+	if n3.has_meta("placeable_id"):
+		var extra : Dictionary = {}
+		if n3.has_method("get_save_data"):
+			extra = n3.call("get_save_data")
+		data.add_placeable(int(n3.get_meta("placeable_id")), str(n3.get_meta("uid", "")), n3.position, n3.rotation, extra)
+	elif n3.has_meta("foliage_type"):
+		data.add_foliage(str(n3.get_meta("foliage_type")), n3.position, n3.rotation.y)
+
+func _restore_objects(data : ChunkData) -> void:
+	var lut : Dictionary = _G.generation.foliage_lut
+	for i : int in range(data.foliage_position.size()):
+		var type : String = data.foliage_types[data.foliage_type_index[i]]
+		if lut.has(type):   # types that no longer exist are dropped
+			_spawn(type, data.foliage_position[i], data.foliage_yaw[i])
+
+	for i : int in range(data.placeable_ids.size()):
+		var p : Placeable = _G.generation.game.get_placeable(data.placeable_ids[i] as Game.Placeables)
+		if p == null:
+			continue
+		p.set_meta("uid", data.placeable_uids[i])   # before it enters the tree, so _ready() sees it
+		p.position = data.placeable_position[i]
+		p.rotation = data.placeable_rotation[i]
+		if p.has_method("load_save_data"):
+			p.call("load_save_data", data.placeable_extra[i])
+		_queue_node(p)
+
+## Adds a player placed object to this chunk so it saves and unloads with it. Position and rotation are global.
+func add_placeable(p : Node3D, world_pos : Vector3, world_rot : Vector3) -> void:
+	decoration_parent.add_child(p, true)
+	p.position = world_pos - Vector3(chunk_position.x * SIZE, 0.0, chunk_position.y * SIZE)
+	p.rotation = world_rot

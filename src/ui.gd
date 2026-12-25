@@ -46,7 +46,7 @@ func _ready() -> void:
 	_health_tooltip_rect.mouse_entered.connect(_enable_health_tooltip)
 	_health_tooltip_rect.mouse_exited.connect(_disable_health_tooltip)
 
-func _process(delta : float) -> void:
+func _physics_process(delta : float) -> void:
 	if not _p or not _G.game: return
 	
 	if _p.health.alive:

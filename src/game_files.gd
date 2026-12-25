@@ -30,51 +30,51 @@ signal config_entry_changed(entry : StringName, value)
 signal screenshot_start
 signal screenshot_end
 
+var starting_new_game : bool = false
+
 var is_screenshoting : bool = false
 var screenshot_textures : Array[ImageTexture]
 
 # ---------- WORLD SAVE (single world) ----------
 const SAVE_ROOT : String = "user://saves/"
 const WORLD_DIR : String = SAVE_ROOT + "world/"
+const WORLD_FILE : String = WORLD_DIR + "world.dat"
+const CHUNK_DIR : String = WORLD_DIR + "chunks/"
 
 func get_world_dir() -> String:
 	return WORLD_DIR
 
-## Every dimension gets its own folder so terrain never mixes
-func get_dimension_dir(dimension_key : String) -> String:
-	return WORLD_DIR + dimension_key + "/"
-
-## True when a save file exists (the "Continue" button uses this)
+## True when a save exists (the "Continue" button uses this)
 func has_save() -> bool:
-	return FileAccess.file_exists(WORLD_DIR + "world.json")
+	return FileAccess.file_exists(WORLD_FILE)
 
-## Same as has_save() but also makes sure the file is readable
 func can_continue() -> bool:
 	return not load_world().is_empty()
 
-## "New Game": wipes the old world (if any) and starts from an empty folder.
-## Call it, then change to the game scene: with no world.json there,
-## Game generates a fresh world with a new seed.
-## (Ask the player to confirm first if has_save() is true!)
+## "New Game": wipes the old world. Call it before loading the game scene.
 func new_game() -> void:
 	_delete_dir_recursive(WORLD_DIR)
 	DirAccess.make_dir_recursive_absolute(WORLD_DIR)
 
+## World-wide values (the seed). Binary.
 func save_world(data : Dictionary) -> void:
 	DirAccess.make_dir_recursive_absolute(WORLD_DIR)
-	var f : FileAccess = FileAccess.open(WORLD_DIR + "world.json", FileAccess.WRITE)
+	var f : FileAccess = FileAccess.open(WORLD_FILE, FileAccess.WRITE)
 	if f == null:
-		push_error("Could not write world.json")
+		push_error("Could not write " + WORLD_FILE)
 		return
-	f.store_string(JSON.stringify(data, "\t"))
+	f.store_var(data)
 	f.close()
 
 func load_world() -> Dictionary:
-	if not has_save():
+	if not FileAccess.file_exists(WORLD_FILE):
 		return {}
-	var text : String = FileAccess.get_file_as_string(WORLD_DIR + "world.json")
-	var parsed : Variant = JSON.parse_string(text)
-	return parsed if parsed is Dictionary else {}
+	var f : FileAccess = FileAccess.open(WORLD_FILE, FileAccess.READ)
+	if f == null:
+		return {}
+	var data : Variant = f.get_var()
+	f.close()
+	return data if data is Dictionary else {}
 
 func _delete_dir_recursive(path : String) -> void:
 	var dir_path : String = path.trim_suffix("/") + "/"
@@ -86,36 +86,25 @@ func _delete_dir_recursive(path : String) -> void:
 		_delete_dir_recursive(dir_path + sub_dir)
 	DirAccess.remove_absolute(dir_path.trim_suffix("/"))
 
-## Terrain3D stores its regions as .res files
-func has_terrain(dir : String) -> bool:
-	if not DirAccess.dir_exists_absolute(dir):
-		return false
-	for file : String in DirAccess.get_files_at(dir):
-		if file.ends_with(".res"):
-			return true
-	return false
+# ---------- CHUNKS ----------
+func get_chunk_path(dimension_key : String, pos : Vector2i) -> String:
+	return "%s%s/%d_%d.res" % [CHUNK_DIR, dimension_key, pos.x, pos.y]
 
-## Trees/foliage + player placed objects, one file per dimension.
-## store_var keeps Vector3 etc. exactly, and is compact for thousands of entries.
-func save_objects(dir : String, data : Dictionary) -> void:
-	DirAccess.make_dir_recursive_absolute(dir)
-	var f : FileAccess = FileAccess.open(dir + "objects.sav", FileAccess.WRITE)
-	if f == null:
-		push_error("Could not write objects.sav")
-		return
-	f.store_var(data)
-	f.close()
+func save_chunk(dimension_key : String, pos : Vector2i, data : ChunkData) -> void:
+	DirAccess.make_dir_recursive_absolute(CHUNK_DIR + dimension_key + "/")
+	var err : Error = ResourceSaver.save(data, get_chunk_path(dimension_key, pos), ResourceSaver.FLAG_COMPRESS)
+	if err != OK:
+		push_error("Could not save chunk %s (error %d)" % [pos, err])
 
-func load_objects(dir : String) -> Dictionary:
-	var path : String = dir + "objects.sav"
+## Null when the chunk has never been saved
+func load_chunk(dimension_key : String, pos : Vector2i) -> ChunkData:
+	var path : String = get_chunk_path(dimension_key, pos)
 	if not FileAccess.file_exists(path):
-		return {}
-	var f : FileAccess = FileAccess.open(path, FileAccess.READ)
-	if f == null:
-		return {}
-	var data : Variant = f.get_var()
-	f.close()
-	return data if data is Dictionary else {}
+		return null
+	var data : ChunkData = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as ChunkData
+	if data == null:
+		push_error("Chunk save %s is corrupt" % path)
+	return data
 
 func setup() -> void:
 	_load_screenshots()

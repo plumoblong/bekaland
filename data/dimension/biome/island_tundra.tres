@@ -22,6 +22,15 @@ jitter_min = 8.0
 jitter_max = 16.0
 chance = 0.1
 
+[sub_resource type="Resource" id="Resource_jcw3u"]
+script = ExtResource("1_75ca7")
+spawn_id = "tree_spruce"
+min_height = 0.22
+jitter_min = 32.0
+jitter_max = 80.0
+chance = 0.06
+metadata/_custom_type_script = "uid://rbgmi8m3r7g3"
+
 [resource]
 script = ExtResource("6_t8o4y")
 biome_name = "Tundra"
@@ -29,5 +38,5 @@ temperature = 0.2
 moisture = 0.7
 surface_color_gradient = ExtResource("7_75ca7")
 frozen_water = true
-foliage_rules = Array[ExtResource("1_75ca7")]([ExtResource("3_4rvpu"), SubResource("Resource_luoqt"), SubResource("Resource_p52ej")])
+foliage_rules = Array[ExtResource("1_75ca7")]([ExtResource("3_4rvpu"), SubResource("Resource_luoqt"), SubResource("Resource_p52ej"), SubResource("Resource_jcw3u")])
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

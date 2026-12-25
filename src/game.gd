@@ -211,31 +211,6 @@ func _update_environment() -> void:
 	
 	skybox.visible = generation.get_dimension().use_skybox
 
-func _get_placed_data() -> Array:
-	var out : Array = []
-	for n : Node in player_obj.get_children():
-		if n is Node3D and n.has_meta("placeable_id"):
-			var n3 : Node3D = n
-			out.append({
-				"id": n3.get_meta("placeable_id"),
-				"uid": n3.get_meta("uid", ""),
-				"pos": n3.global_position,
-				"rot": n3.global_rotation,
-				"inv_id" : -1,
-			})
-	return out
-
-func _load_placed(list : Array) -> void:
-	for e : Dictionary in list:
-		var p : Placeable = get_placeable(int(e["id"]) as Placeables)
-		if p == null:
-			continue
-		if e.has("uid"):
-			p.set_meta("uid", e["uid"]) # before add_child, so _ready() sees the saved uid
-		player_obj.add_child(p)
-		p.global_position = e["pos"]
-		p.global_rotation = e["rot"]
-
 func _notification(what : int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		save_world(true)
@@ -263,35 +238,8 @@ func get_inventory(id : int) -> Inventory:
 	return null
 
 func save_world(quiet : bool = false) -> void:
-	return
-	#if generation.terrain == null:
-	#	return
-	#
-	#if not quiet: _G.set_alert("Saving World...")
-#
-	#var dir : String = _F.get_dimension_dir(get_dimension_key())
-	#generation.save_terrain(dir)
-	#_F.save_objects(dir, {
-	#	"foliage": generation.get_foliage_data(),
-	#	"placed": _get_placed_data(),
-	#})
-	#
-	#_F.save_inventories(_saved_inventories)
-#
-	#var p : Vector3 = player.global_position
-	#var pr : Vector3 = player.global_rotation
-	#var li : Vector3 = player.last_entrance_position
-	#var lc : Vector3 = player.last_cave_entrance_position
-	#
-	#_F.save_world({
-	#	"version": _G.VERSION,
-	#	"dimension": current_dimension,
-	#	"seed": world_seed,
-	#	"world_time": world_time,
-	#	"world_day": world_day,
-	#	"player_pos": [p.x, p.y, p.z],
-	#	"player_rot": [pr.x, pr.y, pr.z],
-	#	"player_last_island": [li.x, li.y, li.z],
-	#	"player_last_cave": [lc.x, lc.y, lc.z],
-	#	"inventories": _inventory_count
-	#})
+	if not quiet: _G.set_alert("Saving World...")
+	generation.save_all_chunks()
+
+func _exit_tree() -> void:
+	save_world(true)

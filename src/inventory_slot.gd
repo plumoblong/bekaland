@@ -81,10 +81,12 @@ func place_item(pos : Vector3, rotation : Vector3) -> void:
 	if item.placeable_id == Game.Placeables.NONE: return
 
 	var p : Placeable = _G.game.get_placeable(item.placeable_id)
-	_G.game.player_obj.add_child(p, true)
-	
-	p.global_position = pos
-	p.global_rotation = rotation
+
+	# Placeables belong to the chunk they're in, so they save and unload with it
+	if not _G.generation.place_in_chunk(p, pos, rotation):
+		p.free()   # that chunk isn't loaded
+		return
+
 	p.place()
 	quantity -= 1
 	if is_empty():

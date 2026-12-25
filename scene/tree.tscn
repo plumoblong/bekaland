@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxt4uyfyoy564" path="res://src/tree.gd" id="1_214j1"]
 [ext_resource type="Texture2D" uid="uid://cmed6namt8stx" path="res://texture/sand_0.png" id="1_dcgk5"]
-[ext_resource type="Texture2D" uid="uid://bfkv4ayd5o5xr" path="res://texture/foliage.png" id="2_lutej"]
-[ext_resource type="Shader" uid="uid://bordgtjr4vvbh" path="res://src/foliage.gdshader" id="3_ebvvg"]
+[ext_resource type="Material" uid="uid://cq0rlupoxi4ab" path="res://material/leaf.tres" id="3_x17qx"]
 [ext_resource type="Script" uid="uid://c5m7qrah0eb4r" path="res://src/item_pickup_spawner.gd" id="5_y4dod"]
 [ext_resource type="Resource" uid="uid://ceuuufpwcqpbf" path="res://data/loottable/tree.tres" id="6_ebvvg"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="6_x17qx"]
@@ -20,19 +19,8 @@ bottom_radius = 0.75
 height = 5.833679
 radial_segments = 5
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_rjens"]
-render_priority = 0
-shader = ExtResource("3_ebvvg")
-shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/texture_albedo = ExtResource("2_lutej")
-shader_parameter/albedo_texture_size = Vector2i(64, 64)
-shader_parameter/uv1_scale = Vector3(3, 3, 3)
-shader_parameter/uv1_offset = Vector3(0, 0, 0)
-shader_parameter/uv2_scale = Vector3(0, 0, 0)
-shader_parameter/uv2_offset = Vector3(0, 0, 0)
-
 [sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
-material = SubResource("ShaderMaterial_rjens")
+material = ExtResource("3_x17qx")
 radius = 5.0
 height = 8.0
 radial_segments = 4

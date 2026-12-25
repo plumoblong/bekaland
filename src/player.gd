@@ -68,10 +68,13 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(0.1).timeout
 	
-	_get_spawn_position()
-	health.respawn()
+	if not _F.can_continue():
+		_get_spawn_position()
+		
 	
 	await get_tree().create_timer(0.1).timeout
+	
+	health.respawn()
 	
 	_G.loading_screen.dectivate()
 	_G.override_max_fps(false)

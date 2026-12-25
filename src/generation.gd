@@ -8,14 +8,17 @@ signal dimension_changed(dim : Dimension)
 
 var foliage_lut : Dictionary[String, Variant] = {
 	"tree": load("res://scene/tree.tscn"),
+	"tree_spruce": load("res://scene/tree_spruce.tscn"),
+	
 	"grass": load("res://scene/long_grass.tscn"),
 	"shrub": load("res://scene/shrub.tscn"),
-	"flower": load("res://scene/flower.tscn"),
-	"small_rock": load("res://scene/small_rock.tscn"),
 	
+	"flower": load("res://scene/flower.tscn"),
+
 	"cave_entrance" : load("res://scene/cave_entrance.tscn"),
 	"cave_exit": load("res://scene/cave_exit.tscn"),
 	
+	"small_rock": load("res://scene/small_rock.tscn"),
 	"rock": load("res://scene/rock.tscn"),
 	"iron_ore": load("res://scene/iron_ore.tscn"),
 	
@@ -97,6 +100,8 @@ func _update_render_distance() -> void:
 	
 	_is_updating_chunks = true
 	
+	save_all_chunks()
+	
 	_chunk_to_position.clear()
 	_position_to_chunk.clear()
 	
@@ -130,11 +135,32 @@ func _update_render_distance() -> void:
 	
 	_is_updating_chunks = false
 	
+func get_dimension_key() -> String:
+	var key : String = WorldType.keys()[_current_dimension]
+	return key.to_lower()
+
+func save_all_chunks() -> void:
+	for chunk : Chunk in _chunks:
+		chunk.save_objects()
+
+## Adds a placeable to whichever chunk is under world_pos. False if that chunk isn't loaded.
+func place_in_chunk(p : Node3D, world_pos : Vector3, world_rot : Vector3) -> bool:
+	var chunk : Chunk = _position_to_chunk.get(_get_chunk_positon_at(world_pos))
+	if chunk == null:
+		return false
+	chunk.add_placeable(p, world_pos, world_rot)
+	return true
+
 func _setup_seed() -> void:
-	
 	seed(Time.get_unix_time_from_system())
-	rng.seed = randi() if _G.world_seed.is_empty() else int(_G.world_seed)
-	
+
+	var meta : Dictionary = _F.load_world()
+	if meta.has("seed"):
+		rng.seed = int(meta["seed"])   # continuing a saved world
+	else:
+		rng.seed = randi() if _G.world_seed.is_empty() else int(_G.world_seed)
+		_F.save_world({"seed": rng.seed})
+
 	for i : Dimension in dimensions_lut:
 		i.randomize_noise_seed(rng)
 
