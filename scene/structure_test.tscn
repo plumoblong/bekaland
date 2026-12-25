@@ -1,22 +1,3 @@
 [gd_scene format=3 uid="uid://cclbcepuwj4nl"]
 
-[ext_resource type="Texture2D" uid="uid://cp1slth5fg4ev" path="res://texture/bricks_0.png" id="1_m2e77"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k0nnd"]
-albedo_color = Color(0.50980395, 0.50980395, 0.47058824, 1)
-albedo_texture = ExtResource("1_m2e77")
-metallic_specular = 0.0
-uv1_scale = Vector3(0.25, 0.25, 0.25)
-uv1_triplanar = true
-texture_filter = 0
-
 [node name="StructureTest" type="Node3D" unique_id=1530836569]
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=930471058]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 69.299995, 0)
-use_collision = true
-collision_layer = 16777215
-collision_mask = 16777215
-radius = 24.0
-height = 150.0
-material = SubResource("StandardMaterial3D_k0nnd")

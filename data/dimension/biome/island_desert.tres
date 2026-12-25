@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://bsjj7biig1ufp" path="res://data/dimension/foliage/rule_cactus.tres" id="2_egh83"]
 [ext_resource type="Gradient" uid="uid://ci7ggv6njel1p" path="res://data/dimension/biome/cg_island_desert.tres" id="3_rh25e"]
 [ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="4_ry3iw"]
+[ext_resource type="Resource" uid="uid://d186lh8b2vc65" path="res://data/dimension/structure/rule_cave_entrance.tres" id="5_wli2w"]
 [ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="6_xobjn"]
 
 [sub_resource type="Resource" id="Resource_rh25e"]
@@ -36,4 +37,5 @@ temperature = 0.8
 moisture = 0.2
 surface_color_gradient = ExtResource("3_rh25e")
 foliage_rules = Array[ExtResource("1_k4ifk")]([SubResource("Resource_rh25e"), SubResource("Resource_egh83"), SubResource("Resource_ry3iw"), ExtResource("2_egh83")])
+structure_rules = Array[ExtResource("4_ry3iw")]([ExtResource("5_wli2w")])
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

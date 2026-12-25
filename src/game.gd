@@ -28,10 +28,9 @@ var sky_color : Color
 var world_seed : int = 0
 var _default_sky_gradient : Gradient
 
-var _pending_player_pos : Variant = null
-var _pending_player_rot : Variant = null
+var _player_restored : bool = false # stops the spawn position overwriting the saved one
 var _inventory_count : int = 0
-var _switching : bool = false
+#var _switching : bool = false
 
 var _saved_inventories : Dictionary[int, Inventory] = {}
 
@@ -52,12 +51,6 @@ enum EntityType {
 	PICKUP
 }
 
-#enum WorldType {
-#	ISLAND,
-#	CAVE,
-#	DREAM
-#}
-
 @export var placeable_scenes : Array[PackedScene]
 
 signal save_data_applied
@@ -72,6 +65,9 @@ func _ready() -> void:
 	generation.dimension_changed.connect(_on_dimension_change)
 	
 	_F.update_config_entries()
+	
+	player.tree_exiting.connect(_save_state) # children leave the tree before Game does
+	_load_state()
 
 func _on_config_entry_changed(entry : StringName, value) -> void:
 	match entry:
@@ -86,84 +82,59 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 func _on_dimension_change(_dim : Dimension) -> void:
 	for n : Node3D in spawner.entities_node.get_children(): n.queue_free()
 
-#func get_terrain_height(sample : Vector3 = Vector3.ZERO) -> Vector3:
-	#if generation.terrain:
-	#	var r : float = generation.terrain.data.get_height(sample)
-	#	var y : float = 100.0 if is_nan(r) else r
-	#	return Vector3(sample.x, y, sample.z)
-	#
-	#return sample
+func _save_state() -> void:
+	# start from the file so keys we dont set here are kept
+	var data : Dictionary = _F.load_world()
+	
+	data["world_time"] = world_time
+	data["world_day"] = world_day
+	data["dim"] = generation.current_dimension
+	
+	if world_seed != 0:
+		data["seed"] = world_seed
+	elif data.has("seed"):
+		data["seed"] = int(data["seed"])
+	
+	if _player_restored and player.is_inside_tree():
+		var p : Vector3 = player.global_position
+		var r : Vector3 = player.global_rotation
+		data["player_pos"] = [p.x, p.y, p.z]
+		data["player_rot"] = [r.x, r.y, r.z]
+	
+	_F.save_world(data)
 
-#func _apply_save_data(data : Dictionary) -> void:
-#	return
-	#_inventory_count = data.get("inventories", 1)
-	#world_time = float(data.get("world_time", world_time))
-	#world_day = int(data.get("world_day", 0))
-	#current_dimension = int(data.get("dimension", WorldType.ISLAND)) as WorldType
-	#world_seed = int(data.get("seed", 0))
-	#var p : Variant = data.get("player_pos")
-	#var pr : Variant = data.get("player_rot")
-	#if p is Array and p.size() == 3:
-	#	_pending_player_pos = Vector3(p[0], p[1], p[2])
-	#if pr is Array and pr.size() == 3:
-	#	_pending_player_rot = Vector3(pr[0], pr[1], pr[2])
-	#
-	#_saved_inventories = _F.load_inventories(_inventory_count)
-	#
-	#await get_tree().process_frame
-	#
-	#save_data_applied.emit()
+func _load_state() -> void:
+	var data : Dictionary = _F.load_world()
+	
+	world_time = clampf(float(data.get("world_time", world_time)), 0.0, 1.0)
+	world_day = int(data.get("world_day", world_day))
+	world_seed = int(data.get("seed", world_seed))
+	
+	var dim : int = int(data.get("dim", generation.current_dimension))
+	
+	var pos : Variant = _to_vector3(data.get("player_pos"))
+	var rot : Variant = _to_vector3(data.get("player_rot"))
+	
+	if pos != null:
+		# give the terrain time to generate, or the player falls through it
+		await get_tree().create_timer(1.0).timeout
+		player.global_position = pos
+		player.set("velocity", Vector3.ZERO)
+		if rot != null:
+			player.global_rotation = rot
+	
+	_player_restored = true
+	generation.set_dimension(dim)
+	save_data_applied.emit()
 
-#func _start_dimension() -> void:
-#	var key : String = get_dimension_key()
-#	var dim : Dimension = generation.dimensions[current_dimension]
-#	
-#	if world_seed == 0:
-#		world_seed = randi()
-#	
-#	sky_gradient = dim.sky_gradient if dim.sky_gradient else _default_sky_gradient
-#	
-#	generation.setup(dim, world_seed, _F.get_dimension_dir(key))
-#	
-#	await get_tree().create_timer(1.0).timeout
-#	
-#	_load_placed(_F.load_objects(_F.get_dimension_dir(key)).get("placed", []))
-#	
-#	if _pending_player_pos != null:
-#		player.global_position = _pending_player_pos
-#		
-#		if _pending_player_rot != null:
-#			player.global_rotation = _pending_player_rot
-#		
-#		_pending_player_rot = null
-#		_pending_player_pos = null
-#	else:
-#		player.global_position = player.get_spawn_position()
-#	
-#	dimension_started.emit(dim)
+## [x, y, z] from the save file, or null if missing or mistyped
+func _to_vector3(value : Variant) -> Variant:
+	if value is Array and value.size() == 3:
+		return Vector3(float(value[0]), float(value[1]), float(value[2]))
+	return null
 
 func get_sea_level() -> float:
 	return generation.get_dimension().sea_level
-
-#func change_dimension(target : WorldType, target_pos : Vector3 = Vector3(0.0, 100.0, 0.0)) -> void:
-#	if _switching or target == current_dimension:
-#		return
-#	_switching = true
-#	
-#	save_world()
-#	
-#	current_dimension = target
-#	_pending_player_pos = target_pos
-#
-#	for n : Node in $Animals.get_children(): n.queue_free()
-#	for n : Node in $Enemies.get_children(): n.queue_free()
-#	for n : Node in player_obj.get_children(): n.queue_free() # already saved above
-#	
-#	await generation.clear()
-#	await _start_dimension()
-#	
-#	_switching = false
-#	_G.loading_screen.dectivate()
 
 func get_placeable(id : Placeables) -> Placeable:
 	if id == Placeables.NONE:
@@ -240,6 +211,7 @@ func get_inventory(id : int) -> Inventory:
 func save_world(quiet : bool = false) -> void:
 	if not quiet: _G.set_alert("Saving World...")
 	generation.save_all_chunks()
+	_save_state()
 
 func _exit_tree() -> void:
 	save_world(true)

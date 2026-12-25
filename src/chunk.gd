@@ -92,6 +92,7 @@ func generate_mesh() -> void:
 	
 	_has_content = true
 	_saved_signature = _collect_objects().signature()
+	$Label3D.text = biome.biome_name
 
 func get_point_heights() -> PackedFloat32Array:
 	return _point_heights

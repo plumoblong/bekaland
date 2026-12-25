@@ -15,7 +15,8 @@ var _config : Dictionary[StringName, Variant] = {
 	"shadows" = true,
 	"render_distance" = ConfigEntry.RENDER_DISTANCE_NORMAL,
 	"hide_ui_when_screenshot" = true,
-	"enable_tux" = false,
+	"enable_tux" = true,
+	"stretch" = true,
 }
 
 const CONFIG_PATH : String = "user://settings.ini" 
@@ -38,7 +39,8 @@ var screenshot_textures : Array[ImageTexture]
 # ---------- WORLD SAVE (single world) ----------
 const SAVE_ROOT : String = "user://saves/"
 const WORLD_DIR : String = SAVE_ROOT + "world/"
-const WORLD_FILE : String = WORLD_DIR + "world.dat"
+const WORLD_FILE : String = WORLD_DIR + "world.json"
+const OLD_WORLD_FILE : String = WORLD_DIR + "world.dat" # binary saves made before JSON
 const CHUNK_DIR : String = WORLD_DIR + "chunks/"
 
 func get_world_dir() -> String:
@@ -46,7 +48,7 @@ func get_world_dir() -> String:
 
 ## True when a save exists (the "Continue" button uses this)
 func has_save() -> bool:
-	return FileAccess.file_exists(WORLD_FILE)
+	return FileAccess.file_exists(WORLD_FILE) or FileAccess.file_exists(OLD_WORLD_FILE)
 
 func can_continue() -> bool:
 	return not load_world().is_empty()
@@ -56,20 +58,31 @@ func new_game() -> void:
 	_delete_dir_recursive(WORLD_DIR)
 	DirAccess.make_dir_recursive_absolute(WORLD_DIR)
 
-## World-wide values (the seed). Binary.
+## World-wide values (seed, time, day, player). JSON, so it can be edited by hand.
 func save_world(data : Dictionary) -> void:
 	DirAccess.make_dir_recursive_absolute(WORLD_DIR)
 	var f : FileAccess = FileAccess.open(WORLD_FILE, FileAccess.WRITE)
 	if f == null:
 		push_error("Could not write " + WORLD_FILE)
 		return
-	f.store_var(data)
+	f.store_string(JSON.stringify(data, "\t"))
 	f.close()
 
 func load_world() -> Dictionary:
 	if not FileAccess.file_exists(WORLD_FILE):
+		return _load_old_world()
+	var text : String = FileAccess.get_file_as_string(WORLD_FILE)
+	var json : JSON = JSON.new()
+	if json.parse(text) != OK or not json.data is Dictionary:
+		push_error("%s is not valid (line %d: %s). Copied to world.json.bak" % [WORLD_FILE, json.get_error_line(), json.get_error_message()])
+		DirAccess.copy_absolute(WORLD_FILE, WORLD_FILE + ".bak") # a typo shouldnt lose your edits
 		return {}
-	var f : FileAccess = FileAccess.open(WORLD_FILE, FileAccess.READ)
+	return json.data
+
+func _load_old_world() -> Dictionary:
+	if not FileAccess.file_exists(OLD_WORLD_FILE):
+		return {}
+	var f : FileAccess = FileAccess.open(OLD_WORLD_FILE, FileAccess.READ)
 	if f == null:
 		return {}
 	var data : Variant = f.get_var()

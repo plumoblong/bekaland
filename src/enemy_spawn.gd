@@ -127,6 +127,9 @@ func _spawn_enemy() -> void:
 	
 	var biome : Biome = query[1]
 	
+	if biome == null:
+		return
+	
 	if biome.enemies.is_empty():
 		return
 	

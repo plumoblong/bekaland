@@ -46,7 +46,7 @@ one_shot = true
 
 [node name="ScreenshotImage" parent="." unique_id=491658776 instance=ExtResource("2_xs5te")]
 modulate = Color(0.23, 0.23, 0.23, 1)
-texture_filter = 2
+texture_filter = 3
 layout_mode = 1
 
 [node name="Main" type="Control" parent="." unique_id=80769350]
@@ -58,6 +58,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Label" type="Label" parent="Main" unique_id=1197661082]
+visible = false
 modulate = Color(1, 1, 1, 0.6509804)
 layout_mode = 0
 anchor_left = 0.321875
@@ -78,10 +79,11 @@ metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Main" unique_id=273673484]
 layout_mode = 1
-anchors_preset = 9
+anchors_preset = -1
+anchor_left = 0.15
+anchor_right = 0.15
 anchor_bottom = 1.0
-offset_left = 72.0
-offset_right = 145.0
+offset_right = 73.0
 grow_vertical = 2
 alignment = 1
 

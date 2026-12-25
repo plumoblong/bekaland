@@ -51,17 +51,18 @@ func _ready() -> void:
 		_T.set_command_inventory(inventory)
 
 func _on_save_data_applied() -> void:
-	inventory = _g.get_inventory(0)
-	inventory.setup()
-	
-	print("Player loaded inventory")
-	
-	if hotbar_ui and inventory_ui:
-		hotbar_ui.set_inventory(inventory)
-		inventory_ui.set_inventory(inventory)
-		
-	if crafting_manager:
-		crafting_manager.set_inventory(inventory)
+	#inventory = _g.get_inventory(0)
+	return
+	#inventory.setup()
+	#
+	#print("Player loaded inventory")
+	#
+	#if hotbar_ui and inventory_ui:
+	#	hotbar_ui.set_inventory(inventory)
+	#	inventory_ui.set_inventory(inventory)
+	#	
+	#if crafting_manager:
+	#	crafting_manager.set_inventory(inventory)
 	
 func _close_crafting() -> void:
 	await get_tree().create_timer(0.1).timeout

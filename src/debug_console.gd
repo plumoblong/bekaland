@@ -152,6 +152,8 @@ func execute_command(cmd: String, args: Array) -> void:
 			if _G.game:
 				_G.game.player.health.hurt(1000.0)
 				echo("player killed at " + str(_G.game.player.global_position))
+		"set_dim":
+			_G.generation.set_dimension(int(args[0]))
 		_:
 			echo("invalid command", true)
 	

@@ -6,21 +6,26 @@
 [ext_resource type="Resource" uid="uid://c1shjge8qtxf1" path="res://data/dimension/foliage/rule_small_rock.tres" id="4_rnb55"]
 [ext_resource type="Resource" uid="uid://rrgnub1v0e81" path="res://data/dimension/foliage/rule_shrub.tres" id="5_w7wsi"]
 [ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="6_q0hnw"]
-[ext_resource type="Gradient" uid="uid://cwktjnm6fhb68" path="res://data/dimension/biome/cg_island_forest.tres" id="7_1nrpl"]
 [ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="7_dolht"]
 [ext_resource type="Resource" uid="uid://d186lh8b2vc65" path="res://data/dimension/structure/rule_cave_entrance.tres" id="8_hm2je"]
 
 [sub_resource type="Resource" id="Resource_1nrpl"]
 script = ExtResource("1_1nrpl")
-min_height = 0.2
+min_height = 0.25
 jitter_max = 16.0
 chance = 0.4
+
+[sub_resource type="Gradient" id="Gradient_hm2je"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.04, 0.1, 0.11, 1)
+colors = PackedColorArray(0.49, 0.36517522, 0.23520005, 1, 0.7956148, 0.70265484, 0.52188885, 1, 0.86, 0.7889067, 0.5934, 1, 0.21933334, 0.35, 0.126, 1, 0.0936, 0.26, 0.10746665, 1)
 
 [resource]
 script = ExtResource("6_q0hnw")
 biome_name = "Forest"
-moisture = 0.6
-surface_color_gradient = ExtResource("7_1nrpl")
+temperature = 0.4
+moisture = 0.4
+surface_color_gradient = SubResource("Gradient_hm2je")
 foliage_rules = Array[ExtResource("1_1nrpl")]([SubResource("Resource_1nrpl"), ExtResource("2_dolht"), ExtResource("3_hm2je"), ExtResource("4_rnb55"), ExtResource("5_w7wsi")])
 structure_rules = Array[ExtResource("7_dolht")]([ExtResource("8_hm2je")])
 animals = Dictionary[int, int]({

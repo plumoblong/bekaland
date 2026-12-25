@@ -7,18 +7,22 @@
 [ext_resource type="Texture2D" uid="uid://dlwuiqm1p4jah" path="res://images/off.png" id="4_0bggd"]
 [ext_resource type="AudioStream" uid="uid://c14q6pb384u6u" path="res://sound/ui_3.wav" id="4_bgq50"]
 [ext_resource type="Texture2D" uid="uid://gurprcwqxldb" path="res://images/grabber.png" id="5_0bggd"]
+[ext_resource type="Texture2D" uid="uid://465edioixkfe" path="res://images/disabled.png" id="8_2nirn"]
 [ext_resource type="AudioStream" uid="uid://44rw2pxpddye" path="res://sound/ui_1.wav" id="8_bgq50"]
+[ext_resource type="Texture2D" uid="uid://b8bk7v8hwilse" path="res://images/disabled_off.png" id="9_wibsa"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_eynqa"]
 content_margin_left = 4.0
 content_margin_top = 0.0
 content_margin_right = 4.0
 content_margin_bottom = 0.0
-color = Color(0.1251387, 0.1251387, 0.1251387, 1)
+color = Color(1, 1, 1, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lcy60"]
 content_margin_bottom = 3.0
 bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0wwl4"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eynqa"]
 
@@ -105,30 +109,23 @@ scrollable = false
 tick_count = 3
 ticks_position = 3
 
-[node name="Disclamier1" type="Label" parent="Container/VBoxContainer" unique_id=445158525]
-modulate = Color(1, 1, 1, 0.5019608)
-layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "*setting to \"Far\" may drastically reduce performance"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Fullscreen" type="CheckButton" parent="Container/VBoxContainer" unique_id=655456125]
 custom_minimum_size = Vector2(256, 0)
 custom_maximum_size = Vector2(256, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 theme_override_sounds/hover_sound = ExtResource("3_x4vle")
 theme_override_sounds/pressed_sound = ExtResource("4_bgq50")
 theme_override_icons/checked = ExtResource("3_fvdw5")
 theme_override_icons/unchecked = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled = ExtResource("9_wibsa")
 theme_override_icons/checked_mirrored = ExtResource("3_fvdw5")
 theme_override_icons/unchecked_mirrored = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled_mirrored = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled_mirrored = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled_mirrored = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled_mirrored = ExtResource("9_wibsa")
 text = "Fullscreen"
 
 [node name="Shadows" type="CheckButton" parent="Container/VBoxContainer" unique_id=136984341]
@@ -137,38 +134,39 @@ custom_maximum_size = Vector2(256, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 theme_override_sounds/hover_sound = ExtResource("3_x4vle")
 theme_override_sounds/pressed_sound = ExtResource("4_bgq50")
 theme_override_icons/checked = ExtResource("3_fvdw5")
 theme_override_icons/unchecked = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled = ExtResource("9_wibsa")
 theme_override_icons/checked_mirrored = ExtResource("3_fvdw5")
 theme_override_icons/unchecked_mirrored = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled_mirrored = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled_mirrored = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled_mirrored = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled_mirrored = ExtResource("9_wibsa")
 button_pressed = true
 text = "Shadows"
 
-[node name="HideScreenshot" type="CheckButton" parent="Container/VBoxContainer" unique_id=1967450399]
-visible = false
+[node name="Stretch" type="CheckButton" parent="Container/VBoxContainer" unique_id=1967450399]
 custom_minimum_size = Vector2(256, 0)
 custom_maximum_size = Vector2(256, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 theme_override_sounds/hover_sound = ExtResource("3_x4vle")
 theme_override_sounds/pressed_sound = ExtResource("4_bgq50")
 theme_override_icons/checked = ExtResource("3_fvdw5")
 theme_override_icons/unchecked = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled = ExtResource("9_wibsa")
 theme_override_icons/checked_mirrored = ExtResource("3_fvdw5")
 theme_override_icons/unchecked_mirrored = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled_mirrored = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled_mirrored = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled_mirrored = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled_mirrored = ExtResource("9_wibsa")
 button_pressed = true
-text = "Hide UI on screenshot"
+text = "Native Aspect"
 
 [node name="-2" type="HSeparator" parent="Container/VBoxContainer" unique_id=322476007]
 custom_minimum_size = Vector2(512, 0)
@@ -217,23 +215,24 @@ custom_maximum_size = Vector2(256, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 theme_override_sounds/hover_sound = ExtResource("3_x4vle")
 theme_override_sounds/pressed_sound = ExtResource("4_bgq50")
 theme_override_icons/checked = ExtResource("3_fvdw5")
 theme_override_icons/unchecked = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled = ExtResource("9_wibsa")
 theme_override_icons/checked_mirrored = ExtResource("3_fvdw5")
 theme_override_icons/unchecked_mirrored = ExtResource("4_0bggd")
-theme_override_icons/checked_disabled_mirrored = ExtResource("3_fvdw5")
-theme_override_icons/unchecked_disabled_mirrored = ExtResource("4_0bggd")
+theme_override_icons/checked_disabled_mirrored = ExtResource("8_2nirn")
+theme_override_icons/unchecked_disabled_mirrored = ExtResource("9_wibsa")
 button_pressed = true
 text = "Scroll wheel in inventory"
 
 [node name="__2" type="HSeparator" parent="Container/VBoxContainer" unique_id=140172997]
 custom_minimum_size = Vector2(512, 0)
 layout_mode = 2
-theme_override_styles/separator = SubResource("StyleBoxLine_eynqa")
+theme_override_styles/separator = SubResource("StyleBoxEmpty_0wwl4")
 
 [node name="Back" type="Button" parent="." unique_id=1707183192]
 layout_mode = 1
@@ -263,7 +262,7 @@ metadata/_edit_use_anchors_ = true
 [connection signal="value_changed" from="Container/VBoxContainer/RenderDist" to="." method="_on_render_dist_value_changed"]
 [connection signal="pressed" from="Container/VBoxContainer/Fullscreen" to="." method="_on_fullscreen_pressed"]
 [connection signal="toggled" from="Container/VBoxContainer/Shadows" to="." method="_on_shadows_toggled"]
-[connection signal="toggled" from="Container/VBoxContainer/HideScreenshot" to="." method="_on_hide_screenshot_toggled"]
+[connection signal="toggled" from="Container/VBoxContainer/Stretch" to="." method="_on_stretch_toggled"]
 [connection signal="value_changed" from="Container/VBoxContainer/MouseSens" to="." method="_on_mouse_sens_value_changed"]
 [connection signal="toggled" from="Container/VBoxContainer/InvScroll" to="." method="_on_inv_scroll_toggled"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

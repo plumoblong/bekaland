@@ -48,7 +48,7 @@ var _ray_point : Vector3 = Vector3.ZERO
 var _ray_norm : Vector3 = Vector3.ZERO
 
 var _spawn_position : Vector3 = Vector3.ZERO
-var _queued_spawn_position : Vector3
+var queued_spawn_position : Vector3
 
 var _checkpoint_set : bool = false
 const _SPAWN_RADIUS : float = 4096.0
@@ -66,15 +66,12 @@ func _ready() -> void:
 	
 	_F.config_entry_changed.connect(_on_config_entry_changed)
 	
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.25).timeout
 	
-	if not _F.can_continue():
-		_get_spawn_position()
-		
-	
-	await get_tree().create_timer(0.1).timeout
-	
+	_get_spawn_position()
 	health.respawn()
+	
+	await get_tree().create_timer(0.75).timeout
 	
 	_G.loading_screen.dectivate()
 	_G.override_max_fps(false)
@@ -324,11 +321,12 @@ func _on_health_died() -> void:
 
 func _on_health_respawned() -> void:
 	movement.movement_mult = 1.0
-	entity_ready()
+	
 	#if not is_multiplayer_authority(): 
 	#	body_sprite.show()`
-	global_position = _queued_spawn_position + Vector3.UP
+	global_position = queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
+	entity_ready()
 	_C.set_captured(true)
 
 func _on_respawn_timer_timeout() -> void:
@@ -362,12 +360,12 @@ func _reset_held_item_things() -> void:
 
 func _get_spawn_position() -> void:
 	if _checkpoint_set:
-		_queued_spawn_position = _spawn_position
+		queued_spawn_position = _spawn_position
 		return
 	
 	var o : Vector3 = (Vector3(0.5 - randf(), 0.0, 0.5 - randf()).normalized() * randf()) * _SPAWN_RADIUS
-	_queued_spawn_position = _G.game.generation.find_position_in_height_range(o, 0.05, 0.15, 1024.0)
-	print(_queued_spawn_position, " queued spawn position")
+	queued_spawn_position = _G.game.generation.find_position_in_height_range(o, 0.05, 0.15, 1024.0)
+	print(queued_spawn_position, " queued spawn position")
 	
 func _on_station_query_body_entered(body: Node3D) -> void:
 	if body.is_in_group(_G.GROUP_STATION):

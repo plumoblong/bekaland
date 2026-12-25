@@ -3,7 +3,7 @@ class_name OptionsMenu
 
 @onready var fullscreen: CheckButton = $Container/VBoxContainer/Fullscreen
 @onready var shadows: CheckButton = $Container/VBoxContainer/Shadows
-@onready var hide_screenshot: CheckButton = $Container/VBoxContainer/HideScreenshot
+@onready var stretch: CheckButton = $Container/VBoxContainer/Stretch
 @onready var render_dist_text: Label = $Container/VBoxContainer/RenderDistText
 @onready var render_dist: HSlider = $Container/VBoxContainer/RenderDist
 @onready var header_input: Label = $Container/VBoxContainer/HeaderInput
@@ -32,7 +32,8 @@ func _process(_delta : float) -> void:
 func update() -> void:
 	fullscreen.button_pressed = _F.get_config_entry("fullscreen") as bool
 	shadows.button_pressed = _F.get_config_entry("shadows") as bool
-	hide_screenshot.button_pressed = _F.get_config_entry("hide_ui_when_screenshot") as bool
+	stretch.button_pressed = _F.get_config_entry("stretch") as bool
+	stretch.disabled = not fullscreen.button_pressed
 	inv_scroll.button_pressed = _F.get_config_entry("input_inv_scroll") as bool
 	
 	mouse_sens.value = _F.get_config_entry("input_mouse_vel") as float
@@ -52,8 +53,9 @@ func update() -> void:
 func _on_fullscreen_pressed() -> void:
 	_G.handle_fullscreen()
 	
-func _on_hide_screenshot_toggled(toggled_on: bool) -> void:
-	_F.set_config_entry("hide_ui_when_screenshot", toggled_on)
+func _on_stretch_toggled(toggled_on: bool) -> void:
+	_F.set_config_entry("stretch", toggled_on)
+	_G.set_aspect()
 
 func _on_render_dist_value_changed(value: float) -> void:
 	_F.set_config_entry("render_distance", _CONFIG_ENTRY_LUT[int(value)])

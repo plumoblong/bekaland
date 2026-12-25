@@ -39,7 +39,7 @@ enum WorldType {
 @export var chunk_parent : Node3D
 @export var game : Game
 
-var _current_dimension : int = 0
+var current_dimension : int = 0
 
 var rng : RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -89,11 +89,11 @@ func is_updating_chunks() -> bool:
 	return _is_updating_chunks
 
 func get_dimension() -> Dimension:
-	return dimensions_lut[_current_dimension]
+	return dimensions_lut[current_dimension]
 
 func set_dimension(id : WorldType = WorldType.ISLAND) -> void:
-	_current_dimension = id
-	dimension_changed.emit(dimensions_lut[_current_dimension])
+	current_dimension = id
+	dimension_changed.emit(dimensions_lut[current_dimension])
 	_update_render_distance()
 
 func _update_render_distance() -> void:
@@ -136,7 +136,7 @@ func _update_render_distance() -> void:
 	_is_updating_chunks = false
 	
 func get_dimension_key() -> String:
-	var key : String = WorldType.keys()[_current_dimension]
+	var key : String = WorldType.keys()[current_dimension]
 	return key.to_lower()
 
 func save_all_chunks() -> void:

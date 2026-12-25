@@ -21,20 +21,20 @@ bottom_radius = 0.75
 height = 8.0
 radial_segments = 5
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_hoex8"]
+material = ExtResource("3_o82bh")
+top_radius = 0.0
+bottom_radius = 2.8
+height = 6.0
+radial_segments = 4
+rings = 1
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_4ivnq"]
 lightmap_size_hint = Vector2i(72, 66)
 material = ExtResource("3_o82bh")
 top_radius = 0.0
 bottom_radius = 2.5
 height = 8.0
-radial_segments = 4
-rings = 1
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_hoex8"]
-material = ExtResource("3_o82bh")
-top_radius = 0.0
-bottom_radius = 2.8
-height = 6.0
 radial_segments = 4
 rings = 1
 
@@ -66,7 +66,7 @@ hitbox = NodePath("Hitbox")
 body = NodePath("Body")
 loot_spawner = NodePath("LootSpawner")
 material = 1
-colorful_mesh = [NodePath("Body/Leaf"), NodePath("Body/Leaf/Leaf2")]
+colorful_mesh = [NodePath("Body/Leaf/Leaf"), NodePath("Body/Leaf/Leaf2")]
 shake_strength = 0.2
 shake_duration = 0.4
 
@@ -75,24 +75,18 @@ shake_duration = 0.4
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1945233005]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 10.505138, 0)
 material_override = SubResource("StandardMaterial3D_yf5fn")
-visibility_range_end = 600.0
-visibility_range_end_margin = 50.0
-visibility_range_fade_mode = 1
 mesh = SubResource("CylinderMesh_g4v7s")
 
-[node name="Leaf" type="MeshInstance3D" parent="Body" unique_id=454349951]
-transform = Transform3D(3, 0, 0, 0, 1.9999998, 0, 0, 0, 3, 0, 25.425083, 0)
-visibility_range_end = 600.0
-visibility_range_end_margin = 50.0
-visibility_range_fade_mode = 1
-mesh = SubResource("CylinderMesh_4ivnq")
+[node name="Leaf" type="Node3D" parent="Body" unique_id=1227049137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 20.916674, 0)
 
 [node name="Leaf2" type="MeshInstance3D" parent="Body/Leaf" unique_id=1747108555]
-transform = Transform3D(1.0002985, 0, 0, 0, 0.98785096, 0, 0, 0, 1.0265195, 0, -4.535136, 0)
-visibility_range_end = 600.0
-visibility_range_end_margin = 50.0
-visibility_range_fade_mode = 1
+transform = Transform3D(3.0008955, 0, 0, 0, 1.9757017, 0, 0, 0, 3.0795586, 0, 0.6784277, 0)
 mesh = SubResource("CylinderMesh_hoex8")
+
+[node name="Leaf" type="MeshInstance3D" parent="Body/Leaf" unique_id=454349951]
+transform = Transform3D(3, 0, 0, 0, 1.9999998, 0, 0, 0, 3, 0, 9.748698, 0)
+mesh = SubResource("CylinderMesh_4ivnq")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=2147449280]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.818309, 0)

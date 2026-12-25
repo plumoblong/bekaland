@@ -1,7 +1,7 @@
 extends WorldDestroyable
 class_name TreeFoliage
 
-@onready var leaf : MeshInstance3D = get_node("Body/Leaf")
+@onready var leaf : Node3D = get_node("Body/Leaf")
 
 func _ready() -> void:
 	setup()

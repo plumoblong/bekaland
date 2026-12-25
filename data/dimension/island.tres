@@ -8,6 +8,7 @@
 [ext_resource type="FastNoiseLite" uid="uid://cnh8k0c8fbnpe" path="res://data/terrain/terrain_selector_noise.tres" id="4_1m5l2"]
 [ext_resource type="Resource" uid="uid://due3n3vqydndc" path="res://data/dimension/biome/island_tundra.tres" id="5_1m5l2"]
 [ext_resource type="Resource" uid="uid://ci18fqf4mi0j6" path="res://data/dimension/biome/island_forest.tres" id="5_f3j10"]
+[ext_resource type="Resource" uid="uid://b8b7vnlyoun80" path="res://data/dimension/biome/island_taiga.tres" id="7_l71pl"]
 [ext_resource type="FastNoiseLite" uid="uid://cbce1rssdwg87" path="res://data/terrain/terrain_high_noise.tres" id="7_py2vq"]
 [ext_resource type="FastNoiseLite" uid="uid://dag5sk23p01ng" path="res://data/terrain/terrain_low_noise.tres" id="8_l71pl"]
 [ext_resource type="FastNoiseLite" uid="uid://ekaf80hvrfn1" path="res://data/terrain/terrain_moisture_noise.tres" id="9_oe46q"]
@@ -27,7 +28,8 @@ select_noise = ExtResource("4_1m5l2")
 temperature_noise = ExtResource("12_s0irl")
 moisture_noise = ExtResource("9_oe46q")
 peaks_offset = -1.685
-biomes = Array[ExtResource("1_pwugs")]([ExtResource("2_jhniw"), ExtResource("5_f3j10"), ExtResource("3_babxy"), ExtResource("5_1m5l2")])
+bumpiness = 0.03
+biomes = Array[ExtResource("1_pwugs")]([ExtResource("2_jhniw"), ExtResource("5_f3j10"), ExtResource("3_babxy"), ExtResource("5_1m5l2"), ExtResource("7_l71pl")])
 sky_gradient = SubResource("Gradient_p1ry8")
 minimal_light = 0.005
 metadata/_custom_type_script = "uid://d25nqlla4trm1"

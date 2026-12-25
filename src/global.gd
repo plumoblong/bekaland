@@ -40,6 +40,8 @@ const UI_BG_SELECTED_COLOR : Color = Color(1.0, 1.0, 0.0, 0.502)
 const UI_BG_TRANSITION_SPEED : float = 16.0
 const UI_BG_COLOR_SPLIT : float = 0.33
 
+const DEFAULT_FULLSCREEN_MODE : Window.Mode = Window.MODE_FULLSCREEN
+
 const DUMMY_SLOT : InventorySlot = preload("res://data/item/dummy_slot.tres")
 
 func set_init_flags() -> void:
@@ -56,6 +58,7 @@ func set_init_flags() -> void:
 	
 	_is_debug_build = OS.has_feature("debug")
 	override_max_fps(false)
+	#get_window().mode = DEFAULT_FULLSCREEN_MODE if bool(_F.get_config_entry("fullscreen")) else Window.MODE_WINDOWED
 	$Version.text = str(_G.VERSION) 
 
 func _process(delta: float) -> void:
@@ -67,6 +70,10 @@ func _process(delta: float) -> void:
 		#
 	#_alert.modulate.a = _alert_alpha
 	_update_debug()
+
+func set_aspect() -> void:
+	return
+	#get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if bool(_F.get_config_entry("stretch")) else Window.CONTENT_SCALE_ASPECT_EXPAND
 
 func _update_debug() -> void:
 	if not _is_debug_build: return
@@ -81,15 +88,13 @@ func _update_debug() -> void:
 	debug_label.visible = show_fps
 
 func handle_fullscreen() -> void:
-	if get_window().mode != Window.MODE_FULLSCREEN:
-		get_window().mode = Window.MODE_FULLSCREEN
+	if get_window().mode != DEFAULT_FULLSCREEN_MODE:
+		get_window().mode = DEFAULT_FULLSCREEN_MODE
 		_F.set_config_entry("fullscreen", true)
 	else:
 		get_window().mode = Window.MODE_WINDOWED
 		_F.set_config_entry("fullscreen", false)
 	
-	get_viewport().debug_draw = current_debug_draw
-
 func override_max_fps(override : bool = false, value : int = 0) -> void:
 	if override:
 		Engine.max_fps = value

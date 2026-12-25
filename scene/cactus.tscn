@@ -29,6 +29,8 @@ height = 4.0
 radius = 0.94189453
 
 [node name="Cactus" type="StaticBody3D" unique_id=1587830090 node_paths=PackedStringArray("health", "hitbox", "body")]
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("1_whoh6")
 health = NodePath("Health")
 hitbox = NodePath("CollisionShape3D")

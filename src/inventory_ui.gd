@@ -26,7 +26,10 @@ func set_hotbar_slot(is_hotbar : bool = false) -> void:
 func set_inventory(new_inventory: Inventory) -> void:
 	inventory = new_inventory
 	_build_slots()
-	inventory.inventory_change.connect(_refresh)
+	
+	#for some reason this crashes the game
+	if not inventory.inventory_change.is_connected(_refresh):
+		inventory.inventory_change.connect(_refresh)
 
 func _build_slots() -> void:
 	for child in grid.get_children():
