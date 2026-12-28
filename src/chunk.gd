@@ -295,11 +295,15 @@ func _queue_node(n : Node3D) -> void:
 		_flush_pending_foliage.call_deferred()
 
 func _flush_pending_foliage() -> void:
+	if _foliage_pending.is_empty():
+		return
 	for n : Node3D in _foliage_pending:
 		decoration_parent.add_child(n)  # _ready runs here, for new and recycled nodes alike
 		if n.has_meta("foliage_type") and n.has_method("set_color"):
 			n.set_color(_get_surface_color(n.position.y))
 	_foliage_pending.clear()
+	# compare later saves against what the chunk looks like after _ready()
+	_saved_signature = _collect_objects().signature()
 
 func _clear_foliages() -> void:
 	# Nodes that were spawned but never added to the tree yet

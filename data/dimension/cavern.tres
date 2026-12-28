@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d25nqlla4trm1" path="res://src/dimension.gd" id="1_1hehl"]
 [ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="1_bgejb"]
+[ext_resource type="Resource" uid="uid://c7lwww2m16k7w" path="res://data/dimension/biome/cavern_gold.tres" id="3_np3og"]
 [ext_resource type="Resource" uid="uid://cb1bj7fs46rkp" path="res://data/dimension/biome/cavern_common.tres" id="3_w1hok"]
 [ext_resource type="FastNoiseLite" uid="uid://ekaf80hvrfn1" path="res://data/terrain/terrain_moisture_noise.tres" id="5_ejjqb"]
 [ext_resource type="FastNoiseLite" uid="uid://d1akhkh4y078d" path="res://data/terrain/terrain_temperature_noise.tres" id="8_o62jc"]
@@ -42,11 +43,10 @@ low_noise = SubResource("FastNoiseLite_4baq4")
 select_noise = SubResource("FastNoiseLite_dcvkq")
 temperature_noise = ExtResource("8_o62jc")
 moisture_noise = ExtResource("5_ejjqb")
-peaks_offset = -1.0
-land_offset = 0.25
+land_offset = 0.2
 bumpiness = 0.5
-terrain_max_height = 60.0
-biomes = Array[ExtResource("1_bgejb")]([ExtResource("3_w1hok")])
+terrain_max_height = 30.0
+biomes = Array[ExtResource("1_bgejb")]([ExtResource("3_w1hok"), ExtResource("3_np3og")])
 generate_ceiling = true
 ceiling_level = 64.0
 fog_min = 0.75
@@ -55,4 +55,5 @@ sea_level = 2.0
 water_is_lava = true
 use_skybox = false
 sky_gradient = SubResource("Gradient_sng2h")
+minimal_light = 0.0
 metadata/_custom_type_script = "uid://d25nqlla4trm1"

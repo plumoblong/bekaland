@@ -5,22 +5,14 @@
 [ext_resource type="Resource" uid="uid://cwehonurb6wla" path="res://data/item/player_inventory.tres" id="4_ml7e8"]
 [ext_resource type="PackedScene" uid="uid://cqnkgktosc74" path="res://scene/ui.tscn" id="5_s4jxa"]
 [ext_resource type="Script" uid="uid://bpqjl0nav3old" path="res://src/crafting_manager.gd" id="5_v4iqv"]
-[ext_resource type="Script" uid="uid://djebqfw6l21lg" path="res://src/craft_recipe.gd" id="6_iuf2t"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="6_oh5ij"]
 [ext_resource type="PackedScene" uid="uid://c8qit8vp088b1" path="res://scene/inventory_ui.tscn" id="7_hp4bs"]
 [ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="7_ihjo1"]
-[ext_resource type="Resource" uid="uid://c41owkqk4ghyj" path="res://data/item/recipes/recipe_workbench.tres" id="7_jrjdb"]
 [ext_resource type="Script" uid="uid://f7tnadjjdegp" path="res://src/inventory_manager.gd" id="8_g2vtq"]
-[ext_resource type="Resource" uid="uid://bq33e5csr1k3p" path="res://data/item/recipes/recipe_wood_wall.tres" id="8_kk4ol"]
-[ext_resource type="Resource" uid="uid://c1404nu25drkn" path="res://data/item/recipes/recipe_cooked_meat.tres" id="9_4reak"]
-[ext_resource type="Resource" uid="uid://c6hitrqfcio31" path="res://data/item/recipes/recipe_torch.tres" id="10_xsw3c"]
 [ext_resource type="Texture2D" uid="uid://c6iwbwxnt76m" path="res://texture/water.png" id="11_4ja17"]
 [ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="11_ihjo1"]
-[ext_resource type="Resource" uid="uid://dm8lus01w6ky1" path="res://data/item/recipes/recipe_furnace.tres" id="11_l1uwf"]
-[ext_resource type="Resource" uid="uid://nfcv4d76f7gb" path="res://data/item/recipes/recipe_axe_rock.tres" id="12_8ie14"]
 [ext_resource type="PackedScene" uid="uid://bqirbt1vtu7e4" path="res://scene/entity_sfx.tscn" id="12_u7b46"]
 [ext_resource type="AudioStream" uid="uid://cb5l0wg10walq" path="res://sound/player_hurt_0.wav" id="13_j4wxg"]
-[ext_resource type="Resource" uid="uid://ce7yq7vpa2r1u" path="res://data/item/recipes/recipe_pickaxe_rock.tres" id="13_pk8el"]
 [ext_resource type="AudioStream" uid="uid://b6dbj07foy010" path="res://sound/player_die_0.wav" id="14_bup7g"]
 [ext_resource type="PackedScene" uid="uid://33fpc0av3goo" path="res://scene/footstep_sfx.tscn" id="15_j4wxg"]
 [ext_resource type="Script" uid="uid://yyldwfgrutq3" path="res://src/status_effects.gd" id="16_3vgh4"]
@@ -29,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cvxvo05kv24j1" path="res://scene/crafting_ui.tscn" id="17_4reak"]
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="17_l1uwf"]
 [ext_resource type="PackedScene" uid="uid://bhha50ya005ed" path="res://scene/hotbar_ui.tscn" id="22_pk8el"]
+[ext_resource type="PackedScene" uid="uid://bvojwsrxi5x5t" path="res://scene/pause.tscn" id="26_n3008"]
 [ext_resource type="Script" uid="uid://b1ivf61k7bc0" path="res://src/attacking.gd" id="28_l1uwf"]
 [ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="29_8ie14"]
 
@@ -89,7 +82,6 @@ metadata/_custom_type_script = "uid://f7tnadjjdegp"
 
 [node name="CraftingManager" type="Node" parent="." unique_id=159508170 node_paths=PackedStringArray("crafting_ui")]
 script = ExtResource("5_v4iqv")
-recipes = Array[ExtResource("6_iuf2t")]([ExtResource("7_jrjdb"), ExtResource("8_kk4ol"), ExtResource("9_4reak"), ExtResource("10_xsw3c"), ExtResource("11_l1uwf"), ExtResource("12_8ie14"), ExtResource("13_pk8el")])
 inventory = ExtResource("4_ml7e8")
 crafting_ui = NodePath("../CraftingUI")
 
@@ -104,10 +96,11 @@ script = ExtResource("16_3vgh4")
 health = NodePath("../Health")
 entity = NodePath("..")
 
-[node name="Health" type="Node" parent="." unique_id=370502166]
+[node name="Health" type="Node" parent="." unique_id=370502166 node_paths=PackedStringArray("movement")]
 script = ExtResource("6_oh5ij")
 max_health = 2.0
 natural_heal = true
+movement = NodePath("../Movement")
 alive = false
 
 [node name="RespawnTimer" type="Timer" parent="." unique_id=1073027787]
@@ -136,7 +129,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
 shape = SubResource("BoxShape3D_asjm7")
 
 [node name="Ray" type="RayCast3D" parent="Head/Camera3D" unique_id=1886539879]
-target_position = Vector3(0, 0, -6.5)
+target_position = Vector3(0, 0, -7)
 collision_mask = 8
 collide_with_areas = true
 
@@ -188,6 +181,9 @@ start_grid = 0
 end_grid = 6
 
 [node name="CraftingUI" parent="." unique_id=1422458481 instance=ExtResource("17_4reak")]
+
+[node name="Pause" parent="." unique_id=178186971 instance=ExtResource("26_n3008")]
+visible = false
 
 [node name="PickupQuery" type="Area3D" parent="." unique_id=1639568746]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

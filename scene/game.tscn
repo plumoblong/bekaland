@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://dcnr258lg7xl4" path="res://scene/player.tscn" id="5_p1ry8"]
 [ext_resource type="PackedScene" uid="uid://cbk6taqw6rq1j" path="res://scene/debug_placeable.tscn" id="6_i6gbm"]
 [ext_resource type="PackedScene" uid="uid://b3r4h71ndb7f2" path="res://scene/sun.tscn" id="7_qpk70"]
+[ext_resource type="PackedScene" uid="uid://dcvsy3yuoxfx3" path="res://scene/anvil.tscn" id="8_jrd6n"]
 [ext_resource type="PackedScene" uid="uid://dtvu6yaidsrqk" path="res://scene/furnace.tscn" id="8_ux4dc"]
 [ext_resource type="PackedScene" uid="uid://drx66fiugetl6" path="res://scene/ray.tscn" id="9_ym5sv"]
 [ext_resource type="Resource" uid="uid://dcor6vlcwxi6u" path="res://data/dimension/cavern.tres" id="10_0lu6w"]
@@ -22,7 +23,7 @@
 script = ExtResource("1_dbls1")
 ray = NodePath("RayCast3D")
 sky_gradient = ExtResource("2_ve786")
-placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("6_i6gbm"), ExtResource("8_ux4dc")])
+placeable_scenes = Array[PackedScene]([ExtResource("2_yq8tf"), ExtResource("3_5g16k"), ExtResource("4_ve786"), ExtResource("6_i6gbm"), ExtResource("8_ux4dc"), ExtResource("8_jrd6n")])
 
 [node name="Generation" type="Node" parent="." unique_id=1695619961 node_paths=PackedStringArray("chunk_parent", "game")]
 script = ExtResource("1_5kiuu")

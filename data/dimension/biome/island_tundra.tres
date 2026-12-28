@@ -41,4 +41,8 @@ surface_color_gradient = ExtResource("7_75ca7")
 frozen_water = true
 foliage_rules = Array[ExtResource("1_75ca7")]([ExtResource("3_4rvpu"), SubResource("Resource_luoqt"), SubResource("Resource_p52ej"), SubResource("Resource_jcw3u")])
 structure_rules = Array[ExtResource("4_sx2ym")]([ExtResource("5_sx2ym")])
+enemies = Dictionary[int, int]({
+0: 4,
+2: 1
+})
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

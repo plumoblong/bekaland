@@ -9,8 +9,10 @@ class_name LootSpawner
 const PICKUP_SCENE : PackedScene = preload("res://scene/item_pickup.tscn")
 
 func create(direction : Vector3 = Vector3.UP) -> void:
+	if loot == null:
+		return
 	var s : Array[InventorySlot] = loot.get_loot()
-	if s == null: 
+	if s == null or s.is_empty(): 
 		return
 	for i : InventorySlot in s:
 		var p : ItemPickup = PICKUP_SCENE.instantiate()

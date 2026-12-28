@@ -61,11 +61,6 @@ func _process(delta : float) -> void:
 
 	_update_debug()
 	
-	if Input.is_action_just_pressed("escape"):
-		_C.set_captured(false)
-		_G.game.save_world()
-		get_tree().change_scene_to_file("res://scene/menu.tscn")
-		_G.clear_alerts()
 	
 func _update_alive(delta : float) -> void:
 	_update_clock()

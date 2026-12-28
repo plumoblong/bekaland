@@ -5,13 +5,13 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_opcjl"]
 atlas = ExtResource("1_opcjl")
-region = Rect2(0, 96, 24, 24)
+region = Rect2(0, 144, 24, 24)
 
 [resource]
 script = ExtResource("2_7vupr")
 name = "Rock Axe"
 icon = SubResource("AtlasTexture_opcjl")
 max_stack = 1
-attack_damage = 0.35
+attack_damage = 0.25
 wood_damage = 0.3
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

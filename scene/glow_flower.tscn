@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bpmwpl04hsir4"]
+
+[ext_resource type="Script" uid="uid://dscuqpp2yj221" path="res://src/flower.gd" id="1_y6k6i"]
+[ext_resource type="Shader" uid="uid://bordgtjr4vvbh" path="res://src/foliage.gdshader" id="2_c4td5"]
+[ext_resource type="Texture2D" uid="uid://dqupwhl11w5w0" path="res://texture/flower_stem.png" id="3_cdahk"]
+[ext_resource type="ArrayMesh" uid="uid://dx7p7dlv52sy6" path="res://model/cross_plane.obj" id="4_mmt1r"]
+[ext_resource type="Shader" uid="uid://cavwbk56mgu10" path="res://src/glowing_foliage.gdshader" id="5_c4td5"]
+[ext_resource type="Texture2D" uid="uid://dkeaeiqgpb5xe" path="res://texture/glow_flower_head.png" id="6_cdahk"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="6_i0u88"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gmh62"]
+render_priority = 0
+shader = ExtResource("2_c4td5")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_cdahk")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g0gi1"]
+render_priority = 0
+shader = ExtResource("5_c4td5")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("6_cdahk")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+
+[node name="GlowingFlower" type="StaticBody3D" unique_id=277390319 node_paths=PackedStringArray("health", "hitbox", "body", "colorful_mesh") groups=["Destroyable"]]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_y6k6i")
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+colorful_mesh = [NodePath("Body/Mesh")]
+metadata/_custom_type_script = "uid://13a34exta3wo"
+
+[node name="Body" type="Node3D" parent="." unique_id=1019606221]
+
+[node name="Mesh" type="MeshInstance3D" parent="Body" unique_id=472005913]
+material_override = SubResource("ShaderMaterial_gmh62")
+mesh = ExtResource("4_mmt1r")
+
+[node name="Mesh2" type="MeshInstance3D" parent="Body" unique_id=1081258390]
+material_override = SubResource("ShaderMaterial_g0gi1")
+mesh = ExtResource("4_mmt1r")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Body" unique_id=1025555441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8600495, 0)
+light_color = Color(0.55, 0.8649999, 1, 1)
+light_energy = 0.7
+light_specular = 0.0
+distance_fade_begin = 500.0
+omni_range = 40.0
+omni_attenuation = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=392436154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="Health" type="Node" parent="." unique_id=330765050]
+script = ExtResource("6_i0u88")
+max_health = 0.1
+metadata/_custom_type_script = "uid://c3m674ammcf1a"

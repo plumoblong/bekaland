@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://nf0tqvkvucdy"]
+
+[ext_resource type="Script" uid="uid://bdkc6byuhlh1s" path="res://src/ghoul.gd" id="1_pw261"]
+[ext_resource type="Script" uid="uid://yyldwfgrutq3" path="res://src/status_effects.gd" id="2_pw261"]
+[ext_resource type="Script" uid="uid://b1ivf61k7bc0" path="res://src/attacking.gd" id="2_rs6j2"]
+[ext_resource type="Texture2D" uid="uid://qvhnomrcdqra" path="res://images/ghoul.png" id="3_rs6j2"]
+[ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="4_0n578"]
+[ext_resource type="Texture2D" uid="uid://clxbj4iok6pln" path="res://images/glowing_eyes.png" id="5_sj55t"]
+[ext_resource type="Script" uid="uid://djvti03xkst6p" path="res://src/movement.gd" id="6_un1pk"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="7_jntje"]
+[ext_resource type="Script" uid="uid://c5m7qrah0eb4r" path="res://src/item_pickup_spawner.gd" id="8_ysr33"]
+[ext_resource type="PackedScene" uid="uid://33fpc0av3goo" path="res://scene/footstep_sfx.tscn" id="9_jl0n1"]
+[ext_resource type="Texture2D" uid="uid://dlwuiqm1p4jah" path="res://images/off.png" id="10_qhqle"]
+[ext_resource type="PackedScene" uid="uid://bqirbt1vtu7e4" path="res://scene/entity_sfx.tscn" id="12_0n578"]
+[ext_resource type="AudioStream" uid="uid://dqfw5oio4qpp8" path="res://sound/ghoul_idle_0.wav" id="13_ysr33"]
+[ext_resource type="AudioStream" uid="uid://cd5wrjlnfd82v" path="res://sound/ghoul_idle_1.wav" id="14_jl0n1"]
+[ext_resource type="AudioStream" uid="uid://drk3qjoeyk3dh" path="res://sound/ghoul_hurt_0.wav" id="15_65i8h"]
+[ext_resource type="AudioStream" uid="uid://brekh3h4xi7ue" path="res://sound/ghoul_hurt_1.wav" id="16_6bka5"]
+[ext_resource type="AudioStream" uid="uid://by2ig8kmhfjxt" path="res://sound/ghoul_die_0.wav" id="17_gg45h"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kh3jc"]
+height = 3.0
+
+[node name="Ghoul" type="CharacterBody3D" unique_id=976747291 node_paths=PackedStringArray("wander_timer", "health", "status_effects", "attacking", "sprite", "movement", "loot_spawner", "hitbox")]
+physics_interpolation_mode = 1
+collision_layer = 138
+collision_mask = 138
+script = ExtResource("1_pw261")
+wander_timer = NodePath("Timer")
+health = NodePath("Health")
+status_effects = NodePath("StatusEffects")
+attacking = NodePath("Attacking")
+sprite = NodePath("Sprite")
+movement = NodePath("Movement")
+loot_spawner = NodePath("LootSpawner")
+hitbox = NodePath("Hitbox")
+metadata/_custom_type_script = "uid://blqoy4tmqb2go"
+
+[node name="Attacking" type="Node" parent="." unique_id=1366492782 node_paths=PackedStringArray("cooldown_timer")]
+script = ExtResource("2_rs6j2")
+default_attack_damage = 0.4
+default_damage_type = 2
+cooldown_timer = NodePath("../AttackCooldown")
+attack_range = 4.0
+metadata/_custom_type_script = "uid://b1ivf61k7bc0"
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=716346039]
+
+[node name="StatusEffects" type="Node" parent="." unique_id=2086830532 node_paths=PackedStringArray("health", "entity")]
+script = ExtResource("2_pw261")
+health = NodePath("../Health")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://yyldwfgrutq3"
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1946971641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4803239, 0)
+offset = Vector2(0, 2)
+pixel_size = 0.05
+billboard = 1
+shaded = true
+double_sided = false
+texture_filter = 0
+render_priority = -1
+texture = ExtResource("3_rs6j2")
+hframes = 3
+script = ExtResource("4_0n578")
+color = Color(0.35796, 0.38, 0.1596, 1)
+death_anim_final_color = Color(0.34509805, 0, 0, 0)
+
+[node name="Eyes" type="Sprite3D" parent="." unique_id=383542653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4803239, 0)
+offset = Vector2(0, 2)
+pixel_size = 0.05
+billboard = 1
+double_sided = false
+alpha_cut = 2
+texture_filter = 0
+texture = ExtResource("5_sj55t")
+hframes = 3
+script = ExtResource("4_0n578")
+death_anim_final_color = Color(0.34509805, 0, 0, 0)
+
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=93686593]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("CapsuleShape3D_kh3jc")
+
+[node name="Movement" type="Node" parent="." unique_id=1888003104]
+script = ExtResource("6_un1pk")
+move_speed = 7.0
+metadata/_custom_type_script = "uid://djvti03xkst6p"
+
+[node name="Timer" type="Timer" parent="." unique_id=1719856301]
+one_shot = true
+
+[node name="Health" type="Node" parent="." unique_id=810280191 node_paths=PackedStringArray("movement")]
+script = ExtResource("7_jntje")
+max_health = 3.0
+movement = NodePath("../Movement")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="LootSpawner" type="Node3D" parent="." unique_id=855148431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5718632, 0)
+script = ExtResource("8_ysr33")
+random_position_radius = 0.25
+metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
+
+[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("9_jl0n1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09706539, 0)
+max_db = -15.0
+movement = NodePath("../Movement")
+step_speed = 1.5
+
+[node name="IdleSFXTimer" type="Timer" parent="." unique_id=1063787696]
+one_shot = true
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1298044007]
+transform = Transform3D(-1.6577981e-06, 0, 1, 0, 0.458, 0, -37.926, 0, -4.371139e-08, 0, 0.8, -3.2213151)
+visible = false
+transparent = false
+texture_filter = 0
+texture = ExtResource("10_qhqle")
+
+[node name="EntitySFX" parent="." unique_id=6241287 node_paths=PackedStringArray("health", "idle_sound_timer") instance=ExtResource("12_0n578")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9860021, 0)
+health = NodePath("../Health")
+idle_sound_timer = NodePath("../IdleSFXTimer")
+idle_sounds = Array[AudioStream]([ExtResource("13_ysr33"), ExtResource("14_jl0n1")])
+hurt_sounds = Array[AudioStream]([ExtResource("15_65i8h"), ExtResource("16_6bka5")])
+die_sounds = Array[AudioStream]([ExtResource("17_gg45h")])
+idle_pitch_range = Vector2(0.9, 1)
+idle_time_range = Vector2(8, 15)
+hurt_pitch_range = Vector2(0.9, 1.1)
+die_pitch_range = Vector2(1, 1.2)

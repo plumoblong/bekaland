@@ -23,6 +23,7 @@ var _debug_values : Dictionary[String, Variant] = {
 }
 
 var _can_use : bool = true
+var _last_captured : bool = false
 
 var _give_item_inventory : Inventory
 
@@ -94,21 +95,22 @@ func _input(event: InputEvent) -> void:
 	
 func _toggle_console() -> void:
 	
-	var lc : bool = _C.is_captured
+	
 	
 	_active = not _active
 	console.visible = _active
 	
 	if _active: 
+		_last_captured = _C.is_captured
 		_C.set_captured(false)
 		input.edit(false)
 	else:
-		_C.set_captured(lc)
+		_C.set_captured(_last_captured)
 	
 func echo(text : String = "", error : bool = false) -> void:	
 	var c : String = "\n[color=f00]" if error else "\n[color=fff]"
 	output.text += c + text
-	var p : String = "[TUX ERROR] " if error else "[TUX] "
+	var p : String = "[ERR] " if error else "[TUX] "
 	print(p, text)
 
 func execute_command(cmd: String, args: Array) -> void:

@@ -4,6 +4,9 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
 bg_color = Color(0, 0, 0, 0.49803922)
+border_width_left = 8
+border_width_right = 8
+border_color = Color(0, 0, 0, 0.49803922)
 
 [node name="DebugConsole" type="CanvasLayer" unique_id=494819675 node_paths=PackedStringArray("output", "input", "console")]
 layer = 4
@@ -75,6 +78,7 @@ offset_left = 3.0
 offset_top = 3.0
 offset_right = -3.0
 offset_bottom = -0.056030273
+focus_mode = 2
 theme_override_font_sizes/normal_font_size = 12
 theme_override_font_sizes/bold_font_size = 12
 theme_override_font_sizes/bold_italics_font_size = 12
@@ -85,4 +89,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_g4v7s")
 bbcode_enabled = true
 text = "[color=f0f]hello[/color]
 hello"
+scroll_following = true
+threaded = true
+selection_enabled = true
 metadata/_edit_use_anchors_ = true

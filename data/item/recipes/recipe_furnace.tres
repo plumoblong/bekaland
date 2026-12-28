@@ -34,5 +34,6 @@ metadata/_custom_type_script = "uid://owxpkers3g4w"
 [resource]
 script = ExtResource("4_5kidb")
 inputs = Array[ExtResource("1_t1f1o")]([SubResource("Resource_fmgc7"), SubResource("Resource_triy6"), SubResource("Resource_vbcu4")])
+required_station = 1
 output = SubResource("Resource_r2orh")
 metadata/_custom_type_script = "uid://djebqfw6l21lg"

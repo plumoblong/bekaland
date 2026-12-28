@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="Biome" format=3 uid="uid://c7lwww2m16k7w"]
+
+[ext_resource type="Script" uid="uid://rbgmi8m3r7g3" path="res://src/foliage_rule.gd" id="1_tbmtv"]
+[ext_resource type="Script" uid="uid://b7lpygstw1rph" path="res://src/biome.gd" id="2_ojx00"]
+[ext_resource type="Script" uid="uid://daghgoswxh03q" path="res://src/structure_rule.gd" id="3_31jo1"]
+[ext_resource type="Resource" uid="uid://dt8er2gdiecmp" path="res://data/dimension/structure/rule_cave_exit.tres" id="4_5mief"]
+
+[sub_resource type="Resource" id="Resource_olnoy"]
+script = ExtResource("1_tbmtv")
+spawn_id = "small_rock"
+min_height = 0.03
+jitter_min = 32.0
+chance = 0.02
+
+[sub_resource type="Resource" id="Resource_4baq4"]
+script = ExtResource("1_tbmtv")
+spawn_id = "iron_ore"
+min_height = 0.17
+jitter_max = 96.0
+chance = 0.1
+
+[sub_resource type="Resource" id="Resource_tbmtv"]
+script = ExtResource("1_tbmtv")
+spawn_id = "gold_ore"
+min_height = 0.225
+chance = 0.03
+
+[sub_resource type="Resource" id="Resource_2gofp"]
+script = ExtResource("1_tbmtv")
+spawn_id = "glow_flower"
+min_height = 0.2
+jitter_max = 16.0
+chance = 0.15
+metadata/_custom_type_script = "uid://rbgmi8m3r7g3"
+
+[sub_resource type="Gradient" id="Gradient_ihoj5"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.67, 0.66196, 0.5896, 1)
+
+[resource]
+script = ExtResource("2_ojx00")
+biome_name = "Gold"
+temperature = 0.2
+moisture = 0.7
+surface_color_gradient = SubResource("Gradient_ihoj5")
+foliage_rules = Array[ExtResource("1_tbmtv")]([SubResource("Resource_olnoy"), SubResource("Resource_4baq4"), SubResource("Resource_tbmtv"), SubResource("Resource_2gofp")])
+structure_rules = Array[ExtResource("3_31jo1")]([ExtResource("4_5mief")])
+animals = Dictionary[int, int]({})
+enemies = Dictionary[int, int]({
+0: 9,
+2: 1
+})
+metadata/_custom_type_script = "uid://b7lpygstw1rph"

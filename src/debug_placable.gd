@@ -1,7 +1,7 @@
 extends Placeable
 class_name DebugPlaceable
 
-const SCENE : PackedScene = preload("res://scene/pig.tscn")
+const SCENE : PackedScene = preload("res://scene/enemy.tscn")
 
 func place() -> void:
 	var s : Node3D = SCENE.instantiate()

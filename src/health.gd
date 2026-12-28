@@ -9,6 +9,8 @@ var value : float = 1.0
 @export var natural_heal_value : float = 1.0
 @export var invincibility_time : float = 0.5
 
+@export var movement : Movement
+
 const NATURAL_HEAL_COOLDOWN : float = 20.0
 
 var can_natural_heal : bool = false
@@ -26,24 +28,27 @@ enum DamageType {
 	BURNING,
 }
 
+var _parent : Node3D
+
 func _ready() -> void:
-	if not natural_heal:
-		process_mode = Node.PROCESS_MODE_DISABLED
+	
 	value = max_health
 
-func hurt(damage : float = 0.0, type : DamageType = DamageType.GENERIC) -> void:
-	if invincible: return
+func hurt(damage : float = 0.0, type : DamageType = DamageType.GENERIC, pos : Vector3 = Vector3.ZERO, knock_power : float = 1.0) -> void:
+	if invincible or not alive: return
 	value -= damage
 	damaged.emit(damage, type)
 	print(damage, " ", type, " ", get_parent())
+	_knockback(pos, knock_power)
 	if value < 0.01:
 		die()
 		return
+	_manage_type(type)
 	start_invincibility()
 	reset_natural_heal()
 	
-func hurt_with_item(item : Item, type : DamageType = DamageType.GENERIC, fallback : float = 0.1) -> void:
-	hurt(item.attack_damage if item else fallback, type)
+func hurt_with_item(item : Item, type : DamageType = DamageType.GENERIC, fallback : float = 0.1, pos : Vector3 = Vector3.ZERO) -> void:
+	hurt(item.attack_damage if item else fallback, type, pos, item.attack_knockback if item else 1.0)
 	
 func reset_natural_heal(time : float = -1.0) -> void:
 	can_natural_heal = false
@@ -88,8 +93,16 @@ func respawn() -> void:
 func get_ratio() -> float:
 	return value / max_health
 
-func _process(_delta: float) -> void:
-	value = clampf(value, 0.0, max_health)
-
 func _physics_process(_delta: float) -> void:
 	if natural_heal: _update_natural_heal()
+
+func _knockback(pos : Vector3 = Vector3.ZERO, power : float = 1.0) -> void:
+	if not movement:
+		return
+	movement.knockback(pos, power)
+
+func _manage_type(type : Health.DamageType) -> void:
+	match type:
+		Health.DamageType.BURNING:
+			if _parent is CharacterEntity:
+				_parent.set_on_fire(1.0)

@@ -35,7 +35,7 @@ func attack(object : Node3D, item : Item = null) -> void:
 			
 		elif object.is_in_group(_G.GROUP_ENTITY):
 			#var o : CharacterEntity = object as CharacterEntity
-			object.health.hurt_with_item(item, default_damage_type, get_damage(item))
+			object.health.hurt_with_item(item, _get_damage_type(item), get_damage(item), get_parent().global_position)
 			attack_successful.emit(object)
 		
 	cooldown_timer.start(attacking_cooldown)
@@ -45,7 +45,12 @@ func get_damage(item : Item = null) -> float:
 	if item:
 		return item.attack_damage * damage_multiplier
 	return default_attack_damage * damage_multiplier
-	
+
+func _get_damage_type(item : Item = null) -> Health.DamageType:
+	if item:
+		return item.attack_type
+	return default_damage_type
+
 func _cooldown_timer_timeout() -> void:
 	_can_attack = true
 	cooldown_reset.emit()

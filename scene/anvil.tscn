@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://dcvsy3yuoxfx3"]
+
+[ext_resource type="Script" uid="uid://dm86aj05ayl1b" path="res://src/crafting_station.gd" id="1_g4n77"]
+[ext_resource type="Resource" uid="uid://cxd050nulx6d4" path="res://data/item/anvil.tres" id="2_g4n77"]
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="3_ndfmv"]
+[ext_resource type="Texture2D" uid="uid://74x7f4hhthqc" path="res://texture/smooth.png" id="4_g4n77"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_npka6"]
+[ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_wssky"]
+
+[sub_resource type="Resource" id="Resource_g4v7s"]
+script = ExtResource("3_ndfmv")
+item = ExtResource("2_g4n77")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y0saj"]
+albedo_color = Color(0.3070889, 0.3070889, 0.3070889, 1)
+albedo_texture = ExtResource("4_g4n77")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.555, 0.449, 0.743)
+uv1_offset = Vector3(0, -0.175, -0.49)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(2, 0.8, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ndfmv"]
+albedo_color = Color(0.3070889, 0.3070889, 0.3070889, 1)
+albedo_texture = ExtResource("4_g4n77")
+metallic_specular = 0.0
+uv1_scale = Vector3(0.555, 0.449, 0.743)
+uv1_offset = Vector3(0, -0.175, -0.49)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rbdyh"]
+top_radius = 0.595
+bottom_radius = 0.61
+height = 0.574
+radial_segments = 4
+rings = 0
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f2jwf"]
+top_radius = 0.86
+bottom_radius = 1.045
+height = 0.219
+radial_segments = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(2.2, 1.369, 1.615)
+
+[node name="Anvil" type="StaticBody3D" unique_id=907028211 node_paths=PackedStringArray("health", "hitbox", "body", "item_spawner") groups=["Destroyable", "Station"]]
+collision_layer = 265
+collision_mask = 265
+script = ExtResource("1_g4n77")
+station_type = 3
+use_rotation_snap = false
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+item_spawner = NodePath("ItemPickupSpawner")
+item_spawner_slot = SubResource("Resource_g4v7s")
+material = 1
+metadata/_custom_type_script = "uid://qwupevcwmad0"
+
+[node name="Body" type="Node3D" parent="." unique_id=1342257868]
+
+[node name="Node3D" type="Node3D" parent="Body" unique_id=958718365]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, -0.18805982, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body/Node3D" unique_id=195148247]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 1.081, 0)
+material_override = SubResource("StandardMaterial3D_y0saj")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Body/Node3D" unique_id=1025446246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.466, 0)
+material_override = SubResource("StandardMaterial3D_ndfmv")
+mesh = SubResource("CylinderMesh_rbdyh")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Body/Node3D" unique_id=1466849180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.214, 0)
+material_override = SubResource("StandardMaterial3D_ndfmv")
+visibility_range_end = 500.0
+visibility_range_end_margin = 10.0
+visibility_range_fade_mode = 1
+mesh = SubResource("CylinderMesh_f2jwf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=20710016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.662, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Health" type="Node" parent="." unique_id=1796636181]
+script = ExtResource("5_npka6")
+max_health = 0.4
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="ItemPickupSpawner" type="Node3D" parent="." unique_id=75579799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("6_wssky")
+metadata/_custom_type_script = "uid://cc1y3i7f28y0"

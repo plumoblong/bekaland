@@ -2,6 +2,7 @@ extends CharacterEntity
 class_name Player
 
 @onready var ui : UI = get_node("UI")
+@onready var pause : PauseMenu = get_node("Pause")
 
 @onready var head : Node3D = get_node("Head")
 @onready var camera : Camera3D = get_node("Head/Camera3D")
@@ -58,8 +59,10 @@ var _current_interact_id : String = ""
 
 var _camera_distance : float = 0.0
 
+var _traveling : bool = false
+
 func _ready() -> void:
-	_C.set_captured(true)
+	pause.close()
 	set_multiplayer_authority(0)
 	ui.pulse(Color(0.0, 0.0, 0.0, 1.0), 1.0)
 	inv_manager.select_slot(selected_hotbar)
@@ -94,31 +97,32 @@ func _physics_process(delta: float) -> void:
 	movement.move_speed = 12.0 + health.get_ratio() * 12.0
 	movement.update(delta)
 	
-	if can_control and health.alive and not _T.is_open():
-		movement.wish_dir = Input.get_vector("left", "right", "forward", "back")
-		if Input.is_action_just_pressed("jump"):
-			movement.jump()
-		
-		_handle_drop()
-		status_effects.update_effects(delta)
-		
-		if ray.is_colliding():
+	if not _T.is_open():
+		if can_control and health.alive:
+			if not _traveling: movement.wish_dir = Input.get_vector("left", "right", "forward", "back")
+			if Input.is_action_just_pressed("jump"):
+				movement.jump()
 			
-			_ray_point = ray.get_collision_point()
-			_ray_norm = ray.get_collision_normal()
+			_handle_drop()
+			status_effects.update_effects(delta)
 			
-			_update_ghost()
-			
-			if Input.is_action_just_pressed("place"):
-				_handle_placing()
-			elif Input.is_action_pressed("attack"):
-				_handle_attack()
+			if ray.is_colliding():
 				
+				_ray_point = ray.get_collision_point()
+				_ray_norm = ray.get_collision_normal()
+				
+				_update_ghost()
+				
+				if Input.is_action_just_pressed("place"):
+					_handle_placing()
+				elif Input.is_action_pressed("attack"):
+					_handle_attack()
+					
+			else:
+				placeable_ghost.hide()
 		else:
+			movement.wish_dir = Vector2.ZERO
 			placeable_ghost.hide()
-	else:
-		movement.wish_dir = Vector2.ZERO
-		placeable_ghost.hide()
 	
 	update_entity(delta)
 	_update_boundaries()
@@ -127,17 +131,21 @@ func _process(delta: float) -> void:
 	
 	can_control = _C.is_captured
 	
-	if health.alive and not _T.is_open():
-		_update_camera(delta)
-		_handle_inventory()
-		
-		
-		
-		if Input.is_action_just_pressed("interact"):
-			_handle_interacting()
+	if not _T.is_open():
+		if Input.is_action_just_pressed("escape"):
+			if pause.is_open():
+				pause.close()
+			else:
+				pause.open()
+		if health.alive:
+			_update_camera(delta)
+			_handle_inventory()
 			
-		if Input.is_action_just_pressed("screenshot"):
-			_F.screenshot()
+			if Input.is_action_just_pressed("interact"):
+				_handle_interacting()
+				
+			if Input.is_action_just_pressed("screenshot"):
+				_F.screenshot()
 	
 	inv_manager.active = health.alive
 	movement.noclip_mode = _T.get_debug_value("noclip")
@@ -232,6 +240,7 @@ func _handle_drop() -> void:
 		_reset_held_item_things()
 
 func _handle_inventory() -> void:
+
 	if Input.is_action_just_pressed("inventory"):
 		if inv_manager.inventory_opened:
 			inv_manager.close_inventory_ui()
@@ -243,7 +252,7 @@ func _handle_inventory() -> void:
 		else:
 			inv_manager.open_crafting_ui()
 
-	if not inv_manager.is_ui_open():
+	if can_control:
 		if Input.is_action_just_pressed("scroll_down"):
 			if selected_hotbar > 4:
 				selected_hotbar = 0
@@ -326,8 +335,9 @@ func _on_health_respawned() -> void:
 	#	body_sprite.show()`
 	global_position = queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
-	entity_ready()
 	_C.set_captured(true)
+	print(global_position, " player pos")
+	check_entity_water()
 
 func _on_respawn_timer_timeout() -> void:
 	health.respawn()
@@ -393,16 +403,25 @@ func _handle_interacting() -> void:
 	if not can_interact or not can_control:
 		return
 	
+	var _interacting_with_portal : bool = false
+	
 	match _current_interact_id:
 		"enter_cave":
+			_traveling = true
 			_G.loading_screen.activate("Entering the Mines...")
 			_G.generation.set_dimension(Generation.WorldType.CAVE)
+			_interacting_with_portal = true
 		_:
+			_traveling = true
 			_G.loading_screen.activate("Entering the Island")
 			_G.generation.set_dimension(Generation.WorldType.ISLAND)
+			_interacting_with_portal = true
 			
-			
-	await get_tree().create_timer(1.0).timeout
 	
-	global_position.y = _G.generation.get_height_xz(global_position.x, global_position.z) + 1.0
-	_G.loading_screen.dectivate()
+	if _interacting_with_portal:
+		await get_tree().create_timer(1.0).timeout
+		
+		global_position.y = _G.generation.get_height_xz(global_position.x, global_position.z) + 1.0
+		_G.loading_screen.dectivate()
+		check_entity_water()
+		_traveling = false

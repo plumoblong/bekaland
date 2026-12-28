@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://bvojwsrxi5x5t"]
+
+[ext_resource type="Script" uid="uid://cq5wb6himijxh" path="res://src/pause.gd" id="1_cirod"]
+[ext_resource type="AudioStream" uid="uid://cjujfkejpxdg2" path="res://sound/ui_0.wav" id="1_e83wn"]
+[ext_resource type="AudioStream" uid="uid://44rw2pxpddye" path="res://sound/ui_1.wav" id="2_cirod"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2yf20"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_km4a5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bygcr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bxtby"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lnmk7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mw11w"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xoh0t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8eaik"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4b3ba"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jx8xp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yec5b"]
+
+[node name="Pause" type="Control" unique_id=178186971]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cirod")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2087711917]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1154281068]
+layout_mode = 1
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -36.5
+offset_right = 36.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Continue" type="Button" parent="VBoxContainer" unique_id=176485471]
+custom_maximum_size = Vector2(-1, 16)
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_e83wn")
+theme_override_sounds/pressed_sound = ExtResource("2_cirod")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2yf20")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_km4a5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bygcr")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_bxtby")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_lnmk7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_mw11w")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_xoh0t")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_8eaik")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4b3ba")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_jx8xp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yec5b")
+text = "Continue"
+
+[node name="Quit" type="Button" parent="VBoxContainer" unique_id=1550257921]
+layout_mode = 2
+theme_override_sounds/hover_sound = ExtResource("1_e83wn")
+theme_override_sounds/pressed_sound = ExtResource("2_cirod")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0.5019608)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0.5019608)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2yf20")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_km4a5")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bygcr")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_bxtby")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_lnmk7")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_mw11w")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_xoh0t")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_8eaik")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4b3ba")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_jx8xp")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yec5b")
+text = "Save and quit"
+
+[connection signal="pressed" from="VBoxContainer/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

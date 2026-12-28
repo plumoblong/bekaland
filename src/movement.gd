@@ -11,6 +11,8 @@ var _parent : CharacterEntity
 @export var air_control_mult : float = 50.0 # optional: less control in air
 @export var slope_snap : float = 0.25      # minimum distance the ground can drop away and still pull you back down
 @export var noclip_mode : bool = false
+@export var knockback_falloff : float = 5.0   # higher = knockback dies out sooner
+@export var knockback_lift : float = 0.35     # upward pop, as a fraction of the power
 
 const GRAVITY : float = 25.0
 const FALLING_MULT : float = 1.7
@@ -19,8 +21,11 @@ var movement_mult : float = 1.0
 var _speed_bonus : float = 1.0
 
 var wish_dir : Vector2
+var _knockback : Vector3 = Vector3.ZERO   # horizontal, added on top of walking
 
 var _snap_suppress : float = 0.0   # while > 0, snapping is off (jumps, knockback)
+
+const POWER_MULT : float = 35.0
 
 func _ready() -> void:
 	assert(get_parent() is CharacterEntity)
@@ -37,7 +42,7 @@ func _handle_standard_jump(strength : float = -1.0) -> void:
 	if not _parent.is_on_floor(): return
 	var water_mult : float = 1.3 if _parent.is_in_liquid() else 1.0
 	var spd: float = jump_speed if strength == -1.0 else strength
-	_parent.velocity += get_surface_normal() * spd * water_mult
+	_parent.velocity += _parent.get_floor_normal() * spd * water_mult
 	_speed_bonus *= 1.3
 	suppress_snap()
 
@@ -49,10 +54,18 @@ func _handle_noclip_jump(strength : float = -1.0) -> void:
 func suppress_snap(time : float = 0.2) -> void:
 	_snap_suppress = maxf(_snap_suppress, time)
 
-func get_surface_normal() -> Vector3:
-	#if _G.game.generation.terrain:
-	#	return _G.game.generation.terrain.data.get_normal(_parent.global_position)
-	return Vector3.UP
+## Pushes the entity away from from_position
+func knockback(from_position : Vector3, power : float) -> void:
+	if noclip_mode:
+		return
+	
+	var dir : Vector3 = _parent.global_position - from_position
+	dir.y = 0.0
+	dir = dir.normalized() if dir.length_squared() > 0.0001 else _parent.global_basis.z.normalized()
+	
+	_knockback = dir * (power * POWER_MULT)
+	_parent.velocity.y = maxf(_parent.velocity.y, power * knockback_lift)
+	suppress_snap()
 
 func update(delta : float) -> void:
 	if not _G.game: return
@@ -68,13 +81,32 @@ func update(delta : float) -> void:
 
 	_update_standard_movement(delta)
 	_parent.floor_snap_length = _get_snap_length(delta)
-	_parent.move_and_slide()
+	_move_with_knockback(delta)
 
 	# Lost the ground without jumping (slope crest, steep downhill): pull back onto it
 	if was_on_floor and not _parent.is_on_floor() and _snap_suppress <= 0.0:
 		_parent.apply_floor_snap()
 		if _parent.is_on_floor():
 			_parent.velocity.y = minf(_parent.velocity.y, 0.0)  # drop leftover uphill velocity
+
+func _move_with_knockback(delta : float) -> void:
+	_parent.velocity += _knockback
+	_parent.move_and_slide()
+	
+	# dont keep pushing into a wall
+	if _parent.is_on_wall():
+		var normal : Vector3 = _parent.get_wall_normal()
+		normal.y = 0.0
+		normal = normal.normalized()
+		if _knockback.dot(normal) < 0.0:
+			_knockback = _knockback.slide(normal)
+	
+	# take it back out so walking and friction dont see it
+	_parent.velocity -= _knockback
+	
+	_knockback *= exp(-knockback_falloff * delta)
+	if _knockback.length_squared() < 0.01:
+		_knockback = Vector3.ZERO
 
 func _get_snap_length(delta : float) -> float:
 	if _snap_suppress > 0.0:

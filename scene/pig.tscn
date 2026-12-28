@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3fxwjug7eeo3"]
 
-[ext_resource type="Script" uid="uid://d2t5xww6110df" path="res://src/pig.gd" id="1_e13wj"]
+[ext_resource type="Script" uid="uid://d2t5xww6110df" path="res://src/animal.gd" id="1_e13wj"]
 [ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="2_sviro"]
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="3_ha0f7"]
 [ext_resource type="Script" uid="uid://djvti03xkst6p" path="res://src/movement.gd" id="3_qcf1v"]
@@ -26,7 +26,7 @@ radius = 0.75
 [sub_resource type="Resource" id="Resource_1fjgv"]
 script = ExtResource("8_sewpc")
 item = ExtResource("9_hvqpc")
-count_max = 3
+count_max = 2
 count_min = 1
 metadata/_custom_type_script = "uid://dh0eisfiobd56"
 
@@ -67,17 +67,24 @@ death_anim_final_color = Color(0.34509805, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("SphereShape3D_g4v7s")
 
+[node name="StatusEffects" type="Node" parent="." unique_id=780470799 node_paths=PackedStringArray("health", "entity")]
+script = ExtResource("19_pmjga")
+health = NodePath("../Health")
+entity = NodePath("..")
+metadata/_custom_type_script = "uid://yyldwfgrutq3"
+
 [node name="Movement" type="Node" parent="." unique_id=1528634254]
 script = ExtResource("3_qcf1v")
 move_speed = 8.0
 metadata/_custom_type_script = "uid://djvti03xkst6p"
 
+[node name="Health" type="Node" parent="." unique_id=784815904 node_paths=PackedStringArray("movement")]
+script = ExtResource("5_qcf1v")
+movement = NodePath("../Movement")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
 [node name="Timer" type="Timer" parent="." unique_id=19924063]
 one_shot = true
-
-[node name="Health" type="Node" parent="." unique_id=784815904]
-script = ExtResource("5_qcf1v")
-metadata/_custom_type_script = "uid://c3m674ammcf1a"
 
 [node name="LootSpawner" type="Node3D" parent="." unique_id=1909726745]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5718632, 0)
@@ -110,9 +117,3 @@ one_shot = true
 transform = Transform3D(-7.0730033e-07, 0, 1.0000004, 0, 0.45794874, 0, -16.181145, 0, -4.3711402e-08, 0, 0.8, -2.5800889)
 visible = false
 texture = ExtResource("11_u5p5p")
-
-[node name="StatusEffects" type="Node" parent="." unique_id=780470799 node_paths=PackedStringArray("health", "entity")]
-script = ExtResource("19_pmjga")
-health = NodePath("../Health")
-entity = NodePath("..")
-metadata/_custom_type_script = "uid://yyldwfgrutq3"

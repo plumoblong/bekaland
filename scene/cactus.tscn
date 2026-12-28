@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://3m104saimlnj" path="res://src/cactus.gd" id="1_whoh6"]
 [ext_resource type="Texture2D" uid="uid://bc4rmshwi7rg3" path="res://texture/dots.png" id="2_whoh6"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="4_y33is"]
+[ext_resource type="PackedScene" uid="uid://ycd1iqdyml75" path="res://scene/damage_trigger.tscn" id="5_brag7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y33is"]
 albedo_color = Color(0.369, 0.41, 0.205, 1)
@@ -13,8 +14,8 @@ texture_filter = 0
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_0cd5y"]
 height = 3.5
-radial_segments = 6
-rings = 1
+radial_segments = 4
+rings = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brag7"]
 transparency = 4
@@ -27,6 +28,10 @@ texture_filter = 0
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
 height = 4.0
 radius = 0.94189453
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_twhl5"]
+height = 4.2
+radius = 1.1
 
 [node name="Cactus" type="StaticBody3D" unique_id=1587830090 node_paths=PackedStringArray("health", "hitbox", "body")]
 collision_layer = 9
@@ -41,7 +46,7 @@ material = 1
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=1671705584]
-transform = Transform3D(1.4133735, 0, 0, 0, 1.1778071, 0, 0, 0, 1.4133735, 0, 1.3773576, 0)
+transform = Transform3D(1.4133735, 0, 0, 0, 1.1778071, 0, 0, 0, 1.4133735, 0, 1.4606906, 0)
 material_override = SubResource("StandardMaterial3D_y33is")
 visibility_range_end = 600.0
 visibility_range_end_margin = 10.0
@@ -49,7 +54,7 @@ visibility_range_fade_mode = 1
 mesh = SubResource("CapsuleMesh_0cd5y")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=541381776]
-transform = Transform3D(1.5547109, 0, 0, 0, 1.2955878, 0, 0, 0, 1.5547109, 0, 1.2405931, 0)
+transform = Transform3D(1.5547109, 0, 0, 0, 1.2955875, 0, 0, 0, 1.5547109, 0, 1.3239262, 0)
 material_override = SubResource("StandardMaterial3D_brag7")
 visibility_range_end = 600.0
 visibility_range_end_margin = 10.0
@@ -64,3 +69,9 @@ shape = SubResource("CylinderShape3D_g4v7s")
 script = ExtResource("4_y33is")
 max_health = 1.5
 metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="DamageTrigger" parent="." unique_id=2023572288 instance=ExtResource("5_brag7")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DamageTrigger" unique_id=1135468548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("CylinderShape3D_twhl5")

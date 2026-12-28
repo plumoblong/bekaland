@@ -58,7 +58,7 @@ func set_init_flags() -> void:
 	
 	_is_debug_build = OS.has_feature("debug")
 	override_max_fps(false)
-	#get_window().mode = DEFAULT_FULLSCREEN_MODE if bool(_F.get_config_entry("fullscreen")) else Window.MODE_WINDOWED
+	get_window().mode = DEFAULT_FULLSCREEN_MODE if bool(_F.get_config_entry("fullscreen")) else Window.MODE_WINDOWED
 	$Version.text = str(_G.VERSION) 
 
 func _process(delta: float) -> void:
@@ -72,8 +72,7 @@ func _process(delta: float) -> void:
 	_update_debug()
 
 func set_aspect() -> void:
-	return
-	#get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if bool(_F.get_config_entry("stretch")) else Window.CONTENT_SCALE_ASPECT_EXPAND
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE if bool(_F.get_config_entry("stretch")) else Window.CONTENT_SCALE_ASPECT_EXPAND
 
 func _update_debug() -> void:
 	if not _is_debug_build: return

@@ -20,30 +20,19 @@ func _ready() -> void:
 	area.body_exited.connect(_on_body_exited)
 
 func _on_body_entered(body: Node3D) -> void:
-	#print(body)
-	if body is not CharacterEntity:
+	if body is not CharacterEntity or current_type == WaterType.ICE:
 		return
-	body._is_in_water = current_type != WaterType.LAVA
-	body._is_in_lava = current_type == WaterType.LAVA
-	body.movement.movement_mult = 0.2 if current_type == WaterType.LAVA else 0.5
-	
-	if current_type == WaterType.LAVA:
-		body.set_on_fire(1.0)
-		
-	elif current_type == WaterType.WATER:
-		body.extinguish()
-	 
+	body.set_in_liquid(true, current_type == WaterType.LAVA)
+
 func _on_body_exited(body: Node3D) -> void:
-	#print(body)
 	if body is not CharacterEntity:
 		return
 	
+	# still below sea level, so it only crossed into another chunk's water
 	if body.global_position.y < _G.game.get_sea_level():
 		return
-		
-	body._is_in_water = false
-	body._is_in_lava = false
-	body.movement.movement_mult = 1.0
+	
+	body.set_in_liquid(false)
 
 func set_type(type : WaterType = WaterType.WATER) -> void:
 	shape.disabled = type != WaterType.ICE
@@ -55,4 +44,3 @@ func set_type(type : WaterType = WaterType.WATER) -> void:
 			mesh.material_override = ICE_MAT
 		_:
 			mesh.material_override = WATER_MAT
-	

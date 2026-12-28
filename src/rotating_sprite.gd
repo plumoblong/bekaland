@@ -15,16 +15,17 @@ var _facing : Node3D
 var _progress_death_anim : float = 0.0
 var _active_death_anim : bool = false
 
-const FRAME_FRONT := 0
-const FRAME_BACK := 1
-const FRAME_SIDE := 2
+const FRAME_FRONT : int = 0
+const FRAME_BACK : int = 1
+const FRAME_SIDE : int = 2
 
 func _ready() -> void:
 	_facing = get_parent()
+	modulate = color
 	alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
-	visibility_range_end = 300.0
-	visibility_range_end_margin = 10.0
-	visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	#visibility_range_end = 700.0
+	#visibility_range_end_margin = 10.0
+	#visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	_camera = get_viewport().get_camera_3d()
 
 func _process(delta: float) -> void:
@@ -55,8 +56,6 @@ func _process(delta: float) -> void:
 
 	var r : Vector3 = _camera.global_transform.basis.x
 	flip_h = f.dot(r) < 0.0
-	
-	
 	
 func damage_anim(time : float = 0.1) -> void:
 	modulate = damage_color

@@ -36,7 +36,8 @@ class_name Item
 @export_category("tool info")
 
 #@export var tool : ToolType = ToolType.NONE
-
+@export var attack_type : Health.DamageType = Health.DamageType.GENERIC
+@export var attack_knockback : float = 1.0
 @export var attack_damage : float = 0.1
 ##multiplier
 @export var wood_damage : float = 0.1

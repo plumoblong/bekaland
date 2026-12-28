@@ -80,13 +80,13 @@ func _suffocate() -> void:
 	if not health.alive:
 		return
 	if oxygen < _SUFFOCATION_THRES:
-		health.hurt(_SUFFOCATION_DAMAGE, Health.DamageType.SUFFOCATING)
+		health.hurt(_SUFFOCATION_DAMAGE, Health.DamageType.SUFFOCATING, get_parent().global_position, 0.25)
 		_timer_suffocation.start(_SUFFOCATION_TIME)
 
 func _burn() -> void:
 	if not health.alive:
 		return
 	if burning > _BURNING_THRES:
-		health.hurt(_SUFFOCATION_DAMAGE, Health.DamageType.BURNING)
+		health.hurt(_SUFFOCATION_DAMAGE, Health.DamageType.BURNING, get_parent().global_position, 0.1)
 		_timer_burning.start(_BURNING_TIME)
 		

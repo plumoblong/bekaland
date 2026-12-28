@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://cxd050nulx6d4"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_tinqi"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_osbvj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mnad"]
+atlas = ExtResource("1_tinqi")
+region = Rect2(24, 72, 24, 24)
+
+[resource]
+script = ExtResource("2_osbvj")
+name = "Anvil"
+icon = SubResource("AtlasTexture_8mnad")
+max_stack = 1
+placeable_id = 6
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

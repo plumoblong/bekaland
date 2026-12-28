@@ -5,12 +5,12 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ojsua"]
 atlas = ExtResource("1_ojsua")
-region = Rect2(0, 144, 24, 24)
+region = Rect2(0, 192, 24, 24)
 
 [resource]
 script = ExtResource("2_0aw1c")
 name = "Rock Sword"
 icon = SubResource("AtlasTexture_ojsua")
 max_stack = 1
-attack_damage = 0.5
+attack_damage = 0.4
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

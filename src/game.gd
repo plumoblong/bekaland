@@ -13,11 +13,11 @@ class_name Game
 @export var ray : TerrainRay
 @export var sky_gradient : Gradient
 
-var world_time : float = 0.25
+var world_time : float = 0.1
 var world_day : int = 0
 signal day_ended
 
-const WORLD_TIME_SCALE : float = 1000.0
+const WORLD_TIME_SCALE : float = 1440.0
 
 var _current_fog_depth : float = 300.0
 const FOG_DEPTH_RATIO : float = 0.5
@@ -40,7 +40,10 @@ enum Placeables {
 	WOOD_WALL = 2,
 	WORKBENCH = 3,
 	DEBUG = 4,
-	FURNACE = 5
+	FURNACE = 5,
+	ANVIL = 6,
+	FLOWER = 7,
+	GLOW_FLOWER = 8
 }
 
 enum EntityType {
@@ -115,8 +118,12 @@ func _load_state() -> void:
 	var pos : Variant = _to_vector3(data.get("player_pos"))
 	var rot : Variant = _to_vector3(data.get("player_rot"))
 	
+	# switch dimension first, and only if it's different
+	#if dim != generation.current_dimension:
+		
+	
 	if pos != null:
-		# give the terrain time to generate, or the player falls through it
+		# give the terrain time to generate
 		await get_tree().create_timer(1.0).timeout
 		player.global_position = pos
 		player.set("velocity", Vector3.ZERO)
@@ -149,9 +156,17 @@ func get_hour() -> int:
 	var total_minutes : int = roundi(t * 1440)
 	return total_minutes / 60
 
+func hour_in_range(start_hour : int, end_hour : int) -> bool:
+	var hour : int = get_hour() % 24
+	
+	if start_hour <= end_hour:
+		return hour >= start_hour and hour < end_hour
+	
+	return hour >= start_hour or hour < end_hour
+
 func _process(delta: float) -> void:
-	#if Input.is_action_just_pressed("save_world"):
-	#	save_world()
+	if Input.is_action_just_pressed("save_world"):
+		save_world()
 	
 	_update_time(delta)
 	_update_environment()
@@ -170,20 +185,20 @@ func _update_environment() -> void:
 	var in_water_mult : float = clampf(float(not player.is_submerged()), 0.25, 1.0)
 	
 	env.fog_light_color = sky_color
-	light.light_energy = maxf(0.025, sky_color.v)
+	light.light_energy = maxf(generation.get_dimension().minimal_light, sky_color.v)
 	
 	#light.shadow_opacity = (sky_color.v * sky_color.v)
 	skybox.stars.emitting = light.light_energy < 0.1
 	
 	var fog_level = clampf(sky_color.v, generation.get_dimension().fog_min, generation.get_dimension().fog_max) * in_water_mult
-	env.fog_depth_end = _current_fog_depth * fog_level
+	env.fog_depth_end = _current_fog_depth * fog_level	
 	env.fog_depth_begin = env.fog_depth_end * FOG_DEPTH_RATIO * in_water_mult
 	env.ambient_light_color = Color.from_hsv(sky_color.h, sky_color.s * 0.5, sky_color.v)
 	
 	skybox.visible = generation.get_dimension().use_skybox
 
 func _notification(what : int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		save_world(true)
 
 func _get_free_inv_id() -> int:

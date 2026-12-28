@@ -14,13 +14,16 @@ var foliage_lut : Dictionary[String, Variant] = {
 	"shrub": load("res://scene/shrub.tscn"),
 	
 	"flower": load("res://scene/flower.tscn"),
+	"glow_flower": load("res://scene/glow_flower.tscn"),
 
 	"cave_entrance" : load("res://scene/cave_entrance.tscn"),
 	"cave_exit": load("res://scene/cave_exit.tscn"),
 	
 	"small_rock": load("res://scene/small_rock.tscn"),
 	"rock": load("res://scene/rock.tscn"),
+	
 	"iron_ore": load("res://scene/iron_ore.tscn"),
+	"gold_ore": load("res://scene/gold_ore.tscn"),
 	
 	"cactus": load("res://scene/cactus.tscn"),
 	
@@ -92,6 +95,9 @@ func get_dimension() -> Dimension:
 	return dimensions_lut[current_dimension]
 
 func set_dimension(id : WorldType = WorldType.ISLAND) -> void:
+	if id == current_dimension:
+		return
+	save_all_chunks() # while current_dimension is still the old one
 	current_dimension = id
 	dimension_changed.emit(dimensions_lut[current_dimension])
 	_update_render_distance()
@@ -99,8 +105,6 @@ func set_dimension(id : WorldType = WorldType.ISLAND) -> void:
 func _update_render_distance() -> void:
 	
 	_is_updating_chunks = true
-	
-	save_all_chunks()
 	
 	_chunk_to_position.clear()
 	_position_to_chunk.clear()

@@ -26,6 +26,10 @@ surface_color_gradient = ExtResource("9_x2fy4")
 foliage_rules = Array[ExtResource("1_x2fy4")]([SubResource("Resource_1nrpl"), ExtResource("2_s4bev"), ExtResource("3_dawby"), ExtResource("4_hemv2"), ExtResource("5_3bue6")])
 structure_rules = Array[ExtResource("7_6wpnq")]([ExtResource("8_hk14t")])
 animals = Dictionary[int, int]({
-0: 10
+0: 7,
+1: 3
+})
+enemies = Dictionary[int, int]({
+2: 10
 })
 metadata/_custom_type_script = "uid://b7lpygstw1rph"

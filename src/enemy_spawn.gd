@@ -2,33 +2,35 @@ extends Node
 class_name Spawner
 
 @export var entity_lut : Array[PackedScene] = [
+	null,
 	preload("res://scene/pig.tscn"),
-	preload("res://scene/ghoul.tscn")
+	preload("res://scene/enemy.tscn"),
 ]
 
 enum NpcType {
-	PIG = 0,
-	GHOUL = 1,
+	NONE = 0,
+	PIG = 1,
+	GHOUL = 2,
 }
 
 @export var entities_node : Node
 
 @export var entity_spawn_timer : Timer
 
-@export var entity_spawn_time_max : float = 15.0
-@export var entity_spawn_time_min : float = 5.0
+@export var entity_spawn_time_max : float = 2.0
+@export var entity_spawn_time_min : float = 1.0
 
-@export var animal_spawn_hour_max : float = 16.0
-@export var animal_spawn_hour_min : float = 8.0
+@export var animal_spawn_hour_max : int = 18
+@export var animal_spawn_hour_min : int = 7
 
-@export var enemy_spawn_hour_max : float = 21.0
-@export var enemy_spawn_hour_min : float = 6.0
+@export var enemy_spawn_hour_max : int = 5
+@export var enemy_spawn_hour_min : int = 20
 
 var _animals_can_spawn : bool = false
 var _enemies_can_spawn : bool = false
 
 const _SPAWN_RANGE : float = 400.0
-const ENTITY_LIMIT : int = 32
+const ENTITY_LIMIT : int = 10
 
 var _game : Game
 
@@ -50,14 +52,14 @@ func _ready() -> void:
 	_game = get_parent()
 
 func _process(_delta: float) -> void:
-	_animals_can_spawn = _game.get_hour() in range(animal_spawn_hour_min, animal_spawn_hour_max)
-	_enemies_can_spawn = _game.get_hour() in range(enemy_spawn_hour_min, enemy_spawn_hour_max)
+	_animals_can_spawn = _game.hour_in_range(animal_spawn_hour_min, animal_spawn_hour_max)
+	_enemies_can_spawn = _game.hour_in_range(enemy_spawn_hour_min, enemy_spawn_hour_max)
 	
 func _spawn_entity() -> void:
 	if _animals_can_spawn:
-		_spawn_animal()
+		_spawn(false)
 	elif _enemies_can_spawn:
-		_spawn_enemy()
+		_spawn(true)
 	
 	entity_spawn_timer.start(_get_entity_spawn_time())
 
@@ -83,7 +85,7 @@ func _get_spawn_pos(offset : Vector3, mult : float = 1.0) -> Array:
 	
 	return [final, biome]
 
-func _spawn_animal() -> void:
+func _spawn(is_enemy : bool = false) -> void:
 	
 	if entities_node.get_child_count() > ENTITY_LIMIT:
 		return
@@ -93,51 +95,42 @@ func _spawn_animal() -> void:
 	var pos : Vector3 = query[0]
 	
 	if is_nan(pos.x) or is_nan(pos.y) or is_nan(pos.z):
-		_T.echo("Animal spawn position is NAN", true)
+		_T.echo("Entity spawn position is NAN", true)
 		return
 	
 	var biome : Biome = query[1]
 	
+	var picked_entity : NpcType
+	
 	if biome == null:
 		return
 	
-	if biome.animals.is_empty():
+	if not is_enemy:
+		if biome.animals.is_empty():
+			return
+		
+		picked_entity = biome.pick_animal()
+	
+	else:
+		if biome.enemies.is_empty():
+			_T.echo("No enemies in " + biome.biome_name)
+			return
+		
+		picked_entity = biome.pick_enemy()
+		
+	if picked_entity == null or picked_entity == NpcType.NONE:
+		_T.echo("No entity was picked")
 		return
 	
-	var entity : CharacterEntity = entity_lut[biome.pick_animal()].instantiate()
+	var entity : CharacterEntity = entity_lut[picked_entity].instantiate()
 	entities_node.add_child(entity)
 	entity.global_position = pos
+
+	_T.echo(entity.name + " spawned at " + str(pos))
 	
-	_T.echo(str(entity) + " spawned at " + str(pos))
+	entity.check_entity_water()
 	
 	#_T.execute_command("tp", [entity.global_position.x, entity.global_position.y, entity.global_position.z])
 
-func _spawn_enemy() -> void:
-	
-	if entities_node.get_child_count() > ENTITY_LIMIT  and _enemies_can_spawn:
-		return
-		
-	var query : Array = _get_spawn_pos(_game.player.global_position, _SPAWN_RANGE)
-	
-	var pos : Vector3 = query[0]
-	
-	if is_nan(pos.x) or is_nan(pos.y) or is_nan(pos.z):
-		_T.echo("Animal spawn position is NAN", true)
-		return
-	
-	var biome : Biome = query[1]
-	
-	if biome == null:
-		return
-	
-	if biome.enemies.is_empty():
-		return
-	
-	var entity : CharacterEntity = entity_lut[biome.pick_enemy()].instantiate()
-	entity.global_position = pos
-	entities_node.add_child(entity, true)
-	
-	_T.echo(str(entity.name) + " spawned at " + str(pos))
-
 func _get_entity_spawn_time() -> float:
-	return randf_range(entity_spawn_time_min, entity_spawn_time_max)
+	return randf_range(entity_spawn_time_min, entity_spawn_time_max) * min(3.0, float(entities_node.get_child_count()))

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://bmbc5ddd5epy7"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_6sxjm"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_l3siv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lmisq"]
+atlas = ExtResource("1_6sxjm")
+region = Rect2(24, 264, 24, 24)
+
+[resource]
+script = ExtResource("2_l3siv")
+name = "Flower"
+icon = SubResource("AtlasTexture_lmisq")
+place_ghost_visible = false
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

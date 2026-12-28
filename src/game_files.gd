@@ -104,6 +104,7 @@ func get_chunk_path(dimension_key : String, pos : Vector2i) -> String:
 	return "%s%s/%d_%d.res" % [CHUNK_DIR, dimension_key, pos.x, pos.y]
 
 func save_chunk(dimension_key : String, pos : Vector2i, data : ChunkData) -> void:
+	print("Saved chunk at ", pos, ". (", data, ")")
 	DirAccess.make_dir_recursive_absolute(CHUNK_DIR + dimension_key + "/")
 	var err : Error = ResourceSaver.save(data, get_chunk_path(dimension_key, pos), ResourceSaver.FLAG_COMPRESS)
 	if err != OK:
@@ -117,6 +118,7 @@ func load_chunk(dimension_key : String, pos : Vector2i) -> ChunkData:
 	var data : ChunkData = ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as ChunkData
 	if data == null:
 		push_error("Chunk save %s is corrupt" % path)
+	print("Loaded chunk at ", pos)
 	return data
 
 func setup() -> void:

@@ -74,7 +74,6 @@ mesh = ExtResource("4_p1ra8")
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1995774107]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1532445, 0)
 light_specular = 0.0
-distance_fade_enabled = true
 distance_fade_begin = 200.0
 omni_range = 50.0
 
@@ -86,7 +85,7 @@ shape = SubResource("ConvexPolygonShape3D_dwlgo")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 16.408703, 0)
 visible = false
 material_override = SubResource("StandardMaterial3D_yf5fn")
-visibility_range_begin = 75.0
+visibility_range_begin = 125.0
 visibility_range_begin_margin = 25.0
 visibility_range_fade_mode = 1
 mesh = SubResource("PlaneMesh_g4v7s")

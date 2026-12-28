@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b3tbw6vwrcu1i"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_a5v3q"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_6yuhj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aev1s"]
+atlas = ExtResource("1_a5v3q")
+region = Rect2(24, 144, 24, 24)
+
+[resource]
+script = ExtResource("2_6yuhj")
+name = "Iron Axe"
+icon = SubResource("AtlasTexture_aev1s")
+max_stack = 1
+attack_damage = 0.55
+wood_damage = 0.7
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

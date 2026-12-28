@@ -5,13 +5,13 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hu6vu"]
 atlas = ExtResource("1_mejt3")
-region = Rect2(96, 48, 24, 24)
+region = Rect2(0, 120, 24, 24)
 
 [resource]
 script = ExtResource("2_ewi55")
 name = "Rock"
 icon = SubResource("AtlasTexture_hu6vu")
-attack_damage = 0.2
+attack_damage = 0.15
 wood_damage = 0.15
 rock_damage = 0.15
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

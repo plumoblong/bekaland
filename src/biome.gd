@@ -12,11 +12,11 @@ class_name Biome
 ##Biome-only structures
 @export var structure_rules : Array[StructureRule]
 @export var animals : Dictionary[Spawner.NpcType, int] = {
-	
+	Spawner.NpcType.NONE : 10
 }
 
 @export var enemies : Dictionary[Spawner.NpcType, int] = {
-	
+	Spawner.NpcType.NONE : 10
 }
 
 func pick_animal() -> Spawner.NpcType:
