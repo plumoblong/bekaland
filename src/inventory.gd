@@ -7,12 +7,16 @@ class_name Inventory
 signal inventory_change 
 
 func clear() -> void:
-	slots = []
+	if slots == null:
+		slots = []
+	else:
+		for i : InventorySlot in slots:
+			i.set_empty()
 	inventory_change.emit()
 
 func setup() -> void:
 	for i : int in range(capacity - slots.size()):
-		var s : InventorySlot = _G.DUMMY_SLOT.duplicate()
+		var s : InventorySlot = InventorySlot.new()
 		slots.append(s)
 		
 func get_total_count(item: Item) -> int:
@@ -27,6 +31,7 @@ func get_hotbar_item(hotbar_slot : int = 0) -> InventorySlot:
 	return slots[h]
 
 func add_item(slot : InventorySlot) -> void:
+	inventory_change.emit()
 	if slot.is_empty():
 		print(slot.get_string(), " is empty i cannot accept it")
 		return
@@ -36,7 +41,7 @@ func add_item(slot : InventorySlot) -> void:
 			if not slots[i].is_full():
 				slots[i].add(slot)
 
-	inventory_change.emit()
+	
 	
 func remove_item(item : Item, count : int = 1) -> void:
 	if item == null or count <= 0:
@@ -64,4 +69,11 @@ func is_full() -> bool:
 	for slot : InventorySlot in slots:
 		if slot.is_empty():
 			return false
+	return true
+
+func is_empty() -> bool:
+	for slot : InventorySlot in slots:
+		if not slot.is_empty():
+			return false
+			
 	return true

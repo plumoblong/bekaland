@@ -122,15 +122,46 @@ func _spawn(is_enemy : bool = false) -> void:
 		_T.echo("No entity was picked")
 		return
 	
-	var entity : CharacterEntity = entity_lut[picked_entity].instantiate()
-	entities_node.add_child(entity)
-	entity.global_position = pos
-
+	var entity : CharacterEntity = spawn_entity(picked_entity, pos)
+	
 	_T.echo(entity.name + " spawned at " + str(pos))
 	
+	#_T.execute_command("tp", [entity.global_position.x, entity.global_position.y, entity.global_position.z])
+
+func spawn_entity(type : NpcType, pos : Vector3) -> CharacterEntity:
+	var entity : CharacterEntity = entity_lut[type].instantiate()
+	entities_node.add_child(entity)
+	entity.global_position = pos
 	entity.check_entity_water()
 	
-	#_T.execute_command("tp", [entity.global_position.x, entity.global_position.y, entity.global_position.z])
+	if entity is NPCEntity: # dead ones linger for a second, dont save them
+		entity.connect("npc_died", entity.set_meta.bind("dead", true))
+	
+	return entity
+
+## [{"type": "PIG", "pos": [x, y, z]}, ...]
+func get_entity_save_data() -> Array:
+	var result : Array = []
+	
+	for n : Node in entities_node.get_children():
+		if n.is_queued_for_deletion() or n.has_meta("dead"):
+			continue
+		
+		var type : int = _get_npc_type(n)
+		if type == NpcType.NONE:
+			continue
+		
+		# position (not global_position) still works while the scene is closing
+		var p : Vector3 = n.position
+		result.append({"type": NpcType.find_key(type), "pos": [p.x, p.y, p.z]})
+	
+	return result
+
+func _get_npc_type(n : Node) -> int:
+	for i : int in range(1, entity_lut.size()):
+		if entity_lut[i] and entity_lut[i].resource_path == n.scene_file_path:
+			return i
+	return NpcType.NONE
 
 func _get_entity_spawn_time() -> float:
 	return randf_range(entity_spawn_time_min, entity_spawn_time_max) * min(3.0, float(entities_node.get_child_count()))

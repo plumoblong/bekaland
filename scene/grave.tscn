@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://di5w38h8vqpuj"]
+
+[ext_resource type="Script" uid="uid://c8x2hca25v3xt" path="res://src/grave.gd" id="1_70a76"]
+[ext_resource type="Texture2D" uid="uid://iwpurw4jh8l6" path="res://texture/gravestone.png" id="4_8pmd5"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="6_sww15"]
+[ext_resource type="Script" uid="uid://dj7qc3c8inn6v" path="res://src/interactable.gd" id="8_m5sl6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cmo4"]
+albedo_color = Color(0.64029896, 0.64029896, 0.64029896, 1)
+albedo_texture = ExtResource("4_8pmd5")
+uv1_scale = Vector3(0.225, 0.225, 0.225)
+uv1_offset = Vector3(-0.505, 0.31, 0.425)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgh66"]
+size = Vector3(2.1000001, 2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_num40"]
+
+[node name="Chest" type="StaticBody3D" unique_id=1833750925 node_paths=PackedStringArray("interactable", "health", "hitbox", "body")]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_70a76")
+capacity = 30
+interactable = NodePath("Interactable")
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+metadata/_custom_type_script = "uid://qwupevcwmad0"
+
+[node name="Body" type="Node3D" parent="." unique_id=642215129]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="MeshInstance3D" type="CSGCylinder3D" parent="Body" unique_id=649226790]
+transform = Transform3D(0.68, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.0809937, 0)
+material_override = SubResource("StandardMaterial3D_0cmo4")
+radius = 1.7724609
+height = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=275489065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.734612, 0)
+shape = SubResource("BoxShape3D_bgh66")
+
+[node name="Health" type="Node" parent="." unique_id=1809231804]
+script = ExtResource("6_sww15")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=323197703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55770767, 0)
+script = ExtResource("8_m5sl6")
+interact_id = "container"
+interact_string = "Open"
+metadata/_custom_type_script = "uid://dj7qc3c8inn6v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1326454982]
+shape = SubResource("BoxShape3D_num40")

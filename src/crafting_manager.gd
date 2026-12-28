@@ -18,8 +18,9 @@ func refresh() -> void:
 	for file : String in ResourceLoader.list_directory(PATH):
 		var recipe : Resource = load(PATH.path_join(file)) as CraftingRecipe
 		if recipe:
-			_T.echo("Added recipe " + file + " to CraftingManager")
-			_recipes.append(recipe)
+			if recipe.craftable:
+				_T.echo("Added recipe " + file + " to CraftingManager")
+				_recipes.append(recipe)
 
 func get_aviable_recipes() -> Array[CraftingRecipe]:
 	var a : Array[CraftingRecipe] = []

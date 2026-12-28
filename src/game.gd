@@ -32,6 +32,10 @@ var _player_restored : bool = false # stops the spawn position overwriting the s
 var _inventory_count : int = 0
 #var _switching : bool = false
 
+var _entity_dim : int = 0 # which dimension the live entities belong to
+var _entities_ready : bool = false # false until that dimension's saved ones are spawned
+var _entity_load_id : int = 0 # cancels a load if the dimension changes again
+
 var _saved_inventories : Dictionary[int, Inventory] = {}
 
 enum Placeables {
@@ -43,7 +47,9 @@ enum Placeables {
 	FURNACE = 5,
 	ANVIL = 6,
 	FLOWER = 7,
-	GLOW_FLOWER = 8
+	GLOW_FLOWER = 8,
+	WOOD_CHEST = 9,
+	GRAVE = 10
 }
 
 enum EntityType {
@@ -83,11 +89,20 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 			light.shadow_enabled = value as bool
 
 func _on_dimension_change(_dim : Dimension) -> void:
+	# save the old dimension's entities before removing them
+	if _entities_ready:
+		_save_state()
+	
 	for n : Node3D in spawner.entities_node.get_children(): n.queue_free()
+	
+	# during startup _load_state() does the loading
+	if _player_restored:
+		_load_dimension_entities()
 
 func _save_state() -> void:
 	# start from the file so keys we dont set here are kept
 	var data : Dictionary = _F.load_world()
+	var all_entities : Dictionary = _get_saved_entities(data) # read before "dim" changes
 	
 	data["world_time"] = world_time
 	data["world_day"] = world_day
@@ -104,6 +119,10 @@ func _save_state() -> void:
 		data["player_pos"] = [p.x, p.y, p.z]
 		data["player_rot"] = [r.x, r.y, r.z]
 	
+	if _entities_ready:
+		all_entities[str(_entity_dim)] = spawner.get_entity_save_data()
+		data["entities"] = all_entities
+	
 	_F.save_world(data)
 
 func _load_state() -> void:
@@ -118,9 +137,9 @@ func _load_state() -> void:
 	var pos : Variant = _to_vector3(data.get("player_pos"))
 	var rot : Variant = _to_vector3(data.get("player_rot"))
 	
-	# switch dimension first, and only if it's different
-	#if dim != generation.current_dimension:
-		
+	# switch dimension first: it clears all entities and rebuilds the terrain
+	if dim != generation.current_dimension:
+		generation.set_dimension(dim)
 	
 	if pos != null:
 		# give the terrain time to generate
@@ -131,8 +150,36 @@ func _load_state() -> void:
 			player.global_rotation = rot
 	
 	_player_restored = true
-	generation.set_dimension(dim)
+	_load_dimension_entities()
 	save_data_applied.emit()
+
+## { "dimension id" : [entities] }
+func _get_saved_entities(data : Dictionary) -> Dictionary:
+	var all : Variant = data.get("entities", {})
+	if all is Array: # old saves had one list, for the saved dimension
+		return { str(int(data.get("dim", 0))) : all }
+	return all if all is Dictionary else {}
+
+func _load_dimension_entities() -> void:
+	_entities_ready = false
+	_entity_dim = generation.current_dimension
+	_entity_load_id += 1
+	var load_id : int = _entity_load_id
+	
+	# give the terrain time to generate
+	await get_tree().create_timer(1.0).timeout
+	if load_id != _entity_load_id:
+		return
+	
+	for e : Variant in _get_saved_entities(_F.load_world()).get(str(_entity_dim), []):
+		if not e is Dictionary:
+			continue
+		var type : int = Spawner.NpcType.get(str(e.get("type")), Spawner.NpcType.NONE)
+		var entity_pos : Variant = _to_vector3(e.get("pos"))
+		if type != Spawner.NpcType.NONE and entity_pos != null:
+			spawner.spawn_entity(type, entity_pos)
+	
+	_entities_ready = true
 
 ## [x, y, z] from the save file, or null if missing or mistyped
 func _to_vector3(value : Variant) -> Variant:
@@ -198,19 +245,22 @@ func _update_environment() -> void:
 	skybox.visible = generation.get_dimension().use_skybox
 
 func _notification(what : int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_IN:
-		save_world(true)
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_world(false)
 
 func _get_free_inv_id() -> int:
 	return _saved_inventories.size()
 
-func register_inventory(inv : Inventory, id : int = -1) -> void:
+func register_inventory(inv : Inventory, id : int = -1) -> Inventory:
 	var i : int = id if id > -1 else _get_free_inv_id()
 	if _saved_inventories.has(i):
-		push_error(inv, " cant be registered, id ", id, " is already in use")
-		return
-	_saved_inventories[i] = inv
+		_T.echo("Inventory " + str(inv) + " cant be registered, id " + str(id) + " is already in use", true)
+		return inv
+	var saved : Inventory = _F._load_inventory(i)
+	_T.echo("Inventory " + str(inv) + " registered as id " + str(id), false)
+	_saved_inventories[i] = saved if saved else inv
 	_inventory_count += 1
+	return _saved_inventories[i]
 
 func erase_inventory(id : int) -> void:
 	if _saved_inventories.has(id):
@@ -226,6 +276,7 @@ func get_inventory(id : int) -> Inventory:
 func save_world(quiet : bool = false) -> void:
 	if not quiet: _G.set_alert("Saving World...")
 	generation.save_all_chunks()
+	_F.save_inventories(_saved_inventories)
 	_save_state()
 
 func _exit_tree() -> void:

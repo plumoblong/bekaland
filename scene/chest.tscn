@@ -1,7 +1,99 @@
 [gd_scene format=3 uid="uid://4iaasxyekkor"]
 
-[ext_resource type="Script" uid="uid://b8dyprl5hsxue" path="res://src/container.gd" id="1_26f88"]
+[ext_resource type="Script" uid="uid://dk3xlnmvi1tm1" path="res://src/chest.gd" id="1_num40"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="2_cettl"]
+[ext_resource type="Resource" uid="uid://dwvws4dtec8dh" path="res://data/item/wood_chest.tres" id="2_num40"]
+[ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="3_26vdv"]
+[ext_resource type="Script" uid="uid://dj7qc3c8inn6v" path="res://src/interactable.gd" id="4_26vdv"]
+[ext_resource type="Material" uid="uid://blkrh86417w3v" path="res://material/wood.tres" id="4_45vfh"]
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="4_pqyof"]
+[ext_resource type="Material" uid="uid://catcq0vh17dpc" path="res://material/metal.tres" id="5_45vfh"]
 
-[node name="Placeable" type="StaticBody3D" unique_id=1833750925]
-script = ExtResource("1_26f88")
+[sub_resource type="Resource" id="Resource_26vdv"]
+script = ExtResource("4_pqyof")
+item = ExtResource("2_num40")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bgh66"]
+size = Vector3(2.1000001, 2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_num40"]
+
+[node name="Chest" type="StaticBody3D" unique_id=1833750925 node_paths=PackedStringArray("latch", "health", "hitbox", "body", "item_spawner")]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_num40")
+latch = NodePath("Body/Latch")
+capacity = 18
+use_rotation_snap = false
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+item_spawner = NodePath("ItemPickupSpawner")
+item_spawner_slot = SubResource("Resource_26vdv")
+material = 1
 metadata/_custom_type_script = "uid://qwupevcwmad0"
+
+[node name="Body" type="Node3D" parent="." unique_id=642215129]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+
+[node name="Latch" type="CSGCombiner3D" parent="Body" unique_id=203426932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.73369646)
+calculate_tangents = false
+
+[node name="MeshInstance3D2" type="CSGCylinder3D" parent="Body/Latch" unique_id=1755173658]
+transform = Transform3D(1, 0, 0, 0, -4.3711385e-08, 0.8000001, 0, -1, -3.4969112e-08, 0, 0, 0.736)
+calculate_tangents = false
+radius = 1.0
+height = 1.5
+material = ExtResource("4_45vfh")
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="Body/Latch/MeshInstance3D2" unique_id=1310924107]
+transform = Transform3D(1, 0, 0, 0, 1, -1.0516032e-12, 0, 0, 1.0000324, 1.2107193e-07, -0.0059935753, -0.7671143)
+operation = 2
+calculate_tangents = false
+size = Vector3(2.2, 1.6, 1.5)
+material = ExtResource("4_45vfh")
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="Body/Latch" unique_id=138404679]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.012001872, 1.5013658)
+calculate_tangents = false
+size = Vector3(0.405, 0.3, 0.078)
+material = ExtResource("5_45vfh")
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="Body" unique_id=2067246811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38464677, 0)
+calculate_tangents = false
+size = Vector3(2, 1.2, 1.5)
+material = ExtResource("4_45vfh")
+
+[node name="MeshInstance3D" type="CSGBox3D" parent="Body/MeshInstance3D" unique_id=2082413761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38464677, 0)
+operation = 2
+calculate_tangents = false
+size = Vector3(1.6, 1.2, 1.1)
+material = ExtResource("4_45vfh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=275489065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.734612, 0)
+shape = SubResource("BoxShape3D_bgh66")
+
+[node name="Health" type="Node" parent="." unique_id=1809231804]
+script = ExtResource("2_cettl")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="ItemPickupSpawner" type="Node3D" parent="." unique_id=854283729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("3_26vdv")
+metadata/_custom_type_script = "uid://cc1y3i7f28y0"
+
+[node name="Interactable" type="Area3D" parent="." unique_id=323197703]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55770767, 0)
+script = ExtResource("4_26vdv")
+interact_id = "container"
+interact_string = "Open"
+metadata/_custom_type_script = "uid://dj7qc3c8inn6v"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable" unique_id=1326454982]
+shape = SubResource("BoxShape3D_num40")

@@ -47,16 +47,16 @@ func _process(delta: float) -> void:
 		
 	debug_label.set_visible(_G.debug_mode)
 	
-	if not _G.debug_mode: 
-		return
-		
-	if slot:
-		if slot.item != null:
-			debug_label.text = str(slot_id) + "\n" + str(slot.item.name)
-		else:
-			debug_label.text = str(slot_id) + "\nni"
-	else:
-		debug_label.text = str(slot_id) + "\nns"
+	#if not _G.debug_mode: 
+	#	return
+	#	
+	#if slot:
+	#	if slot.item != null:
+	#		debug_label.text = str(slot_id) + "\n" + str(slot.item.name)
+	#	else:
+	#		debug_label.text = str(slot_id) + "\nni"
+	#else:
+	#	debug_label.text = str(slot_id) + "\nns"
 
 func _refresh() -> void:
 	if not slot:
@@ -80,8 +80,6 @@ func _gui_input(event: InputEvent) -> void:
 	if disable_input: return
 	if event is InputEventMouseButton and event.pressed:
 		_handle_mouse_inventory(event.button_index)
-					
-					
 func _handle_mouse_inventory(e : MouseButton) -> void:
 	
 	var scroll = _F.get_config_entry("input_inv_scroll")

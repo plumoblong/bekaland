@@ -22,4 +22,5 @@ script = ExtResource("4_hgkdu")
 inputs = Array[ExtResource("1_68flf")]([SubResource("Resource_tejn4")])
 required_station = 1
 output = SubResource("Resource_hgkdu")
+craftable = false
 metadata/_custom_type_script = "uid://djebqfw6l21lg"

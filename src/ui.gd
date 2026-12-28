@@ -31,6 +31,7 @@ var ui_visible : bool = true
 
 @onready var health_bar : TextureRect =  get_node("Alive/Bars/Health")
 @onready var health_bar_bg : TextureRect = get_node("Alive/Bars/Health/Empty")
+@onready var health_bar_heal : TextureRect = get_node("Alive/Bars/Health/Heal")
 
 @onready var pulse_rect : ColorRect = get_node("Pulse")
 var _pulse_tween : Tween
@@ -46,7 +47,7 @@ func _ready() -> void:
 	_health_tooltip_rect.mouse_entered.connect(_enable_health_tooltip)
 	_health_tooltip_rect.mouse_exited.connect(_disable_health_tooltip)
 
-func _process(delta : float) -> void:
+func _physics_process(delta : float) -> void:
 	if not _p or not _G.game: return
 	
 	if _p.health.alive:
@@ -72,7 +73,7 @@ func _update_alive(delta : float) -> void:
 	placeable_icon.visible = _p.can_place_item()
 	if Input.is_action_just_pressed("hide_ui"):
 		ui_visible = not ui_visible
-	interact_label.visible = _p.can_interact
+	interact_label.visible = _p.can_interact and not _p.inv_manager.is_ui_open()
 
 func _handle_tooltip() -> void:
 	if _health_tooltip:
@@ -94,6 +95,7 @@ func _update_status() -> void:
 func _update_bars() -> void:
 	health_bar.size.x = 14.0 * (_p.health.get_ratio() * _HEART_AMOUNT)
 	health_bar_bg.size.x = 14.0 * _HEART_AMOUNT
+	health_bar_heal.size.x = 14.0 * (_p.health.get_heal_ratio() * _HEART_AMOUNT)
 	
 func _update_last_health(delta : float) -> void:
 	if _last_health_alpha > 0.0:

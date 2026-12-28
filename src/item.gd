@@ -32,6 +32,7 @@ class_name Item
 
 @export var consumable_poison_chance : float = 0.0
 @export var consumable_heal_value : float = 0.1
+@export var consumable_heal_speed : float = 1.0
 
 @export_category("tool info")
 

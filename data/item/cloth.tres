@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://boqfnl8hp6pbv"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_wa66n"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_sp0i1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ela1v"]
+atlas = ExtResource("1_wa66n")
+region = Rect2(48, 0, 24, 24)
+
+[resource]
+script = ExtResource("2_sp0i1")
+name = "Cloth"
+icon = SubResource("AtlasTexture_ela1v")
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

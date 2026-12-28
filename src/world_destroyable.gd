@@ -25,6 +25,8 @@ const SHAKE_FRAMERATE : float = 25.0
 
 var _already_setup : bool = false
 
+var can_destroy : bool = true
+
 func setup() -> void:
 	
 	if health:
@@ -49,9 +51,13 @@ func set_color(color : Color) -> void:
 		mi.set_instance_shader_parameter(&"tint", color)
 
 func damage(value : float = 0.1) -> void:
+	if not can_destroy:
+		return
 	health.hurt(value)
 	
 func damage_with_item(item : Item) -> void:
+	if not can_destroy:
+		return
 	health.hurt(_get_damage_from_item(item))
 	
 func _get_damage_from_item(item : Item) -> float:

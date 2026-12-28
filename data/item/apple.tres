@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dutk4xc5o0wdm"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_hc44n"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_8q7c2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_en7wt"]
+atlas = ExtResource("1_hc44n")
+region = Rect2(192, 0, 24, 24)
+
+[resource]
+script = ExtResource("2_8q7c2")
+name = "Apple"
+icon = SubResource("AtlasTexture_en7wt")
+consumable = true
+consumable_heal_speed = 0.08
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

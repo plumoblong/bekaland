@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://d2t7vqmec20vh"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_ovcv0"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_vq57c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0ihv"]
+atlas = ExtResource("1_ovcv0")
+region = Rect2(48, 144, 24, 24)
+
+[resource]
+script = ExtResource("2_vq57c")
+name = "Gold Axe"
+icon = SubResource("AtlasTexture_v0ihv")
+max_stack = 1
+attack_damage = 0.8
+wood_damage = 1.0
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

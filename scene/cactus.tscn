@@ -71,6 +71,7 @@ max_health = 1.5
 metadata/_custom_type_script = "uid://c3m674ammcf1a"
 
 [node name="DamageTrigger" parent="." unique_id=2023572288 instance=ExtResource("5_brag7")]
+damage = 0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DamageTrigger" unique_id=1135468548]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

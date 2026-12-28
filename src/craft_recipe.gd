@@ -13,6 +13,8 @@ enum Station {
 
 @export var output : InventorySlot
 
+@export var craftable : bool = true
+
 func can_craft(inventory : Inventory, stations : Array[Station]) -> bool:
 	
 	if inputs.is_empty() or output.is_empty():

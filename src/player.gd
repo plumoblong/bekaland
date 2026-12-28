@@ -13,11 +13,13 @@ class_name Player
 
 @onready var body_sprite : Node3D = get_node("Body")
 @onready var held_item_sprite : Sprite3D = $HeldItem
-@onready var held_item_light : OmniLight3D = $HeldItem/OmniLight3D
+@onready var held_item_light : OmniLight3D = $OmniLight3D
 
 @onready var timer_respawn : Timer = get_node("RespawnTimer")
 
 @onready var crafting_manager : CraftingManager = get_node("CraftingManager")
+
+@onready var eat_sfx : AudioStreamPlayer3D = get_node("FoodSFX")
 
 const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.5, -0.5, -0.8)
 
@@ -35,7 +37,7 @@ var _camera_can_move_mult : float = 0.0
 var last_entrance_position : Vector3
 var last_cave_entrance_position : Vector3
 
-const RESPAWN_TIME : float = 3.0
+const RESPAWN_TIME : float = 10.0
 
 var can_control : bool = false 
 
@@ -56,6 +58,7 @@ const _SPAWN_RADIUS : float = 4096.0
 
 var can_interact : bool = false
 var _current_interact_id : String = ""
+var _current_interact_parent : Node3D
 
 var _camera_distance : float = 0.0
 
@@ -96,28 +99,27 @@ func _on_config_entry_changed(entry : StringName, value) -> void:
 func _physics_process(delta: float) -> void:
 	movement.move_speed = 12.0 + health.get_ratio() * 12.0
 	movement.update(delta)
+	health.update(delta)
 	
 	if not _T.is_open():
 		if can_control and health.alive:
-			if not _traveling: movement.wish_dir = Input.get_vector("left", "right", "forward", "back")
+			movement.wish_dir = Input.get_vector("left", "right", "forward", "back") if not _traveling else Vector2.ZERO
 			if Input.is_action_just_pressed("jump"):
 				movement.jump()
 			
 			_handle_drop()
 			status_effects.update_effects(delta)
 			
+			if Input.is_action_just_pressed("place"):
+				_handle_item_use()
+			
 			if ray.is_colliding():
-				
 				_ray_point = ray.get_collision_point()
 				_ray_norm = ray.get_collision_normal()
 				
 				_update_ghost()
-				
-				if Input.is_action_just_pressed("place"):
-					_handle_placing()
-				elif Input.is_action_pressed("attack"):
+				if Input.is_action_pressed("attack"):
 					_handle_attack()
-					
 			else:
 				placeable_ghost.hide()
 		else:
@@ -151,8 +153,6 @@ func _process(delta: float) -> void:
 	movement.noclip_mode = _T.get_debug_value("noclip")
 		
 func _handle_placing() -> void:
-	if not _can_place(): 
-		return
 	held_item.place_item(_ray_point, placeable_ghost.rotation)
 	if held_item.is_empty(): 
 		_reset_held_item_things()
@@ -170,18 +170,15 @@ func _can_place() -> bool:
 
 func _update_ghost() -> void:
 
-	if held_item.is_empty(): 
+	if not can_place_item():
 		placeable_ghost.hide()
 		return
-	
-	if not _can_place():
-		placeable_ghost.hide()
-		return
-	
+		
 	var i : Item = held_item.item
-	if i.placeable_id == Game.Placeables.NONE or not i.place_ghost_visible:
+	
+	if not i.place_ghost_visible:
 		placeable_ghost.hide()
-		return
+		#return
 	
 	placeable_ghost.show()
 	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
@@ -190,6 +187,9 @@ func _update_ghost() -> void:
 
 
 func can_place_item() -> bool:
+	if not ray.is_colliding():
+		return false
+		
 	if not _can_place():
 		return false
 		
@@ -201,6 +201,28 @@ func can_place_item() -> bool:
 	
 	return true
 
+func _handle_item_use() -> void:
+	if held_item.is_empty():
+		return
+	
+	if held_item.item.consumable:
+		_handle_consume()
+		return
+		
+	if can_place_item():
+		_handle_placing()
+
+func _handle_consume() -> void:
+	var a : bool = health.heal(held_item.item.consumable_heal_value, held_item.item.consumable_heal_speed)
+	if not a: return
+	if randf() < held_item.item.consumable_poison_chance:
+		health.hurt(health.value * 0.5)
+	else:
+		eat_sfx.pitch_scale = randf_range(0.9, 1.1)
+		eat_sfx.play()
+			
+	held_item.subtract(1)
+		
 func _handle_attack() -> void:
 	var obj : Node3D = ray.get_collider()
 	
@@ -242,7 +264,7 @@ func _handle_drop() -> void:
 func _handle_inventory() -> void:
 
 	if Input.is_action_just_pressed("inventory"):
-		if inv_manager.inventory_opened:
+		if inv_manager.is_ui_open():
 			inv_manager.close_inventory_ui()
 		else:
 			inv_manager.open_inventory_ui()
@@ -291,28 +313,6 @@ func _handle_inventory() -> void:
 		held_item_light.light_energy = float(not is_submerged() and held_item.item.emits_light)
 			
 
-#func _update_effects(delta : float) -> void:
-#	#oxygen mechanic
-#	if is_submerged():
-#		if oxygen > 0.0:
-#			oxygen -= delta * 0.15
-#	else:
-#		if oxygen < 1.0:
-#			oxygen += delta * (1.0 - oxygen)
-#			
-#	if oxygen < SUFFOCATION_THRES:
-#		if timer_suffocation.is_stopped():
-#			timer_suffocation.start(SUFFOCATION_TIME)
-#
-#func _suffocate() -> void:
-#	if oxygen < SUFFOCATION_THRES:
-#		health.hurt(SUFFOCATION_DAMAGE)
-#		timer_suffocation.start(SUFFOCATION_TIME)
-#
-#func _reset_status() -> void:
-#	oxygen = 1.0
-#	timer_suffocation.stop()
-	
 func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	if not health.alive: return
 	var time : float = clampf(value * 3.0, 0.3, 0.75)
@@ -320,19 +320,34 @@ func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	ui.pulse(Color(1.0, 0.0, 0.0, alpha), time)
 
 func _on_health_died() -> void:
-	_get_spawn_position()
+	
 	#body_sprite.hide()
 	timer_respawn.start(RESPAWN_TIME)
 	status_effects.reset_effects()
 	ui.pulse(Color(1.0, 0.0, 0.0, 1.0), 2.0)
 	inv_manager.close_inventory_ui()
 	_C.set_captured(false)
-
-func _on_health_respawned() -> void:
-	movement.movement_mult = 1.0
+	_create_grave()
 	
-	#if not is_multiplayer_authority(): 
-	#	body_sprite.show()`
+func _create_grave() -> void:
+	if inv_manager.inventory.is_empty():
+		_T.echo("Didnt create grave because player inventory was empty")
+		return
+
+	var g : PlaceableContainer = _G.game.get_placeable(Game.Placeables.GRAVE)
+	
+	var y : float = _G.generation.get_height_xz(global_position.x, global_position.z)
+	var pos : Vector3 = Vector3(global_position.x, y, global_position.z)
+	
+	_G.generation.add_placeable(g, pos, rotation + Vector3(0.0, PI, 0.0))
+	g.copy_inventory(inv_manager.inventory)
+	inv_manager.inventory.clear()
+	
+func _on_health_respawned() -> void:
+	
+	#_G.generation.set_dimension(0)
+	movement.movement_mult = 1.0
+	_get_spawn_position()
 	global_position = queued_spawn_position + Vector3.UP
 	inv_manager.hotbar_ui.show()
 	_C.set_captured(true)
@@ -392,6 +407,7 @@ func _on_interact_query_area_entered(area: Area3D) -> void:
 	can_interact = true
 	var a : Interactable = area as Interactable
 	_current_interact_id = a.interact_id
+	_current_interact_parent = a.get_parent()
 	
 	ui.set_interact_text(a.interact_string)
 	
@@ -406,20 +422,23 @@ func _handle_interacting() -> void:
 	var _interacting_with_portal : bool = false
 	
 	match _current_interact_id:
+		"container":
+			if _current_interact_parent is PlaceableContainer:
+				inv_manager.open_container_ui(_current_interact_parent)
 		"enter_cave":
 			_traveling = true
-			_G.loading_screen.activate("Entering the Mines...")
+			#_G.loading_screen.activate("Entering the Mines...")
 			_G.generation.set_dimension(Generation.WorldType.CAVE)
 			_interacting_with_portal = true
 		_:
 			_traveling = true
-			_G.loading_screen.activate("Entering the Island")
+			#_G.loading_screen.activate("Entering the Island")
 			_G.generation.set_dimension(Generation.WorldType.ISLAND)
 			_interacting_with_portal = true
 			
 	
 	if _interacting_with_portal:
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(0.2).timeout
 		
 		global_position.y = _G.generation.get_height_xz(global_position.x, global_position.z) + 1.0
 		_G.loading_screen.dectivate()

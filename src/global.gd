@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name Global
 
-const VERSION : String = "❀"
+const VERSION : String = "TEST BUILD 2"
 
 @onready var debug_label : Label = get_node("Control/DebugLabel")
 @onready var loading_screen : LoadingScreen = get_node("LoadingScreen")
@@ -59,7 +59,8 @@ func set_init_flags() -> void:
 	_is_debug_build = OS.has_feature("debug")
 	override_max_fps(false)
 	get_window().mode = DEFAULT_FULLSCREEN_MODE if bool(_F.get_config_entry("fullscreen")) else Window.MODE_WINDOWED
-	$Version.text = str(_G.VERSION) 
+	set_aspect()
+	#$Version.text = str(_G.VERSION) 
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("fullscreen"):

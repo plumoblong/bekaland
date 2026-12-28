@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://bqvgb2b44nd8u"]
+
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="1_lphlj"]
+[ext_resource type="Resource" uid="uid://wba4pr7n16um" path="res://data/item/wood.tres" id="2_54te1"]
+[ext_resource type="Resource" uid="uid://dhqrpoaavqcjk" path="res://data/item/iron.tres" id="3_mwf8u"]
+[ext_resource type="Resource" uid="uid://boqfnl8hp6pbv" path="res://data/item/cloth.tres" id="4_dljnr"]
+[ext_resource type="Script" uid="uid://djebqfw6l21lg" path="res://src/craft_recipe.gd" id="4_mwf8u"]
+[ext_resource type="Resource" uid="uid://dwvws4dtec8dh" path="res://data/item/wood_chest.tres" id="5_qifxt"]
+
+[sub_resource type="Resource" id="Resource_1hrnb"]
+script = ExtResource("1_lphlj")
+item = ExtResource("2_54te1")
+quantity = 20
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_dljnr"]
+script = ExtResource("1_lphlj")
+item = ExtResource("3_mwf8u")
+quantity = 5
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_gxlei"]
+script = ExtResource("1_lphlj")
+item = ExtResource("4_dljnr")
+quantity = 10
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_wa66n"]
+script = ExtResource("1_lphlj")
+item = ExtResource("5_qifxt")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[resource]
+script = ExtResource("4_mwf8u")
+inputs = Array[ExtResource("1_lphlj")]([SubResource("Resource_1hrnb"), SubResource("Resource_dljnr"), SubResource("Resource_gxlei")])
+required_station = 1
+output = SubResource("Resource_wa66n")
+metadata/_custom_type_script = "uid://djebqfw6l21lg"

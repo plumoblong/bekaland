@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://dee6si65fgqjt"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_rm6uq"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_l0awa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwouv"]
+atlas = ExtResource("1_rm6uq")
+region = Rect2(48, 168, 24, 24)
+
+[resource]
+script = ExtResource("2_l0awa")
+name = "Gold Pickaxe"
+icon = SubResource("AtlasTexture_bwouv")
+max_stack = 1
+attack_damage = 0.6
+rock_damage = 2.5
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

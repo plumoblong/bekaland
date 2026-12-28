@@ -189,6 +189,11 @@ func _physics_process(_delta: float) -> void:
 func _get_chunk_positon_at(pos : Vector3) -> Vector2i:
 	return Vector2i(roundi(pos.x / float(Chunk.SIZE)), roundi(pos.z / float(Chunk.SIZE)))
 
+func add_placeable(placeable : Placeable, pos : Vector3, rot : Vector3) -> void:
+	var c : Chunk = _position_to_chunk.get(_get_chunk_positon_at(pos))
+	c.add_placeable(placeable, pos, rot)
+	
+	
 func get_biome_at(pos : Vector3) -> Biome:
 	var cp : Vector2i = _get_chunk_positon_at(pos)
 	

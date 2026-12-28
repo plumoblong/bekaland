@@ -266,6 +266,7 @@ grow_vertical = 2
 mouse_filter = 1
 
 [node name="Time" type="Label" parent="Alive" unique_id=1436990596]
+visible = false
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -352,7 +353,7 @@ modulate = Color(1, 0.29000002, 0.29000002, 1)
 layout_mode = 1
 offset_left = -106.0
 offset_top = -48.0
-offset_right = -36.0
+offset_right = -70.0
 offset_bottom = -34.0
 mouse_filter = 0
 texture = ExtResource("5_0oc5v")
@@ -363,10 +364,19 @@ stretch_mode = 1
 modulate = Color(0.13, 0.13, 0.13, 1)
 show_behind_parent = true
 layout_mode = 0
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 71.0
-offset_bottom = 15.0
+offset_right = 70.0
+offset_bottom = 14.0
+mouse_filter = 0
+texture = ExtResource("4_ajaei")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Heal" type="TextureRect" parent="Alive/Bars/Health" unique_id=18184335]
+modulate = Color(0.27201414, 0.27201414, 0.27201414, 1)
+show_behind_parent = true
+layout_mode = 1
+offset_right = 70.0
+offset_bottom = 14.0
 mouse_filter = 0
 texture = ExtResource("4_ajaei")
 expand_mode = 1
@@ -375,9 +385,9 @@ stretch_mode = 1
 [node name="HealthTooltip" type="ColorRect" parent="Alive/Bars" unique_id=1008279342]
 layout_mode = 0
 offset_left = -107.0
-offset_top = 1.0
+offset_top = -47.0
 offset_right = -36.0
-offset_bottom = 14.0
+offset_bottom = -34.0
 color = Color(1, 0, 0, 0)
 
 [node name="HungerTooltip" type="ColorRect" parent="Alive/Bars" unique_id=380315440]

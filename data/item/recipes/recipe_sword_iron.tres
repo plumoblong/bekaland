@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://cu5oly6prl8ir"]
+
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="1_d5rnd"]
+[ext_resource type="Resource" uid="uid://wba4pr7n16um" path="res://data/item/wood.tres" id="2_g3dio"]
+[ext_resource type="Resource" uid="uid://dhqrpoaavqcjk" path="res://data/item/iron.tres" id="3_j40qd"]
+[ext_resource type="Resource" uid="uid://c45bj3b8fq17a" path="res://data/item/sword_iron.tres" id="4_pm5jt"]
+[ext_resource type="Script" uid="uid://djebqfw6l21lg" path="res://src/craft_recipe.gd" id="5_lquot"]
+
+[sub_resource type="Resource" id="Resource_sf5a2"]
+script = ExtResource("1_d5rnd")
+item = ExtResource("2_g3dio")
+quantity = 10
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_h3xtn"]
+script = ExtResource("1_d5rnd")
+item = ExtResource("3_j40qd")
+quantity = 10
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_pm5jt"]
+script = ExtResource("1_d5rnd")
+item = ExtResource("4_pm5jt")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[resource]
+script = ExtResource("5_lquot")
+inputs = Array[ExtResource("1_d5rnd")]([SubResource("Resource_sf5a2"), SubResource("Resource_h3xtn")])
+required_station = 3
+output = SubResource("Resource_pm5jt")
+metadata/_custom_type_script = "uid://djebqfw6l21lg"

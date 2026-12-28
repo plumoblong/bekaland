@@ -30,6 +30,17 @@ func get_string() -> String:
 		sq = " x" + str(quantity)
 	return si + sq
 
+func subtract(count : int = 1) -> void:
+	if is_empty():
+		return
+	
+	quantity -= count
+	
+	if is_empty():
+		set_empty()
+		
+	on_refresh.emit()
+
 func add(slot: InventorySlot, count: int = -1) -> int:
 	if slot == null or slot == self:
 		return 0

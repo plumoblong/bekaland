@@ -35,7 +35,6 @@ _T="*uid://dk2sfidme3hr4"
 
 [debug]
 
-settings/stdout/verbose_stdout=true
 file_logging/enable_file_logging=true
 file_logging/log_path="user://log.txt"
 file_logging/max_log_files=1
@@ -756,19 +755,23 @@ common/physics_interpolation=true
 
 [rendering]
 
+occlusion_culling/bvh_build_quality=0
 rendering_device/staging_buffer/block_size_kb=512
 rendering_device/staging_buffer/max_size_mb=256
 textures/canvas_textures/default_texture_filter=0
+driver/threads/thread_model=2
 lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/directional_shadow/size.mobile=1024
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=0
 lights_and_shadows/directional_shadow/16_bits=false
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=0
+reflections/specular_occlusion/enabled=false
 shading/overrides/force_lambert_over_burley=true
 environment/ssao/quality=0
 environment/ssil/quality=0
 scaling_3d/mode=5
 textures/light_projectors/filter=0
+occlusion_culling/occlusion_rays_per_thread=64
 environment/glow/upscale_mode=0
 environment/subsurface_scattering/subsurface_scattering_quality=0
 limits/global_shader_variables/buffer_size=524288

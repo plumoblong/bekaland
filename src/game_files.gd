@@ -218,7 +218,7 @@ func screenshot() -> void:
 	is_screenshoting = false
 
 func get_inventory_path(id : int) -> String:
-	return INVENTORY_DIR + str(id) + ".tres"
+	return INVENTORY_DIR + str(id) + ".res"
 
 func has_inventory(id : int) -> bool:
 	return FileAccess.file_exists(get_inventory_path(id))

@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cvxvo05kv24j1" path="res://scene/crafting_ui.tscn" id="17_4reak"]
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="17_l1uwf"]
 [ext_resource type="PackedScene" uid="uid://bhha50ya005ed" path="res://scene/hotbar_ui.tscn" id="22_pk8el"]
+[ext_resource type="AudioStream" uid="uid://cgfifkw7xhe52" path="res://sound/eat.wav" id="23_k8m7u"]
 [ext_resource type="PackedScene" uid="uid://bvojwsrxi5x5t" path="res://scene/pause.tscn" id="26_n3008"]
 [ext_resource type="Script" uid="uid://b1ivf61k7bc0" path="res://src/attacking.gd" id="28_l1uwf"]
 [ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="29_8ie14"]
@@ -33,7 +34,7 @@ height = 2.8
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_firq0"]
 atlas = ExtResource("7_ihjo1")
-region = Rect2(96, 48, 24, 24)
+region = Rect2(24, 0, 24, 24)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_j3pel"]
 radius = 1.5
@@ -98,7 +99,7 @@ entity = NodePath("..")
 
 [node name="Health" type="Node" parent="." unique_id=370502166 node_paths=PackedStringArray("movement")]
 script = ExtResource("6_oh5ij")
-max_health = 2.0
+max_health = 1.5
 natural_heal = true
 movement = NodePath("../Movement")
 alive = false
@@ -135,6 +136,7 @@ collide_with_areas = true
 
 [node name="Body" type="Sprite3D" parent="." unique_id=1390572212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
 pixel_size = 0.05
 billboard = 2
 shaded = true
@@ -150,9 +152,20 @@ metadata/_custom_type_script = "uid://cyefixq68ujo7"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 shape = SubResource("CapsuleShape3D_g4v7s")
 
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1494508846]
+physics_interpolation_mode = 2
+transform = Transform3D(1, -1.0582551e-15, 0, 1.0582551e-15, 1, 0, 0, 0, 1, 0, 1.730507, 0.1)
+visible = false
+light_color = Color(1, 0.74684954, 0.5548043, 1)
+light_specular = 0.0
+distance_fade_begin = 200.0
+omni_range = 30.0
+omni_attenuation = 0.25
+
 [node name="HeldItem" type="Sprite3D" parent="." unique_id=1229443477]
 physics_interpolation_mode = 2
 transform = Transform3D(1, -1.0582551e-15, 0, 1.0582551e-15, 1, 0, 0, 0, 1, 0, 0, 0.1)
+visible = false
 offset = Vector2(-12, 28)
 pixel_size = 0.04
 billboard = 2
@@ -161,15 +174,6 @@ double_sided = false
 alpha_cut = 2
 texture_filter = 0
 texture = SubResource("AtlasTexture_firq0")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="HeldItem" unique_id=1494508846]
-physics_interpolation_mode = 2
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8313178e-15, 1.730507, 0)
-light_color = Color(1, 0.74684954, 0.5548043, 1)
-light_specular = 0.0
-distance_fade_begin = 200.0
-omni_range = 30.0
-omni_attenuation = 0.25
 
 [node name="UI" parent="." unique_id=90584689 instance=ExtResource("5_s4jxa")]
 
@@ -224,6 +228,13 @@ hurt_sounds = Array[AudioStream]([ExtResource("13_j4wxg")])
 die_sounds = Array[AudioStream]([ExtResource("14_bup7g")])
 hurt_pitch_range = Vector2(0.7, 0.9)
 die_pitch_range = Vector2(0.85, 1)
+
+[node name="FoodSFX" type="AudioStreamPlayer3D" parent="." unique_id=950107521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+stream = ExtResource("23_k8m7u")
+max_db = 0.0
+max_distance = 75.0
+attenuation_filter_cutoff_hz = 20500.0
 
 [node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("15_j4wxg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

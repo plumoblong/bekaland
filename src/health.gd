@@ -15,10 +15,13 @@ const NATURAL_HEAL_COOLDOWN : float = 20.0
 
 var can_natural_heal : bool = false
 var invincible : bool = false
+var pending_heal : float = 0.0 # health still to be added
+var _heal_speed : float = 0.0 # health per second
 
 @export var alive : bool = true
 
 signal damaged(value : float, type : DamageType)
+signal healed(value : float)
 signal died
 signal respawned
 
@@ -33,6 +36,29 @@ var _parent : Node3D
 func _ready() -> void:
 	
 	value = max_health
+
+## Adds amount gradually, at speed health per second. Returns true if the heal was successful
+func heal(amount : float = 0.1, speed : float = 0.2) -> bool:
+	if not alive or amount <= 0.0 or speed <= 0.0 or value + pending_heal >= max_health:
+		return false
+	
+	#if _pending_heal >= 0.0:
+	#	return false
+	
+	pending_heal = minf(pending_heal + amount, max_health - value)
+	_heal_speed = speed * 0.1
+	reset_natural_heal()
+	return true
+
+func _update_healing(delta : float) -> void:
+	if pending_heal <= 0.0 or not alive:
+		return
+	var step : float = minf(_heal_speed * delta, pending_heal)
+	pending_heal -= step
+	var before : float = value
+	value = minf(value + step, max_health)
+	if value > before:
+		healed.emit(value - before)
 
 func hurt(damage : float = 0.0, type : DamageType = DamageType.GENERIC, pos : Vector3 = Vector3.ZERO, knock_power : float = 1.0) -> void:
 	if invincible or not alive: return
@@ -82,6 +108,7 @@ func die() -> void:
 	if alive:
 		alive = false
 		value = 0.0
+		pending_heal = 0.0
 		died.emit()
 
 func respawn() -> void:
@@ -93,7 +120,11 @@ func respawn() -> void:
 func get_ratio() -> float:
 	return value / max_health
 
-func _physics_process(_delta: float) -> void:
+func get_heal_ratio() -> float:
+	return minf(value + pending_heal, max_health) / max_health
+
+func update(delta: float) -> void:
+	_update_healing(delta)
 	if natural_heal: _update_natural_heal()
 
 func _knockback(pos : Vector3 = Vector3.ZERO, power : float = 1.0) -> void:

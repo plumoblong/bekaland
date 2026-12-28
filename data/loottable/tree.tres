@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://brptackfci4hp" path="res://src/loot_table.gd" id="1_rl62m"]
 [ext_resource type="Script" uid="uid://dh0eisfiobd56" path="res://src/loot.gd" id="2_x3ob2"]
 [ext_resource type="Resource" uid="uid://wba4pr7n16um" path="res://data/item/wood.tres" id="3_tc3a1"]
+[ext_resource type="Resource" uid="uid://dutk4xc5o0wdm" path="res://data/item/apple.tres" id="4_x3ob2"]
 
 [sub_resource type="Resource" id="Resource_vbcu4"]
 script = ExtResource("2_x3ob2")
@@ -11,9 +12,17 @@ count_max = 15
 count_min = 10
 metadata/_custom_type_script = "uid://dh0eisfiobd56"
 
+[sub_resource type="Resource" id="Resource_vqisl"]
+script = ExtResource("2_x3ob2")
+item = ExtResource("4_x3ob2")
+count_max = 3
+count_min = 1
+metadata/_custom_type_script = "uid://dh0eisfiobd56"
+
 [resource]
 script = ExtResource("1_rl62m")
 table = Dictionary[ExtResource("2_x3ob2"), float]({
-SubResource("Resource_vbcu4"): 1.0
+SubResource("Resource_vbcu4"): 1.0,
+SubResource("Resource_vqisl"): 0.1
 })
 metadata/_custom_type_script = "uid://brptackfci4hp"
