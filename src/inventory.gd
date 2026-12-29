@@ -31,17 +31,25 @@ func get_hotbar_item(hotbar_slot : int = 0) -> InventorySlot:
 	return slots[h]
 
 func add_item(slot : InventorySlot) -> void:
-	inventory_change.emit()
 	if slot.is_empty():
 		print(slot.get_string(), " is empty i cannot accept it")
 		return
 
-	for i : int in slots.size():
-		if slots[i].is_empty() or slots[i].item == slot.item:
-			if not slots[i].is_full():
-				slots[i].add(slot)
+	# first pass: top up existing stacks of this item
+	for s : InventorySlot in slots:
+		if slot.is_empty():
+			break
+		if not s.is_empty() and s.item == slot.item:
+			s.add(slot)
 
-	
+	# second pass: put whatever is left into empty slots
+	for s : InventorySlot in slots:
+		if slot.is_empty():
+			break
+		if s.is_empty():
+			s.add(slot)
+
+	inventory_change.emit()
 	
 func remove_item(item : Item, count : int = 1) -> void:
 	if item == null or count <= 0:

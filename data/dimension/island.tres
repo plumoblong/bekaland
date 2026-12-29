@@ -32,5 +32,5 @@ bumpiness = 0.03
 biomes = Array[ExtResource("1_pwugs")]([ExtResource("2_jhniw"), ExtResource("5_f3j10"), ExtResource("3_babxy"), ExtResource("5_1m5l2"), ExtResource("7_l71pl")])
 play_ambience = true
 sky_gradient = SubResource("Gradient_p1ry8")
-minimal_light = 0.01
+minimal_light = 0.03
 metadata/_custom_type_script = "uid://d25nqlla4trm1"

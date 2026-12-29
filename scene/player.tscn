@@ -22,9 +22,15 @@
 [ext_resource type="Script" uid="uid://cyefixq68ujo7" path="res://src/rotating_sprite.gd" id="17_l1uwf"]
 [ext_resource type="PackedScene" uid="uid://bhha50ya005ed" path="res://scene/hotbar_ui.tscn" id="22_pk8el"]
 [ext_resource type="AudioStream" uid="uid://cgfifkw7xhe52" path="res://sound/eat.wav" id="23_k8m7u"]
+[ext_resource type="Script" uid="uid://di0a6bvk3y24i" path="res://src/environment_sfx.gd" id="24_qucqc"]
+[ext_resource type="AudioStream" uid="uid://p1i53v53adbx" path="res://sound/chop_0.wav" id="25_h3knh"]
+[ext_resource type="AudioStream" uid="uid://dafb4he6udeor" path="res://sound/chop_4.wav" id="25_xsw3c"]
 [ext_resource type="PackedScene" uid="uid://bvojwsrxi5x5t" path="res://scene/pause.tscn" id="26_n3008"]
+[ext_resource type="AudioStream" uid="uid://mepge5lkbh8h" path="res://sound/chop_1.wav" id="26_wpsxb"]
+[ext_resource type="AudioStream" uid="uid://bs7w7pl4hbp6k" path="res://sound/chop_2.wav" id="27_rt08c"]
+[ext_resource type="AudioStream" uid="uid://tjd0v3w7gsb3" path="res://sound/chop_3.wav" id="28_6vs06"]
 [ext_resource type="Script" uid="uid://b1ivf61k7bc0" path="res://src/attacking.gd" id="28_l1uwf"]
-[ext_resource type="Texture2D" uid="uid://cf4n60u1hmsh2" path="res://images/pig.png" id="29_8ie14"]
+[ext_resource type="AudioStream" uid="uid://dtcrbwheupjss" path="res://sound/punch.wav" id="30_4uieu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_asjm7"]
 size = Vector3(0.5, 0.5, 5)
@@ -68,7 +74,6 @@ script = ExtResource("3_fvtld")
 move_speed = 25.0
 jump_speed = 8.0
 water_margin = 0.75
-noclip_mode = true
 
 [node name="InventoryManager" type="Node" parent="." unique_id=1104471879 node_paths=PackedStringArray("inventory_ui", "hotbar_ui", "crafting_ui", "crafting_manager", "ui")]
 script = ExtResource("8_g2vtq")
@@ -88,6 +93,7 @@ crafting_ui = NodePath("../CraftingUI")
 
 [node name="Attacking" type="Node" parent="." unique_id=339132143 node_paths=PackedStringArray("cooldown_timer")]
 script = ExtResource("28_l1uwf")
+attacking_cooldown = 0.25
 cooldown_timer = NodePath("../AttackCooldownTimer")
 
 [node name="Ambience" parent="." unique_id=1224693037 instance=ExtResource("16_bup7g")]
@@ -101,6 +107,8 @@ entity = NodePath("..")
 script = ExtResource("6_oh5ij")
 max_health = 1.5
 natural_heal = true
+natural_heal_rate = 48
+invincibility_time = 0.05
 movement = NodePath("../Movement")
 alive = false
 
@@ -236,36 +244,19 @@ max_db = 0.0
 max_distance = 75.0
 attenuation_filter_cutoff_hz = 20500.0
 
-[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("15_j4wxg")]
+[node name="EnvironmentSFX" type="AudioStreamPlayer3D" parent="." unique_id=680690684]
+top_level = true
+panning_strength = 0.5
+script = ExtResource("24_qucqc")
+destroy_sfx = Array[AudioStream]([ExtResource("25_h3knh"), ExtResource("26_wpsxb"), ExtResource("27_rt08c"), ExtResource("28_6vs06"), ExtResource("25_xsw3c")])
+punch_sfx = Array[AudioStream]([ExtResource("30_4uieu")])
+place_sfx = Array[AudioStream]([ExtResource("27_rt08c")])
+
+[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement", "health") instance=ExtResource("15_j4wxg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 movement = NodePath("../Movement")
-
-[node name="Node3D" type="Node3D" parent="." unique_id=636023292]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
-top_level = true
-visible = false
-
-[node name="Body2" type="Sprite3D" parent="Node3D" unique_id=1727027450]
-pixel_size = 0.05
-billboard = 1
-shaded = true
-texture_filter = 0
-texture = ExtResource("16_xsw3c")
-hframes = 3
-script = ExtResource("17_l1uwf")
-color = Color(0, 1, 0.033422947, 1)
-metadata/_custom_type_script = "uid://cyefixq68ujo7"
-
-[node name="Body3" type="Sprite3D" parent="Node3D" unique_id=550773637]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.056644, 0, 0)
-pixel_size = 0.05
-billboard = 1
-shaded = true
-texture_filter = 0
-texture = ExtResource("29_8ie14")
-hframes = 3
-script = ExtResource("17_l1uwf")
-metadata/_custom_type_script = "uid://cyefixq68ujo7"
+health = NodePath("../Health")
+step_speed = 0.8
 
 [connection signal="hotbar_slot_selected" from="InventoryManager" to="." method="_on_inventory_manager_hotbar_slot_selected"]
 [connection signal="attack_successful" from="Attacking" to="." method="_on_attack_successful"]

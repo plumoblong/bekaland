@@ -9,6 +9,6 @@ region = Rect2(24, 120, 24, 24)
 
 [resource]
 script = ExtResource("2_m6fyg")
-name = "Iron"
+name = "Iron Ingot"
 icon = SubResource("AtlasTexture_ycr1k")
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

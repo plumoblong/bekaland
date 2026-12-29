@@ -6,9 +6,9 @@
 render_priority = 1
 transparency = 4
 cull_mode = 2
-albedo_color = Color(0.61960787, 0.96862745, 1, 0.7764706)
+albedo_color = Color(0.7805979, 0.82160765, 1, 0.61960787)
 albedo_texture = ExtResource("1_vpold")
 metallic_specular = 0.0
-uv1_scale = Vector3(16, 16, 16)
+uv1_scale = Vector3(8, 8, 8)
 uv1_triplanar_sharpness = 150.0
 texture_filter = 0

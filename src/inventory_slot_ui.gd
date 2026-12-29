@@ -94,7 +94,7 @@ func _handle_mouse_inventory(e : MouseButton) -> void:
 		
 		MOUSE_BUTTON_WHEEL_UP:
 			if scroll:
-				slot.add(slot, 1)
+				slot.add(_C.slot, 1)
 			
 		MOUSE_BUTTON_RIGHT:
 			slot.add(_C.slot, 1)
@@ -105,15 +105,15 @@ func _handle_mouse_inventory(e : MouseButton) -> void:
 					return
 				
 				slot.add(_C.slot)
-				_C.slot.set_empty()
+				_on_mouse_entered()
+				
+			elif not _C.slot.is_empty() and _C.slot.item != slot.item:
+				slot.swap(_C.slot)
 				_on_mouse_entered()
 				
 			else:
-				if _C.slot.is_full():
-					return
-
-				var s : int = _C.slot.add(slot)
-				if s: slot.set_empty()
+				# cursor is empty or holds the same item: take as much as fits
+				_C.slot.add(slot)
 			
 func _on_mouse_entered() -> void:
 	selected = true

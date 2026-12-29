@@ -21,10 +21,11 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kh3jc"]
 height = 3.0
 
-[node name="Ghoul" type="CharacterBody3D" unique_id=976747291 node_paths=PackedStringArray("wander_timer", "health", "status_effects", "attacking", "sprite", "movement", "loot_spawner", "hitbox")]
+[node name="Ghoul" type="CharacterBody3D" unique_id=976747291 node_paths=PackedStringArray("sfx", "wander_timer", "health", "status_effects", "attacking", "sprite", "movement", "loot_spawner", "hitbox")]
 collision_layer = 138
 collision_mask = 138
 script = ExtResource("1_pw261")
+sfx = NodePath("EntitySFX")
 wander_timer = NodePath("Timer")
 health = NodePath("Health")
 status_effects = NodePath("StatusEffects")
@@ -66,7 +67,7 @@ script = ExtResource("4_0n578")
 color = Color(0.35796, 0.38, 0.1596, 1)
 death_anim_final_color = Color(0.34509805, 0, 0, 0)
 
-[node name="Eyes" type="Sprite3D" parent="." unique_id=383542653]
+[node name="Eyes" type="Sprite3D" parent="." unique_id=383542653 node_paths=PackedStringArray("link")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4803239, 0)
 offset = Vector2(0, 2)
 pixel_size = 0.05
@@ -77,7 +78,7 @@ texture_filter = 0
 texture = ExtResource("5_sj55t")
 hframes = 3
 script = ExtResource("4_0n578")
-death_anim_final_color = Color(0.34509805, 0, 0, 0)
+link = NodePath("../Sprite")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=93686593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -103,10 +104,11 @@ script = ExtResource("8_ysr33")
 random_position_radius = 0.25
 metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
 
-[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("9_jl0n1")]
+[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement", "health") instance=ExtResource("9_jl0n1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09706539, 0)
 max_db = -15.0
 movement = NodePath("../Movement")
+health = NodePath("../Health")
 step_speed = 1.5
 
 [node name="IdleSFXTimer" type="Timer" parent="." unique_id=1063787696]
@@ -121,6 +123,7 @@ texture = ExtResource("10_qhqle")
 
 [node name="EntitySFX" parent="." unique_id=6241287 node_paths=PackedStringArray("health", "idle_sound_timer") instance=ExtResource("12_0n578")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9860021, 0)
+volume_db = -10.0
 health = NodePath("../Health")
 idle_sound_timer = NodePath("../IdleSFXTimer")
 idle_sounds = Array[AudioStream]([ExtResource("13_ysr33"), ExtResource("14_jl0n1")])

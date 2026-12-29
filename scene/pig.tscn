@@ -93,10 +93,11 @@ loot = SubResource("Resource_g4v7s")
 random_position_radius = 0.25
 metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
 
-[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement") instance=ExtResource("10_xiwou")]
+[node name="FootstepSFX" parent="." unique_id=1898182885 node_paths=PackedStringArray("movement", "health") instance=ExtResource("10_xiwou")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 max_db = -15.0
 movement = NodePath("../Movement")
+health = NodePath("../Health")
 step_speed = 1.5
 
 [node name="EntitySFX" parent="." unique_id=6241287 node_paths=PackedStringArray("health", "idle_sound_timer") instance=ExtResource("10_sewpc")]

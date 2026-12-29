@@ -6,6 +6,6 @@
 [node name="EntitySFX" type="AudioStreamPlayer3D" unique_id=6241287]
 stream = ExtResource("1_v7xmp")
 max_db = 0.0
-max_distance = 75.0
+max_distance = 100.0
 attenuation_filter_cutoff_hz = 20500.0
 script = ExtResource("2_cmvyu")

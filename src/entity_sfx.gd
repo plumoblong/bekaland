@@ -22,10 +22,10 @@ enum SoundType {
 func _ready() -> void:
 	attenuation_filter_cutoff_hz = 20500.0
 	doppler_tracking = AudioStreamPlayer3D.DOPPLER_TRACKING_PHYSICS_STEP
-	health.damaged.connect(_play_hurt_sound)
-	health.died.connect(_play_die_sound)
+	health.damaged.connect(play_hurt_sound)
+	health.died.connect(play_die_sound)
 	if idle_sound_timer:
-		idle_sound_timer.timeout.connect(_play_idle_sound)
+		idle_sound_timer.timeout.connect(play_idle_sound)
 		idle_sound_timer.start(5.0)
 	
 func start_sound(type : SoundType, pitch : float = 1.0, distance : float = 50.0) -> void:
@@ -59,14 +59,14 @@ func _pause_timer() -> void:
 	await get_tree().create_timer(4.0).timeout
 	idle_sound_timer.paused = false
 
-func _play_hurt_sound(_value : float, _type : Health.DamageType) -> void:
+func play_hurt_sound(_value : float, _type : Health.DamageType) -> void:
 	start_sound(SoundType.HURT)
 	
-func _play_idle_sound() -> void:
+func play_idle_sound() -> void:
 	start_sound(SoundType.IDLE)
 	idle_sound_timer.start(randf_range(idle_time_range.x, idle_time_range.y))
 
-func _play_die_sound() -> void:
+func play_die_sound() -> void:
 	start_sound(SoundType.DIE)
 
 func _pick_stream(type : SoundType) -> AudioStream:

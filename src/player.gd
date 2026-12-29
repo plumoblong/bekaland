@@ -20,12 +20,13 @@ class_name Player
 @onready var crafting_manager : CraftingManager = get_node("CraftingManager")
 
 @onready var eat_sfx : AudioStreamPlayer3D = get_node("FoodSFX")
+@onready var env_sfx : EnvSFX = get_node("EnvironmentSFX")
 
 const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.5, -0.5, -0.8)
 
 const MOUSE_SENSITIVITY : float = 0.0025
  
-const CAMERA_BOB_SPEED : float = 8.0
+const CAMERA_BOB_SPEED : float = 9.0
 const CAMERA_BOB_HEIGHT : float = 0.2
 
 const CAMERA_FOV_NORMAL : float = 90.0
@@ -153,7 +154,9 @@ func _process(delta: float) -> void:
 	movement.noclip_mode = _T.get_debug_value("noclip")
 		
 func _handle_placing() -> void:
+	env_sfx.play_place_sfx(_ray_point)
 	held_item.place_item(_ray_point, placeable_ghost.rotation)
+	
 	if held_item.is_empty(): 
 		_reset_held_item_things()
 
@@ -176,11 +179,9 @@ func _update_ghost() -> void:
 		
 	var i : Item = held_item.item
 	
-	if not i.place_ghost_visible:
-		placeable_ghost.hide()
-		#return
+	if  i.place_ghost_visible:
+		placeable_ghost.show()
 	
-	placeable_ghost.show()
 	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
 	placeable_ghost.rotation = _ray_norm if i.place_snap_to_normal else rotation
 	placeable_ghost.scale = i.place_ghost_size
@@ -235,13 +236,18 @@ func _on_attack_successful(object: Node3D) -> void:
 	
 	ui.set_last_health(object.health.get_ratio())
 	
+	if object.is_in_group(_G.GROUP_ENTITY):
+		env_sfx.play_punch_sfx(_ray_point)
+	else:
+		env_sfx.play_destroy_sfx(_ray_point)
+	
 func _update_camera(delta : float) -> void:
 	var fov : float = CAMERA_FOV_ZOOM if Input.is_action_pressed("zoom") and can_control else CAMERA_FOV_NORMAL
 	
 	camera.fov = fov
 	camera.far = _camera_distance if not movement.noclip_mode else 10000.0
 	
-	var b : float = (CAMERA_BOB_SPEED * (movement.move_speed / 20.0)) * movement.movement_mult
+	var b : float = (CAMERA_BOB_SPEED * health.get_heal_ratio()) * movement.movement_mult
 	
 	_camera_can_move_mult = float(movement.is_moving() and is_on_floor()) * CAMERA_BOB_HEIGHT
 	_camera_movement_mult = lerpf(_camera_movement_mult, _camera_can_move_mult, delta * 8.0)
@@ -427,18 +433,18 @@ func _handle_interacting() -> void:
 				inv_manager.open_container_ui(_current_interact_parent)
 		"enter_cave":
 			_traveling = true
-			#_G.loading_screen.activate("Entering the Mines...")
+			_G.loading_screen.activate("Entering the Caves...")
 			_G.generation.set_dimension(Generation.WorldType.CAVE)
 			_interacting_with_portal = true
 		_:
 			_traveling = true
-			#_G.loading_screen.activate("Entering the Island")
+			_G.loading_screen.activate("Entering the Island...")
 			_G.generation.set_dimension(Generation.WorldType.ISLAND)
 			_interacting_with_portal = true
 			
 	
 	if _interacting_with_portal:
-		await get_tree().create_timer(0.2).timeout
+		await get_tree().create_timer(1.0).timeout
 		
 		global_position.y = _G.generation.get_height_xz(global_position.x, global_position.z) + 1.0
 		_G.loading_screen.dectivate()

@@ -20,6 +20,9 @@ func _ready() -> void:
 
 func can_attack() -> bool:
 	return _can_attack
+
+func get_cooldown_progress() -> float:
+	return cooldown_timer.time_left / attacking_cooldown
 	
 func attack(object : Node3D, item : Item = null) -> void:
 	
@@ -31,12 +34,16 @@ func attack(object : Node3D, item : Item = null) -> void:
 		if object.is_in_group(_G.GROUP_DESTROYABLE):
 			#var o : WorldDestroyable = object as WorldDestroyable
 			object.damage_with_item(item)
+			await object.health.damaged
 			attack_successful.emit(object)
 			
 		elif object.is_in_group(_G.GROUP_ENTITY):
 			#var o : CharacterEntity = object as CharacterEntity
 			object.health.hurt_with_item(item, _get_damage_type(item), get_damage(item), get_parent().global_position)
+			await object.health.damaged
 			attack_successful.emit(object)
+	else:
+		return
 		
 	cooldown_timer.start(attacking_cooldown)
 	_can_attack = false

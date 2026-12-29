@@ -9,13 +9,13 @@
 [sub_resource type="Resource" id="Resource_4vx8p"]
 script = ExtResource("1_dlegy")
 item = ExtResource("2_dlegy")
-quantity = 5
+quantity = 4
 metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [sub_resource type="Resource" id="Resource_8xsq6"]
 script = ExtResource("1_dlegy")
 item = ExtResource("3_4vx8p")
-quantity = 2
+quantity = 1
 metadata/_custom_type_script = "uid://owxpkers3g4w"
 
 [sub_resource type="Resource" id="Resource_n0eo0"]

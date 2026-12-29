@@ -7,11 +7,12 @@ var _is_attacking : bool = false
 
 @export var aggro_distance : float = 30.0
 @export var aggro_move_speed : float = 12.0
-@export var attack_distance : float = 5.0
 #@export var rot_speed_min : float = 1.5
 #@export var rot_speed_max : float = 3.0
 
 var _normal_move_speed : float
+
+@export var sfx : EntitySFX
 
 #var _rot_speed : float
 
@@ -30,10 +31,12 @@ func enemy_update(delta: float) -> void:
 		rotate_to(_G.game.player.global_position, 4.0 * delta)
 	else:
 		_has_aggro = distance_to_player < aggro_distance
+		if sfx:
+			sfx.play_idle_sound()
 	
-	_is_attacking = distance_to_player < attack_distance
+	_is_attacking = distance_to_player < attacking.attack_range
 	
-	if _is_attacking:
+	if _is_attacking and health.alive:
 		attacking.attack(_G.game.player)
 	
 	var is_moving : bool = is_wandering() if not _has_aggro else true

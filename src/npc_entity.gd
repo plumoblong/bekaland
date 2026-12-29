@@ -56,7 +56,7 @@ func _npc_update(delta : float) -> void:
 		_despawn()
 		
 	status_effects.update_effects(delta)
-	movement.update(delta)
+	if health.alive: movement.update(delta)
 
 func _despawn() -> void:
 	_T.echo(name + " despawned at " + str(global_position))
@@ -76,6 +76,8 @@ func _on_died() -> void:
 		loot_spawner.create(velocity.normalized() * Vector3(-2.0, 1.0, -2.0))
 		
 	disable_hitbox()
+	if sprite:
+		if sprite is RotatingSprite: sprite.active_death_anim = true
 	npc_died.emit()
 	await get_tree().create_timer(1.0).timeout
 	queue_free.call_deferred()

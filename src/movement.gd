@@ -157,4 +157,4 @@ func can_footstep_sfx_play() -> bool:
 	return is_moving() and _parent.is_on_floor()
 
 func get_footstep_sfx_pitch() -> float:
-	return move_speed * movement_mult / 24.0
+	return move_speed * movement_mult / 20.0

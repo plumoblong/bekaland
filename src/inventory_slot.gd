@@ -109,3 +109,16 @@ func set_empty() -> void:
 	quantity = 0
 	item = null
 	on_refresh.emit()
+
+# trades contents with another slot (the slot objects stay where they are)
+func swap(other: InventorySlot) -> void:
+	var other_item : Item = other.item
+	var other_quantity : int = other.quantity
+
+	other.item = item
+	other.quantity = quantity
+	item = other_item
+	quantity = other_quantity
+
+	other.on_refresh.emit()
+	on_refresh.emit()
