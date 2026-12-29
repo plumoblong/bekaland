@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b1hq3v0v2d4ye"]
+
+[ext_resource type="Texture2D" uid="uid://8gmp57srsh6b" path="res://images/items.png" id="1_6h81t"]
+[ext_resource type="Script" uid="uid://bgtjxmfdy52l3" path="res://src/item.gd" id="2_lq68i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h81t"]
+atlas = ExtResource("1_6h81t")
+region = Rect2(24, 24, 24, 24)
+
+[resource]
+script = ExtResource("2_lq68i")
+name = "Wood Floor"
+icon = SubResource("AtlasTexture_6h81t")
+placeable_id = 11
+placement_type = "floor"
+place_ghost_size = Vector3(5, 3, 5)
+metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

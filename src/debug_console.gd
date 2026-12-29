@@ -121,18 +121,22 @@ func execute_command(cmd: String, args: Array) -> void:
 			_debug_values["world_timescale"] = float(args[0])
 		"render_mode":                  # int in range of 0 - 4
 			get_viewport().debug_draw = clampi(int(args[0]), 0, 4)
-		"give_item":                    # item name in files, count
+		"give":                    # item name in files, count
 			
-			if args.size() != 2:
-				_T.echo("give_item requires 2 parameters, " + str(args.size()) + " was submitted. returning", true)
-				return
+			#if args.size() != 1 or args.size() != 2:
+			#	_T.echo("give_item requires 1 or 2 parameter, " + str(args.size()) + " was submitted. returning", true)
+			#	return
 				
 			if _give_item_inventory == null:
 				_T.echo("no inventory is set. returning", true)
 				return
 			
-			var item : String = args[0]
-			var count : int = int(args[1])
+			var item : String = "wood"
+			if args.size() > 0:
+				item = args[0]
+			var count : int = 1
+			if args.size() > 1:
+				count = int(args[1])
 			
 			_handle_give_item(item, count)
 			

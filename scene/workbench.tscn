@@ -38,7 +38,7 @@ metadata/_custom_type_script = "uid://qwupevcwmad0"
 [node name="Body" type="Node3D" parent="." unique_id=1342257868]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=195148247]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.886435e-08, 0.88608396, -0.08000004)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.886435e-08, 0.38608396, 8.3848834e-05)
 material_override = ExtResource("2_008yh")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
@@ -46,7 +46,7 @@ visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=697198250]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000017, 0.39999998, -0.48)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000017, -0.100000024, -0.3999161)
 material_override = ExtResource("2_008yh")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
@@ -54,7 +54,7 @@ visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Body" unique_id=865770342]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000005, 0.39999998, 0.42000008)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000005, -0.100000024, 0.500084)
 material_override = ExtResource("2_008yh")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
@@ -62,7 +62,7 @@ visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Body" unique_id=1509987527]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6999999, 0.39999998, -0.4800001)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6999999, -0.100000024, -0.39991623)
 material_override = ExtResource("2_008yh")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
@@ -70,7 +70,7 @@ visibility_range_fade_mode = 1
 mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="Body" unique_id=354580016]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, 0.39999998, 0.41999996)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, -0.100000024, 0.50008386)
 material_override = ExtResource("2_008yh")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0

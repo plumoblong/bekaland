@@ -67,6 +67,8 @@ Pickup=""
 Station="Used for crafting stations"
 CanPlace=""
 Interactable="Player can press a button to perform an action"
+floor=""
+terrain=""
 
 [gui]
 
@@ -739,6 +741,7 @@ pointing/emulate_touch_from_mouse=true
 3d_physics/layer_8="Water"
 3d_physics/layer_9="Crafting Stations"
 3d_physics/layer_10="Interactable"
+3d_physics/layer_11="Placement Overrides"
 
 [physics]
 

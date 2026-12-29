@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bcede82v2aigt"]
+
+[ext_resource type="Script" uid="uid://qwupevcwmad0" path="res://src/placeable.gd" id="1_hj2pn"]
+[ext_resource type="Resource" uid="uid://cpjywkm7eycrl" path="res://data/item/wood_wall.tres" id="2_37aa6"]
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="3_fssca"]
+[ext_resource type="Texture2D" uid="uid://can81lqwfylyq" path="res://texture/grass_1.png" id="4_hj2pn"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_0uqxv"]
+[ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_oiu61"]
+[ext_resource type="Script" uid="uid://d14tdtyahqu8j" path="res://src/placement_override.gd" id="7_paj0u"]
+
+[sub_resource type="Resource" id="Resource_qb0rl"]
+script = ExtResource("3_fssca")
+item = ExtResource("2_37aa6")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwe3b"]
+albedo_color = Color(0.4392157, 0.27058825, 0.14509805, 1)
+albedo_texture = ExtResource("4_hj2pn")
+metallic_specular = 0.0
+uv1_scale = Vector3(2, 0.5, 2)
+texture_filter = 0
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = SubResource("StandardMaterial3D_rwe3b")
+size = Vector3(5, 3, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wyqp5"]
+size = Vector3(5, 3, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hj2pn"]
+size = Vector3(5, 5, 1)
+
+[node name="WoodFloor" type="StaticBody3D" unique_id=71678399 node_paths=PackedStringArray("health", "hitbox", "body", "item_spawner") groups=["Destroyable", "floor"]]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_hj2pn")
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+item_spawner = NodePath("LootSpawner")
+item_spawner_slot = SubResource("Resource_qb0rl")
+material = 1
+shake_strength = 0.1
+metadata/_custom_type_script = "uid://qwupevcwmad0"
+
+[node name="Body" type="Node3D" parent="." unique_id=621733935]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=237326217]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Health" type="Node" parent="." unique_id=230353616]
+script = ExtResource("5_0uqxv")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=394488016]
+shape = SubResource("BoxShape3D_wyqp5")
+
+[node name="LootSpawner" type="Node3D" parent="." unique_id=1022798997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7873597, 0)
+script = ExtResource("6_oiu61")
+metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
+
+[node name="PlacementOverrides" type="Node3D" parent="." unique_id=1847734611]
+
+[node name="PlacementOverride" type="Area3D" parent="PlacementOverrides" unique_id=1894603652 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+script = ExtResource("7_paj0u")
+override_type = "floor"
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/PlacementOverride" unique_id=666697082]
+shape = SubResource("BoxShape3D_wyqp5")
+
+[node name="PlacementOverride2" type="Area3D" parent="PlacementOverrides" unique_id=550364361 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
+script = ExtResource("7_paj0u")
+override_type = "floor"
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/PlacementOverride2" unique_id=1552074949]
+shape = SubResource("BoxShape3D_wyqp5")
+
+[node name="PlacementOverride3" type="Area3D" parent="PlacementOverrides" unique_id=19043866 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+script = ExtResource("7_paj0u")
+override_type = "floor"
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/PlacementOverride3" unique_id=1579050415]
+shape = SubResource("BoxShape3D_wyqp5")
+
+[node name="PlacementOverride4" type="Area3D" parent="PlacementOverrides" unique_id=1290191669 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+script = ExtResource("7_paj0u")
+override_type = "floor"
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/PlacementOverride4" unique_id=316075668]
+shape = SubResource("BoxShape3D_wyqp5")
+
+[node name="Area3D2" type="Area3D" parent="PlacementOverrides" unique_id=317255913 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -3)
+script = ExtResource("7_paj0u")
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D2" unique_id=102018108]
+shape = SubResource("BoxShape3D_hj2pn")
+
+[node name="Area3D3" type="Area3D" parent="PlacementOverrides" unique_id=375726491 node_paths=PackedStringArray("shape")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 2.5, 0)
+script = ExtResource("7_paj0u")
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D3" unique_id=563548550]
+shape = SubResource("BoxShape3D_hj2pn")
+
+[node name="Area3D4" type="Area3D" parent="PlacementOverrides" unique_id=643802762 node_paths=PackedStringArray("shape")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -9.685755e-08, 2.5, 2.9999998)
+script = ExtResource("7_paj0u")
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D4" unique_id=1191580517]
+shape = SubResource("BoxShape3D_hj2pn")
+
+[node name="Area3D5" type="Area3D" parent="PlacementOverrides" unique_id=1511060877 node_paths=PackedStringArray("shape")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -3, 2.5, -1.7881393e-07)
+script = ExtResource("7_paj0u")
+shape = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://d14tdtyahqu8j"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D5" unique_id=2136375854]
+shape = SubResource("BoxShape3D_hj2pn")

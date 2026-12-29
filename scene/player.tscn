@@ -72,7 +72,7 @@ submerge_offset = 1.65
 [node name="Movement" type="Node" parent="." unique_id=333707162]
 script = ExtResource("3_fvtld")
 move_speed = 25.0
-jump_speed = 8.0
+jump_speed = 9.0
 water_margin = 0.75
 
 [node name="InventoryManager" type="Node" parent="." unique_id=1104471879 node_paths=PackedStringArray("inventory_ui", "hotbar_ui", "crafting_ui", "crafting_manager", "ui")]
@@ -95,6 +95,7 @@ crafting_ui = NodePath("../CraftingUI")
 script = ExtResource("28_l1uwf")
 attacking_cooldown = 0.25
 cooldown_timer = NodePath("../AttackCooldownTimer")
+attack_range = 8.0
 
 [node name="Ambience" parent="." unique_id=1224693037 instance=ExtResource("16_bup7g")]
 
@@ -138,8 +139,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5)
 shape = SubResource("BoxShape3D_asjm7")
 
 [node name="Ray" type="RayCast3D" parent="Head/Camera3D" unique_id=1886539879]
-target_position = Vector3(0, 0, -7)
+target_position = Vector3(0, 0, -8)
 collision_mask = 8
+collide_with_areas = true
+
+[node name="PlacementRay" type="RayCast3D" parent="Head/Camera3D" unique_id=1136831121]
+target_position = Vector3(0, 0, -8)
+collision_mask = 1024
 collide_with_areas = true
 
 [node name="Body" type="Sprite3D" parent="." unique_id=1390572212]

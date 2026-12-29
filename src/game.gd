@@ -49,7 +49,8 @@ enum Placeables {
 	FLOWER = 7,
 	GLOW_FLOWER = 8,
 	WOOD_CHEST = 9,
-	GRAVE = 10
+	GRAVE = 10,
+	WOOD_FLOOR = 11,
 }
 
 enum EntityType {
