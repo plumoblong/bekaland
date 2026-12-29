@@ -6,7 +6,6 @@
 [ext_resource type="Material" uid="uid://blkrh86417w3v" path="res://material/wood.tres" id="3_jflfs"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_ymb6k"]
 [ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_ymb6k"]
-[ext_resource type="Script" uid="uid://d14tdtyahqu8j" path="res://src/placement_override.gd" id="7_k42ud"]
 
 [sub_resource type="Resource" id="Resource_qb0rl"]
 script = ExtResource("2_qb0rl")
@@ -50,78 +49,3 @@ shape = SubResource("BoxShape3D_jci35")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7873597, 0)
 script = ExtResource("6_ymb6k")
 metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
-
-[node name="PlacementOverrides" type="Node3D" parent="." unique_id=1847734611]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
-
-[node name="Area3D" type="Area3D" parent="PlacementOverrides" unique_id=858665599 node_paths=PackedStringArray("shape")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.5, 0)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D" unique_id=1431590325]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D7" type="Area3D" parent="PlacementOverrides" unique_id=241816154 node_paths=PackedStringArray("shape")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D7" unique_id=458165531]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D8" type="Area3D" parent="PlacementOverrides" unique_id=172040316 node_paths=PackedStringArray("shape")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, 0)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D8" unique_id=1650806294]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D2" type="Area3D" parent="PlacementOverrides" unique_id=1080347283 node_paths=PackedStringArray("shape")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2.5, 0)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D2" unique_id=16077299]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D3" type="Area3D" parent="PlacementOverrides" unique_id=1771810646 node_paths=PackedStringArray("shape")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 2.5, -3)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D3" unique_id=2033294178]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D4" type="Area3D" parent="PlacementOverrides" unique_id=1560229671 node_paths=PackedStringArray("shape")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 2.5, -3)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D4" unique_id=1994781865]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D5" type="Area3D" parent="PlacementOverrides" unique_id=1959340081 node_paths=PackedStringArray("shape")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3, 2.5, 3)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D5" unique_id=807632430]
-shape = SubResource("BoxShape3D_jci35")
-
-[node name="Area3D6" type="Area3D" parent="PlacementOverrides" unique_id=1053469584 node_paths=PackedStringArray("shape")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 2.5, 3)
-script = ExtResource("7_k42ud")
-shape = NodePath("CollisionShape3D")
-metadata/_custom_type_script = "uid://d14tdtyahqu8j"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementOverrides/Area3D6" unique_id=1034847286]
-shape = SubResource("BoxShape3D_jci35")

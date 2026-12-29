@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://dotl6qkacxaok"]
-
-[ext_resource type="Script" uid="uid://d14tdtyahqu8j" path="res://src/placement_override.gd" id="1_qybo1"]
-
-[node name="PlacementOverride" type="Area3D" unique_id=800758643]
-collision_layer = 1024
-collision_mask = 1024
-script = ExtResource("1_qybo1")

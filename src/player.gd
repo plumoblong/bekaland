@@ -41,11 +41,6 @@ var last_cave_entrance_position : Vector3
 
 const RESPAWN_TIME : float = 10.0
 
-# overlap check when placing
-const PLACE_MARGIN : float = 0.1 # how far something may clip in from the sides
-const PLACE_GROUND_TOLERANCE : float = 0.25 # ignored height above the surface, for uneven ground
-const PLACE_SNAP_CHECK_SCALE : float = 0.5 # snapped pieces only check their core, so corners can join
-
 var can_control : bool = false 
 
 var selected_hotbar : int = 0
@@ -56,11 +51,6 @@ var held_item : InventorySlot
 
 var _ray_point : Vector3 = Vector3.ZERO
 var _ray_norm : Vector3 = Vector3.ZERO
-
-# where the held item will be placed (without the ghost's visual offset)
-var _has_placement : bool = false
-var _place_position : Vector3 = Vector3.ZERO
-var _place_rotation : Vector3 = Vector3.ZERO
 
 var _spawn_position : Vector3 = Vector3.ZERO
 var queued_spawn_position : Vector3
@@ -122,17 +112,23 @@ func _physics_process(delta: float) -> void:
 			_handle_drop()
 			status_effects.update_effects(delta)
 			
-			_update_placement()
-			
 			if Input.is_action_just_pressed("place"):
 				_handle_item_use()
+			
+			if place_ray.is_colliding():
+				_ray_point = place_ray.get_collision_point()
+				_ray_norm = place_ray.get_collision_normal()
+				
+				_update_ghost()
+			else:
+				placeable_ghost.hide()
 			
 			if ray.is_colliding():
 				if Input.is_action_pressed("attack"):
 					_handle_attack()
 		else:
 			movement.wish_dir = Vector2.ZERO
-			_clear_placement()
+			placeable_ghost.hide()
 	
 	update_entity(delta)
 	_update_boundaries()
@@ -161,137 +157,79 @@ func _process(delta: float) -> void:
 	movement.noclip_mode = _T.get_debug_value("noclip")
 		
 func _handle_placing() -> void:
-	env_sfx.play_place_sfx(_place_position)
-	held_item.place_item(_place_position, _place_rotation)
-	_has_placement = false
+	env_sfx.play_place_sfx(_ray_point)
+	held_item.place_item(placeable_ghost.global_position, placeable_ghost.rotation)
+	
+	if held_item.is_empty(): 
+		_reset_held_item_things()
 
 func _update_boundaries() -> void:
 	if global_position.y < -200.0:
 		global_position.y = 200.0
 
-func _clear_placement() -> void:
-	_has_placement = false
-	placeable_ghost.hide()
+func _can_place() -> bool:
+	var c : Node3D = ray.get_collider()
+	#print(c.name)
+	if c:
+		#if c is PlacementOverride:
+		#	if not held_item.is_empty():
+		#		return c.override_type == held_item.item.placement_type
+		return c.is_in_group(_G.GROUP_CAN_PLACE)
+	return false
 
-# casts the placement ray, passing through override areas that don't fit this item
-func _cast_placement_ray(type : String) -> Object:
-	var skipped : Array[CollisionObject3D] = []
-	place_ray.force_raycast_update()
-	
-	while place_ray.is_colliding():
-		var hit : Object = place_ray.get_collider()
-		if not hit is PlacementOverride:
-			break
-		if hit.override_type == type and not hit.used:
-			break
-		place_ray.add_exception(hit)
-		skipped.append(hit)
-		place_ray.force_raycast_update()
-	
-	var result : Object = null
-	if place_ray.is_colliding():
-		result = place_ray.get_collider()
-		_ray_point = place_ray.get_collision_point()
-		_ray_norm = place_ray.get_collision_normal()
-	
-	for s : CollisionObject3D in skipped:
-		place_ray.remove_exception(s)
-	
-	return result
+func _update_ghost() -> void:
 
-func _update_placement() -> void:
-	if held_item == null or held_item.is_empty() or held_item.item.placeable_id == Game.Placeables.NONE:
-		_clear_placement()
+	if not can_place_item():
+		placeable_ghost.hide()
 		return
-	
+		
 	var i : Item = held_item.item
-	var hit : Node3D = _cast_placement_ray(i.placement_type) as Node3D
 	
-	if hit == null or not _has_base(hit, i.required_base):
-		_clear_placement()
-		return
+	if  i.place_ghost_visible:
+		placeable_ghost.show()
 	
-	if hit is PlacementOverride:
-		var snap : PackedVector3Array = hit.use()
-		_place_position = snap[0]
-		_place_rotation = snap[1]
-	else:
-		_place_position = _ray_point
-		var b : Basis = Basis(Vector3.UP, global_rotation.y)
-		if i.place_snap_to_normal and not _ray_norm.is_zero_approx():
-			# tilt "up" onto the surface normal, keeping the player's facing
-			b = Basis(Quaternion(Vector3.UP, _ray_norm.normalized())) * b
-		_place_rotation = b.get_euler()
+	#var overrides : PackedVector3Array = _get_placement_overrides(i.placement_type)
 	
 	placeable_ghost.scale = i.place_ghost_size
-	placeable_ghost.global_rotation = _place_rotation
-	placeable_ghost.global_position = _place_position + Basis.from_euler(_place_rotation) * i.place_ghost_offset
 	
-	if _is_blocked(i, hit):
-		_clear_placement()
-		return
+	#if not overrides.is_empty():
+	#	if place_ray.get_collider().override_type == i.placement_type:
+	#		placeable_ghost.global_position = overrides[0]
+	#		placeable_ghost.rotation = overrides[1]
+	#		return
+		
+	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
+	placeable_ghost.rotation = _ray_norm if i.place_snap_to_normal else rotation
 	
-	_has_placement = true
-	placeable_ghost.visible = i.place_ghost_visible
 
-# true if the node, or anything it is a child of, is in one of the base groups
-func _has_base(node : Node, bases : Array[String]) -> bool:
-	if bases.is_empty():
-		return true
-	while node != null:
-		for base : String in bases:
-			if node.is_in_group(base):
-				return true
-		node = node.get_parent()
-	return false
-
-func _is_part_of_placeable(node : Node) -> bool:
-	while node != null:
-		if node is Placeable:
-			return true
-		node = node.get_parent()
-	return false
-
-# true if the item's volume (the ghost's box) overlaps a physics body
-func _is_blocked(i : Item, surface : Node3D) -> bool:
-	# bounds relative to the placement point
-	var mesh_box : AABB = placeable_ghost.get_aabb()
-	var low : Vector3 = i.place_ghost_offset + mesh_box.position * i.place_ghost_size
-	var high : Vector3 = i.place_ghost_offset + mesh_box.end * i.place_ghost_size
-	var center : Vector3 = (low + high) * 0.5
-	var size : Vector3 = high - low
-	
-	if surface is PlacementOverride:
-		size *= PLACE_SNAP_CHECK_SCALE
-	else:
-		low += Vector3(PLACE_MARGIN, 0.0, PLACE_MARGIN)
-		high -= Vector3(PLACE_MARGIN, PLACE_MARGIN, PLACE_MARGIN)
-		low.y = maxf(low.y, PLACE_GROUND_TOLERANCE)
-		center = (low + high) * 0.5
-		size = high - low
-	
-	var box : BoxShape3D = BoxShape3D.new()
-	box.size = size.maxf(0.05)
-	
-	var b : Basis = Basis.from_euler(_place_rotation)
-	var query : PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.new()
-	query.shape = box
-	query.transform = Transform3D(b, _place_position + b * center)
-	query.collide_with_areas = false
-	# the box may dip into the ground being placed on, but not into structures or entities
-	if not surface is PlacementOverride and not surface is CharacterEntity and not _is_part_of_placeable(surface):
-		query.exclude = [place_ray.get_collider_rid()]
-	
-	for result : Dictionary in get_world_3d().direct_space_state.intersect_shape(query, 16):
-		if not result.collider.is_in_group(_G.GROUP_PICKUP):
-			return true
-	return false
+#func _get_placement_overrides(type : String = "") -> PackedVector3Array:
+#	if not place_ray.is_colliding():
+#		return []
+#	
+#	var c : Node3D = place_ray.get_collider()
+#	
+#	if c is PlacementOverride:
+#		if type == c.override_type:
+#			return c.use()
+#	return []
 
 func can_place_item() -> bool:
-	return _has_placement
+	if not place_ray.is_colliding():
+		return false
+		
+	if not _can_place():
+		return false
+		
+	if held_item.is_empty(): 
+		return false
+		
+	if held_item.item.placeable_id == Game.Placeables.NONE:
+		return false
+	
+	return true
 
 func _handle_item_use() -> void:
-	if held_item == null or held_item.is_empty():
+	if held_item.is_empty():
 		return
 	
 	if held_item.item.consumable:
@@ -345,7 +283,7 @@ func _update_camera(delta : float) -> void:
 	head.position.y = 2.0 + (form * _camera_movement_mult)
 
 func _handle_drop() -> void:
-	if held_item == null or held_item.is_empty():
+	if held_item.is_empty():
 		return
 	
 	if Input.is_action_just_pressed("drop_item"):
@@ -353,6 +291,7 @@ func _handle_drop() -> void:
 		var v : float = (1.0 + velocity.length())
 		pickup_spawner.create(held_item, (d * v).normalized() * 1.5)
 		held_item.set_empty()
+		_reset_held_item_things()
 
 func _handle_inventory() -> void:
 
@@ -402,7 +341,7 @@ func _handle_inventory() -> void:
 			selected_hotbar = 5
 			inv_manager.select_slot(selected_hotbar)
 	
-	if held_item != null and not held_item.is_empty():
+	if not held_item.is_empty():
 		held_item_light.light_energy = float(not is_submerged() and held_item.item.emits_light)
 			
 
@@ -460,14 +399,7 @@ func _on_pickup_query_body_entered(body: Node3D) -> void:
 		#ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
 		
 func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
-	if held_item != null and held_item.on_refresh.is_connected(_refresh_held_item):
-		held_item.on_refresh.disconnect(_refresh_held_item)
-	
 	held_item = inv_manager.inventory.get_hotbar_item(slot_id)
-	held_item.on_refresh.connect(_refresh_held_item)
-	_refresh_held_item()
-
-func _refresh_held_item() -> void:
 	if not held_item.is_empty():
 		held_item_sprite.show()
 		held_item_sprite.texture = held_item.item.icon
@@ -478,11 +410,10 @@ func _refresh_held_item() -> void:
 		ui.set_item_label(held_item.item.name + " x" + str(held_item.quantity) if held_item.quantity > 1 else held_item.item.name)
 	else:
 		_reset_held_item_things()
-
+		
 func _reset_held_item_things() -> void:
 	ui.set_item_label("")
 	held_item_sprite.hide()
-	held_item_light.visible = false
 
 func _get_spawn_position() -> void:
 	if _checkpoint_set:
@@ -512,26 +443,19 @@ func _on_interact_query_area_entered(area: Area3D) -> void:
 	
 	ui.set_interact_text(a.interact_string)
 	
-func _on_interact_query_area_exited(area: Area3D) -> void:
-	# ignore areas other than the current interactable
-	var a : Interactable = area as Interactable
-	if a == null or a.get_parent() != _current_interact_parent or a.interact_id != _current_interact_id:
-		return
-	
+func _on_interact_query_area_exited(_area: Area3D) -> void:
 	can_interact = false
 	_current_interact_id = ""
-	_current_interact_parent = null
-	ui.set_interact_text("")
 
 func _handle_interacting() -> void:
-	if not can_interact or not can_control or _traveling:
+	if not can_interact or not can_control:
 		return
 	
 	var _interacting_with_portal : bool = false
 	
 	match _current_interact_id:
 		"container":
-			if is_instance_valid(_current_interact_parent) and _current_interact_parent is PlaceableContainer:
+			if _current_interact_parent is PlaceableContainer:
 				inv_manager.open_container_ui(_current_interact_parent)
 		"enter_cave":
 			_traveling = true
