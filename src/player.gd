@@ -10,6 +10,7 @@ class_name Player
 @onready var ray : RayCast3D = get_node("Head/Camera3D/Ray")
 @onready var place_ray : RayCast3D = get_node("Head/Camera3D/PlacementRay")
 @onready var placeable_ghost : MeshInstance3D = get_node("Ghost")
+@onready var building : BuildingManager = get_node("BuildingManager")
 @onready var pickup_spawner : ItemPickupSpawner = get_node("PickupSpawner")
 
 @onready var body_sprite : Node3D = get_node("Body")
@@ -23,14 +24,14 @@ class_name Player
 @onready var eat_sfx : AudioStreamPlayer3D = get_node("FoodSFX")
 @onready var env_sfx : EnvSFX = get_node("EnvironmentSFX")
 
-const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.5, -0.5, -0.8)
+const HELD_ITEM_DEFAULT_POSITION : Vector3 = Vector3(0.0, 1.2, -0.09)
 
 const MOUSE_SENSITIVITY : float = 0.0025
  
 const CAMERA_BOB_SPEED : float = 9.0
 const CAMERA_BOB_HEIGHT : float = 0.2
 
-const CAMERA_FOV_NORMAL : float = 110.0
+const CAMERA_FOV_NORMAL : float = 90.0
 const CAMERA_FOV_ZOOM : float = 30.0
 
 var _camera_movement_mult : float = 0.0
@@ -50,7 +51,6 @@ var last_health : float = 0.0
 var held_item : InventorySlot
 
 var _ray_point : Vector3 = Vector3.ZERO
-var _ray_norm : Vector3 = Vector3.ZERO
 
 var _spawn_position : Vector3 = Vector3.ZERO
 var queued_spawn_position : Vector3
@@ -68,6 +68,7 @@ var _traveling : bool = false
 
 func _ready() -> void:
 	pause.close()
+	building.setup(self, place_ray, placeable_ghost)
 	set_multiplayer_authority(0)
 	ui.pulse(Color(0.0, 0.0, 0.0, 1.0), 1.0)
 	inv_manager.select_slot(selected_hotbar)
@@ -112,23 +113,20 @@ func _physics_process(delta: float) -> void:
 			_handle_drop()
 			status_effects.update_effects(delta)
 			
-			if Input.is_action_just_pressed("place"):
-				_handle_item_use()
-			
 			if place_ray.is_colliding():
 				_ray_point = place_ray.get_collision_point()
-				_ray_norm = place_ray.get_collision_normal()
-				
-				_update_ghost()
-			else:
-				placeable_ghost.hide()
+			
+			building.update(held_item)
+			
+			if Input.is_action_just_pressed("place"):
+				_handle_item_use()
 			
 			if ray.is_colliding():
 				if Input.is_action_pressed("attack"):
 					_handle_attack()
 		else:
 			movement.wish_dir = Vector2.ZERO
-			placeable_ghost.hide()
+			building.hide_ghost()
 	
 	update_entity(delta)
 	_update_boundaries()
@@ -157,8 +155,10 @@ func _process(delta: float) -> void:
 	movement.noclip_mode = _T.get_debug_value("noclip")
 		
 func _handle_placing() -> void:
+	if not building.try_place(held_item):
+		return
+	
 	env_sfx.play_place_sfx(_ray_point)
-	held_item.place_item(placeable_ghost.global_position, placeable_ghost.rotation)
 	
 	if held_item.is_empty(): 
 		_reset_held_item_things()
@@ -166,67 +166,6 @@ func _handle_placing() -> void:
 func _update_boundaries() -> void:
 	if global_position.y < -200.0:
 		global_position.y = 200.0
-
-func _can_place() -> bool:
-	var c : Node3D = ray.get_collider()
-	#print(c.name)
-	if c:
-		#if c is PlacementOverride:
-		#	if not held_item.is_empty():
-		#		return c.override_type == held_item.item.placement_type
-		return c.is_in_group(_G.GROUP_CAN_PLACE)
-	return false
-
-func _update_ghost() -> void:
-
-	if not can_place_item():
-		placeable_ghost.hide()
-		return
-		
-	var i : Item = held_item.item
-	
-	if  i.place_ghost_visible:
-		placeable_ghost.show()
-	
-	#var overrides : PackedVector3Array = _get_placement_overrides(i.placement_type)
-	
-	placeable_ghost.scale = i.place_ghost_size
-	
-	#if not overrides.is_empty():
-	#	if place_ray.get_collider().override_type == i.placement_type:
-	#		placeable_ghost.global_position = overrides[0]
-	#		placeable_ghost.rotation = overrides[1]
-	#		return
-		
-	placeable_ghost.global_position = _ray_point + i.place_ghost_offset
-	placeable_ghost.rotation = _ray_norm if i.place_snap_to_normal else rotation
-	
-
-#func _get_placement_overrides(type : String = "") -> PackedVector3Array:
-#	if not place_ray.is_colliding():
-#		return []
-#	
-#	var c : Node3D = place_ray.get_collider()
-#	
-#	if c is PlacementOverride:
-#		if type == c.override_type:
-#			return c.use()
-#	return []
-
-func can_place_item() -> bool:
-	if not place_ray.is_colliding():
-		return false
-		
-	if not _can_place():
-		return false
-		
-	if held_item.is_empty(): 
-		return false
-		
-	if held_item.item.placeable_id == Game.Placeables.NONE:
-		return false
-	
-	return true
 
 func _handle_item_use() -> void:
 	if held_item.is_empty():
@@ -236,8 +175,7 @@ func _handle_item_use() -> void:
 		_handle_consume()
 		return
 		
-	if can_place_item():
-		_handle_placing()
+	_handle_placing()
 
 func _handle_consume() -> void:
 	var a : bool = health.heal(held_item.item.consumable_heal_value, held_item.item.consumable_heal_speed)
@@ -277,6 +215,10 @@ func _update_camera(delta : float) -> void:
 	
 	_camera_can_move_mult = float(movement.is_moving() and is_on_floor()) * CAMERA_BOB_HEIGHT
 	_camera_movement_mult = lerpf(_camera_movement_mult, _camera_can_move_mult, delta * 8.0)
+	
+	#held_item_sprite.position = lerp(to_local(_ray_point), HELD_ITEM_DEFAULT_POSITION, 1.0 - attacking.get_cooldown_progress())
+	
+	body_sprite.visible = head.rotation_degrees.x < 0.0
 	
 	var form : float = abs(sin(_G.time * b))
 	
@@ -352,8 +294,8 @@ func _on_health_damaged(value: float, _type: Health.DamageType) -> void:
 	ui.pulse(Color(1.0, 0.0, 0.0, alpha), time)
 
 func _on_health_died() -> void:
-	
-	#body_sprite.hide()
+	_reset_held_item_things()
+	body_sprite.hide()
 	timer_respawn.start(RESPAWN_TIME)
 	status_effects.reset_effects()
 	ui.pulse(Color(1.0, 0.0, 0.0, 1.0), 2.0)
@@ -378,6 +320,7 @@ func _create_grave() -> void:
 func _on_health_respawned() -> void:
 	
 	#_G.generation.set_dimension(0)
+	body_sprite.show()
 	movement.movement_mult = 1.0
 	_get_spawn_position()
 	global_position = queued_spawn_position + Vector3.UP
@@ -403,7 +346,7 @@ func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 	if not held_item.is_empty():
 		held_item_sprite.show()
 		held_item_sprite.texture = held_item.item.icon
-		held_item_sprite.pixel_size = 0.8 / held_item.item.icon.get_height()
+		held_item_sprite.pixel_size = 0.4 / held_item.item.icon.get_height()
 		held_item_sprite.shaded = not held_item.item.emits_light
 		held_item_light.visible = held_item.item.emits_light
 		held_item_light.light_color = held_item.item.light_emit_color
@@ -414,6 +357,7 @@ func _on_inventory_manager_hotbar_slot_selected(slot_id: int) -> void:
 func _reset_held_item_things() -> void:
 	ui.set_item_label("")
 	held_item_sprite.hide()
+	held_item_light.hide()
 
 func _get_spawn_position() -> void:
 	if _checkpoint_set:

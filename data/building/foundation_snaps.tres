@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SnapSet" format=3 uid="uid://cm5yolen3ow5o"]
+
+[ext_resource type="Script" uid="uid://cbyk6pqrg06gg" path="res://src/snap_point.gd" id="1_85sls"]
+[ext_resource type="Script" uid="uid://by5i02m3rjgdn" path="res://src/snap_set.gd" id="2_swii0"]
+
+[resource]
+script = ExtResource("2_swii0")

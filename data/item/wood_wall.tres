@@ -5,14 +5,15 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fnosy"]
 atlas = ExtResource("1_jci35")
-region = Rect2(0, 24, 24, 24)
+region = Rect2(144, 72, 24, 24)
 
 [resource]
 script = ExtResource("2_fnosy")
 name = "Wood Wall"
 icon = SubResource("AtlasTexture_fnosy")
 placeable_id = 2
-placement_type = "wall"
-required_base = Array[String](["floor"])
+build_type = 2
+requires_snap = true
 place_ghost_size = Vector3(5, 5, 1)
+place_ghost_offset = Vector3(0, 2.5, 0)
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

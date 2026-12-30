@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CraftingRecipe" format=3 uid="uid://qjfhd4rwa11h"]
+
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="1_ui38y"]
+[ext_resource type="Resource" uid="uid://wba4pr7n16um" path="res://data/item/wood.tres" id="2_l0mnn"]
+[ext_resource type="Resource" uid="uid://b1hq3v0v2d4ye" path="res://data/item/wood_floor.tres" id="3_ui38y"]
+[ext_resource type="Script" uid="uid://djebqfw6l21lg" path="res://src/craft_recipe.gd" id="4_etw8u"]
+
+[sub_resource type="Resource" id="Resource_tejn4"]
+script = ExtResource("1_ui38y")
+item = ExtResource("2_l0mnn")
+quantity = 10
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="Resource" id="Resource_7ktfn"]
+script = ExtResource("1_ui38y")
+item = ExtResource("3_ui38y")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[resource]
+script = ExtResource("4_etw8u")
+inputs = Array[ExtResource("1_ui38y")]([SubResource("Resource_tejn4")])
+required_station = 1
+output = SubResource("Resource_7ktfn")
+craftable = false
+metadata/_custom_type_script = "uid://djebqfw6l21lg"

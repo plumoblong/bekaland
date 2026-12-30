@@ -1,6 +1,6 @@
 ## Moves the ghost, handles snapping, rotating, validity and placing.
 extends Node
-class_name BuildingController
+class_name BuildingManager
 
 @export var snap_distance : float = 2.5
 @export var free_rotate_step : float = 15.0
@@ -14,7 +14,6 @@ const COLOR_INVALID : Color = Color(1.0, 0.2, 0.2, 0.4)
 var _ray : RayCast3D
 var _ghost : MeshInstance3D
 var _user : Node3D
-var _material := StandardMaterial3D.new()
 
 var _valid : bool = false
 var _rotation_steps : int = 0
@@ -23,11 +22,6 @@ func setup(user : Node3D, ray : RayCast3D, ghost : MeshInstance3D) -> void:
 	_user = user
 	_ray = ray
 	_ghost = ghost
-	
-	_ghost.top_level = true
-	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_ghost.material_override = _material
 	hide_ghost()
 
 func hide_ghost() -> void:
@@ -65,14 +59,13 @@ func update(held : InventorySlot) -> void:
 				break
 	elif hit:
 		target = Transform3D(_free_basis(item), free_position)
-		var needs_snap : bool = item.build_type in [BuildPiece.Type.WALL, BuildPiece.Type.FLOOR]
-		_valid = not needs_snap and _is_buildable_surface() and not _is_blocked(target, item.place_ghost_size)
+		_valid = not item.requires_snap and _is_buildable_surface() and not _is_blocked(_check_transform(target, item), item.place_ghost_size)
 	else:
 		hide_ghost()
 		return
 	
 	_ghost.global_transform = Transform3D(target.basis * Basis.from_scale(item.place_ghost_size), target.origin)
-	_material.albedo_color = COLOR_VALID if _valid else COLOR_INVALID
+	_ghost.mesh.material.albedo_color = COLOR_VALID if _valid else COLOR_INVALID
 	_ghost.visible = item.place_ghost_visible
 
 ## Returns true if something was placed.
@@ -104,8 +97,7 @@ func _find_snaps(item : Item, near : Vector3) -> Array[Transform3D]:
 	return found
 
 func _rotate_snapped(socket : Transform3D, item : Item) -> Transform3D:
-	# walls can only flip around, floors and foundations turn in quarters
-	var step : float = PI if item.build_type == BuildPiece.Type.WALL else PI * 0.5
+	var step : float = deg_to_rad(item.snap_rotate_step)
 	return Transform3D(socket.basis.rotated(socket.basis.y.normalized(), step * _rotation_steps), socket.origin)
 
 func _free_basis(item : Item) -> Basis:
@@ -117,7 +109,25 @@ func _free_basis(item : Item) -> Basis:
 
 func _is_buildable_surface() -> bool:
 	var c : Node = _ray.get_collider() as Node
-	return c != null and c.is_in_group(_G.GROUP_CAN_PLACE)
+	if c == null:
+		return false
+	if c.is_in_group(_G.GROUP_CAN_PLACE):
+		return true
+	
+	# the top of any floor or foundation counts too
+	if _ray.get_collision_normal().y < 0.7:
+		return false
+	while c:
+		if c.has_node("BuildPiece"):
+			return true
+		c = c.get_parent()
+	return false
+
+# Objects with their origin at the bottom would otherwise overlap the floor they stand on.
+func _check_transform(target : Transform3D, item : Item) -> Transform3D:
+	if item.build_type == BuildPiece.Type.NONE:
+		target.origin.y += maxf(0.0, item.place_ghost_size.y * 0.5 - item.place_ghost_offset.y)
+	return target
 
 func _is_blocked(where : Transform3D, size : Vector3) -> bool:
 	var box := BoxShape3D.new()

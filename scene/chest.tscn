@@ -39,7 +39,7 @@ metadata/_custom_type_script = "uid://qwupevcwmad0"
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 
 [node name="Latch" type="CSGCombiner3D" parent="Body" unique_id=203426932]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.73369646)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37499997, -0.73369646)
 calculate_tangents = false
 
 [node name="MeshInstance3D2" type="CSGCylinder3D" parent="Body/Latch" unique_id=1755173658]
@@ -63,7 +63,7 @@ size = Vector3(0.405, 0.3, 0.078)
 material = ExtResource("5_45vfh")
 
 [node name="MeshInstance3D" type="CSGBox3D" parent="Body" unique_id=2067246811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38464677, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24035327, 0)
 calculate_tangents = false
 size = Vector3(2, 1.2, 1.5)
 material = ExtResource("4_45vfh")
@@ -76,7 +76,7 @@ size = Vector3(1.6, 1.2, 1.1)
 material = ExtResource("4_45vfh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=275489065]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.734612, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9802322e-08, 0.23461196, 0)
 shape = SubResource("BoxShape3D_bgh66")
 
 [node name="Health" type="Node" parent="." unique_id=1809231804]
@@ -89,7 +89,7 @@ script = ExtResource("3_26vdv")
 metadata/_custom_type_script = "uid://cc1y3i7f28y0"
 
 [node name="Interactable" type="Area3D" parent="." unique_id=323197703]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55770767, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.057707645, 0)
 script = ExtResource("4_26vdv")
 interact_id = "container"
 interact_string = "Open"

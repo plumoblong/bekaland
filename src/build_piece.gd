@@ -2,12 +2,13 @@
 extends Node
 class_name BuildPiece
 
+# add new kinds at the END, so the values already saved in your items don't shift
 enum Type { NONE, FOUNDATION, WALL, FLOOR }
 
 const GROUP : StringName = &"build_piece"
-const SIDES : Array[Vector3] = [Vector3.RIGHT, Vector3.LEFT, Vector3.BACK, Vector3.FORWARD]
 
-@export var type : Type = Type.FOUNDATION
+## What can snap to this piece, and where.
+@export var snaps : SnapSet
 ## Width, height, depth. Match the Item's place_ghost_size.
 @export var size : Vector3 = Vector3(4.0, 1.0, 4.0)
 
@@ -19,32 +20,11 @@ func _ready() -> void:
 ## World transforms where the CENTER of a new piece may go.
 func get_sockets(new_type : Type, new_size : Vector3) -> Array[Transform3D]:
 	var out : Array[Transform3D] = []
-	var half : Vector3 = size * 0.5
-	var new_half : Vector3 = new_size * 0.5
-	
-	if type == Type.WALL:
-		if new_type == Type.WALL:
-			# on top, left, right
-			_add(out, Vector3(0.0, half.y + new_half.y, 0.0))
-			_add(out, Vector3(half.x + new_half.x, new_half.y - half.y, 0.0))
-			_add(out, Vector3(-half.x - new_half.x, new_half.y - half.y, 0.0))
-		elif new_type == Type.FLOOR:
-			# either side, flush with the top of the wall
-			_add(out, Vector3(0.0, half.y - new_half.y, new_half.z))
-			_add(out, Vector3(0.0, half.y - new_half.y, -new_half.z))
+	if snaps == null:
 		return out
 	
-	# foundations and floors
-	for side in SIDES:
-		var edge : Vector3 = side * half
-		edge.y = 0.0
-		if new_type == Type.WALL:
-			# standing on the edge, running along it
-			_add(out, edge + Vector3.UP * (half.y + new_half.y), atan2(side.x, side.z))
-		elif new_type == type:
-			# neighbour with level tops
-			_add(out, edge + side * new_half + Vector3.UP * (half.y - new_half.y))
+	for point in snaps.points:
+		if point and point.accepts == new_type:
+			for local in point.get_transforms(size, new_size):
+				out.append(body.global_transform * local)
 	return out
-
-func _add(out : Array[Transform3D], pos : Vector3, yaw : float = 0.0) -> void:
-	out.append(body.global_transform * Transform3D(Basis(Vector3.UP, yaw), pos))

@@ -96,7 +96,6 @@ func close_inventory_ui() -> void:
 	
 	if _last_container:
 		_last_container.closed.emit()
-		_last_container.attempt_murder()
 		_last_container = null
 		inventory_ui.start_grid = 6
 	

@@ -311,6 +311,7 @@ offset_bottom = 19.0
 text = "10.0"
 
 [node name="PlaceableIcon" type="TextureRect" parent="Alive/Crosshair" unique_id=1470993856]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

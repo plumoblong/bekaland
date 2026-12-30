@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://b6u3hqgbgj046"]
 
 [ext_resource type="Script" uid="uid://dm86aj05ayl1b" path="res://src/crafting_station.gd" id="1_h2vxk"]
-[ext_resource type="Material" uid="uid://blkrh86417w3v" path="res://material/wood.tres" id="2_008yh"]
 [ext_resource type="Resource" uid="uid://bv2h6jdi685pe" path="res://data/item/workbench.tres" id="2_302fp"]
 [ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="3_h2vxk"]
+[ext_resource type="Texture2D" uid="uid://can81lqwfylyq" path="res://texture/grass_1.png" id="4_h2vxk"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_tk7bn"]
 [ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_h2vxk"]
 
@@ -12,6 +12,13 @@ script = ExtResource("3_h2vxk")
 item = ExtResource("2_302fp")
 quantity = 1
 metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vbcu4"]
+albedo_color = Color(0.7, 0.5149666, 0.27299997, 1)
+albedo_texture = ExtResource("4_h2vxk")
+metallic_specular = 0.0
+uv1_scale = Vector3(1, 0.145, 1)
+texture_filter = 0
 
 [sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
 size = Vector3(2.1000001, 0.22783203, 1.5)
@@ -39,7 +46,7 @@ metadata/_custom_type_script = "uid://qwupevcwmad0"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=195148247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.886435e-08, 0.38608396, 8.3848834e-05)
-material_override = ExtResource("2_008yh")
+material_override = SubResource("StandardMaterial3D_vbcu4")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
@@ -47,7 +54,7 @@ mesh = SubResource("BoxMesh_g4v7s")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Body" unique_id=697198250]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000017, -0.100000024, -0.3999161)
-material_override = ExtResource("2_008yh")
+material_override = SubResource("StandardMaterial3D_vbcu4")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
@@ -55,7 +62,7 @@ mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Body" unique_id=865770342]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.70000005, -0.100000024, 0.500084)
-material_override = ExtResource("2_008yh")
+material_override = SubResource("StandardMaterial3D_vbcu4")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
@@ -63,7 +70,7 @@ mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Body" unique_id=1509987527]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.6999999, -0.100000024, -0.39991623)
-material_override = ExtResource("2_008yh")
+material_override = SubResource("StandardMaterial3D_vbcu4")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1
@@ -71,7 +78,7 @@ mesh = SubResource("BoxMesh_bmtyr")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="Body" unique_id=354580016]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.70000005, -0.100000024, 0.50008386)
-material_override = ExtResource("2_008yh")
+material_override = SubResource("StandardMaterial3D_vbcu4")
 visibility_range_end = 500.0
 visibility_range_end_margin = 10.0
 visibility_range_fade_mode = 1

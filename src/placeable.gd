@@ -12,6 +12,6 @@ func _ready() -> void:
 	setup()
 
 func place() -> void:
-	if use_rotation_snap: rotation_degrees.y = snappedf(rotation_degrees.y, rotation_snap)
+	if use_rotation_snap and not has_node("BuildPiece"): rotation_degrees.y = snappedf(rotation_degrees.y, rotation_snap)
 	if global_position.y < _G.game.get_sea_level() + water_detect_offset:
 		is_in_water.emit()

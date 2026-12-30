@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://do07xj44geu54"]
+
+[ext_resource type="Script" uid="uid://qwupevcwmad0" path="res://src/placeable.gd" id="1_ntn00"]
+[ext_resource type="Resource" uid="uid://cpjywkm7eycrl" path="res://data/item/wood_wall.tres" id="2_3aq47"]
+[ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="3_7lyfg"]
+[ext_resource type="Material" uid="uid://blkrh86417w3v" path="res://material/wood.tres" id="4_dwaxh"]
+[ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_1a47w"]
+[ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_7m51m"]
+[ext_resource type="Script" uid="uid://b55p8y0gr2lwc" path="res://src/build_piece.gd" id="7_gte44"]
+[ext_resource type="Resource" uid="uid://cnn7jux7k8r68" path="res://data/building/wall_snaps.tres" id="8_00hmf"]
+
+[sub_resource type="Resource" id="Resource_qb0rl"]
+script = ExtResource("3_7lyfg")
+item = ExtResource("2_3aq47")
+quantity = 1
+metadata/_custom_type_script = "uid://owxpkers3g4w"
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+material = ExtResource("4_dwaxh")
+size = Vector3(5, 5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jci35"]
+size = Vector3(5, 5, 1)
+
+[node name="WoodWall" type="StaticBody3D" unique_id=71678399 node_paths=PackedStringArray("health", "hitbox", "body", "item_spawner") groups=["Destroyable"]]
+collision_layer = 9
+collision_mask = 9
+script = ExtResource("1_ntn00")
+health = NodePath("Health")
+hitbox = NodePath("CollisionShape3D")
+body = NodePath("Body")
+item_spawner = NodePath("LootSpawner")
+item_spawner_slot = SubResource("Resource_qb0rl")
+material = 1
+shake_strength = 0.1
+metadata/_custom_type_script = "uid://qwupevcwmad0"
+
+[node name="Body" type="Node3D" parent="." unique_id=621733935]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Body" unique_id=237326217]
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="Health" type="Node" parent="." unique_id=230353616]
+script = ExtResource("5_1a47w")
+metadata/_custom_type_script = "uid://c3m674ammcf1a"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=394488016]
+shape = SubResource("BoxShape3D_jci35")
+
+[node name="LootSpawner" type="Node3D" parent="." unique_id=1022798997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7873597, 0)
+script = ExtResource("6_7m51m")
+metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
+
+[node name="BuildPiece" type="Node" parent="." unique_id=1900064218]
+script = ExtResource("7_gte44")
+snaps = ExtResource("8_00hmf")
+size = Vector3(5, 5, 1)

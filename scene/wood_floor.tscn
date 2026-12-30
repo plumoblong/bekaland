@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://bcede82v2aigt"]
 
 [ext_resource type="Script" uid="uid://qwupevcwmad0" path="res://src/placeable.gd" id="1_hj2pn"]
-[ext_resource type="Resource" uid="uid://cpjywkm7eycrl" path="res://data/item/wood_wall.tres" id="2_37aa6"]
+[ext_resource type="Resource" uid="uid://b1hq3v0v2d4ye" path="res://data/item/wood_floor.tres" id="2_37aa6"]
 [ext_resource type="Script" uid="uid://owxpkers3g4w" path="res://src/inventory_slot.gd" id="3_fssca"]
 [ext_resource type="Texture2D" uid="uid://can81lqwfylyq" path="res://texture/grass_1.png" id="4_hj2pn"]
 [ext_resource type="Script" uid="uid://c3m674ammcf1a" path="res://src/health.gd" id="5_0uqxv"]
 [ext_resource type="Script" uid="uid://cc1y3i7f28y0" path="res://src/loot_spawner.gd" id="6_oiu61"]
+[ext_resource type="Script" uid="uid://b55p8y0gr2lwc" path="res://src/build_piece.gd" id="7_hj2pn"]
+[ext_resource type="Resource" uid="uid://opfvhjq8x3ll" path="res://data/building/floor_snaps.tres" id="8_37aa6"]
 
 [sub_resource type="Resource" id="Resource_qb0rl"]
 script = ExtResource("3_fssca")
@@ -28,8 +30,8 @@ size = Vector3(5, 3, 5)
 size = Vector3(5, 3, 5)
 
 [node name="WoodFloor" type="StaticBody3D" unique_id=71678399 node_paths=PackedStringArray("health", "hitbox", "body", "item_spawner") groups=["Destroyable", "floor"]]
-collision_layer = 9
-collision_mask = 9
+collision_layer = 1033
+collision_mask = 1033
 script = ExtResource("1_hj2pn")
 health = NodePath("Health")
 hitbox = NodePath("CollisionShape3D")
@@ -56,3 +58,8 @@ shape = SubResource("BoxShape3D_wyqp5")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7873597, 0)
 script = ExtResource("6_oiu61")
 metadata/_custom_type_script = "uid://c5m7qrah0eb4r"
+
+[node name="BuildPiece" type="Node" parent="." unique_id=1628063370]
+script = ExtResource("7_hj2pn")
+snaps = ExtResource("8_37aa6")
+size = Vector3(5, 3, 5)

@@ -20,6 +20,12 @@ class_name Item
 @export_category("placeable")
 
 @export var placeable_id : Game.Placeables = Game.Placeables.NONE
+## NONE = normal object (chest, furnace...). Anything else snaps.
+@export var build_type : BuildPiece.Type = BuildPiece.Type.NONE
+## Can't be placed on bare ground (walls, floors).
+@export var requires_snap : bool = false
+## How far R turns it while snapped. 180 for walls.
+@export var snap_rotate_step : float = 90.0
 
 @export var place_ghost_visible : bool = true
 @export var place_ghost_size : Vector3 = Vector3.ONE

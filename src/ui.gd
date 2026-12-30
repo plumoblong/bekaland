@@ -25,7 +25,7 @@ var _c_alpha : float
 var _c_alpha2 : float
 var _item_label_alpha : float = 0.0
 
-const _HEART_AMOUNT : float = 10.0
+const _HEART_AMOUNT : float = 6.0
 const _HEART_STEP : float = 0.25
 var ui_visible : bool = true
 
@@ -70,7 +70,6 @@ func _update_alive(delta : float) -> void:
 	_update_last_health(delta)
 	_update_item_label(delta)
 	_handle_tooltip()
-	placeable_icon.visible = _p.can_place_item()
 	crosshair.modulate.a = (1.0 - _p.attacking.get_cooldown_progress() * 0.5) * 0.5
 	if Input.is_action_just_pressed("hide_ui"):
 		ui_visible = not ui_visible

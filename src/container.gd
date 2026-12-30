@@ -44,7 +44,3 @@ func copy_inventory(new : Inventory) -> void:
 
 func destroy_inventory() -> void:
 	_G.game.erase_inventory(_inventory_id)
-
-func attempt_murder() -> void:
-	if can_destroy:
-		health.hurt(1000.0)

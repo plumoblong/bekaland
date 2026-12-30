@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="SnapSet" format=3 uid="uid://cnn7jux7k8r68"]
+
+[ext_resource type="Script" uid="uid://cbyk6pqrg06gg" path="res://src/snap_point.gd" id="1_e485v"]
+[ext_resource type="Script" uid="uid://by5i02m3rjgdn" path="res://src/snap_set.gd" id="2_t0fku"]
+
+[sub_resource type="Resource" id="Resource_0o6hd"]
+resource_name = "Wall on top"
+script = ExtResource("1_e485v")
+host_anchor = Vector3(0, 0.5, 0)
+piece_anchor = Vector3(0, 0.5, 0)
+
+[sub_resource type="Resource" id="Resource_b56oy"]
+resource_name = "Wall right"
+script = ExtResource("1_e485v")
+host_anchor = Vector3(0.5, -0.5, 0)
+piece_anchor = Vector3(0.5, 0.5, 0)
+
+[sub_resource type="Resource" id="Resource_jnh4a"]
+resource_name = "Wall left"
+script = ExtResource("1_e485v")
+host_anchor = Vector3(-0.5, -0.5, 0)
+piece_anchor = Vector3(-0.5, 0.5, 0)
+
+[sub_resource type="Resource" id="Resource_wevh4"]
+resource_name = "Floor behind"
+script = ExtResource("1_e485v")
+accepts = 3
+host_anchor = Vector3(0, 0.5, 0)
+piece_anchor = Vector3(0, -0.5, 0.5)
+
+[sub_resource type="Resource" id="Resource_08v4n"]
+resource_name = "Floor in front"
+script = ExtResource("1_e485v")
+accepts = 3
+host_anchor = Vector3(0, 0.5, 0)
+piece_anchor = Vector3(0, -0.5, -0.5)
+
+[resource]
+script = ExtResource("2_t0fku")
+points = Array[ExtResource("1_e485v")]([SubResource("Resource_0o6hd"), SubResource("Resource_b56oy"), SubResource("Resource_jnh4a"), SubResource("Resource_wevh4"), SubResource("Resource_08v4n")])

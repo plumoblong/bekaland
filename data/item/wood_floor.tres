@@ -5,13 +5,13 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6h81t"]
 atlas = ExtResource("1_6h81t")
-region = Rect2(24, 24, 24, 24)
+region = Rect2(168, 72, 24, 24)
 
 [resource]
 script = ExtResource("2_lq68i")
 name = "Wood Floor"
 icon = SubResource("AtlasTexture_6h81t")
 placeable_id = 11
-placement_type = "floor"
+build_type = 3
 place_ghost_size = Vector3(5, 3, 5)
 metadata/_custom_type_script = "uid://bgtjxmfdy52l3"

@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="SnapSet" format=3 uid="uid://opfvhjq8x3ll"]
+
+[ext_resource type="Script" uid="uid://cbyk6pqrg06gg" path="res://src/snap_point.gd" id="1_ba7ld"]
+[ext_resource type="Script" uid="uid://by5i02m3rjgdn" path="res://src/snap_set.gd" id="2_b6h1b"]
+
+[sub_resource type="Resource" id="Resource_gdf4i"]
+resource_name = "Wall on edge"
+script = ExtResource("1_ba7ld")
+host_anchor = Vector3(0, 0.5, 0.5)
+piece_anchor = Vector3(0, 0.5, 0)
+all_four_sides = true
+
+[sub_resource type="Resource" id="Resource_hlfwh"]
+resource_name = "Neighbour"
+script = ExtResource("1_ba7ld")
+accepts = 3
+host_anchor = Vector3(0, 0.5, 0.5)
+piece_anchor = Vector3(0, -0.5, 0.5)
+all_four_sides = true
+turn_copies = false
+
+[resource]
+script = ExtResource("2_b6h1b")
+points = Array[ExtResource("1_ba7ld")]([SubResource("Resource_gdf4i"), SubResource("Resource_hlfwh")])
